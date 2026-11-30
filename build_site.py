@@ -146,6 +146,10 @@ def app_schema(extra=None):
 FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
+    ("Where can I get YUNA Basic and YUNA Pro?",
+     "YUNA Basic is distributed through the Microsoft Store. YUNA Pro is the advanced edition distributed through the official GitHub release page. The edition you choose determines which features and Windows tools are available."),
+    ("What is different about YUNA Pro?",
+     "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience through Microsoft Store."),
     ("Can I use my own OpenAI or Claude API key?",
      "Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and more. Enter your API key in settings and use any model you have access to."),
     ("Does it run without a GPU?",
@@ -194,7 +198,7 @@ def build_models():
 <tr><td>Privacy</td><td>Local prompts are processed on your PC</td><td>Requests are sent to the provider</td></tr>
 <tr><td>Internet</td><td>Needed for downloads and online features; local chat can work offline after model download</td><td>Required for requests</td></tr>
 <tr><td>Cost</td><td>No per-request provider fee; uses your PC and electricity</td><td>Provider usage fees may apply</td></tr>
-<tr><td>Speed</td><td>Depends on your hardware</td><td>Fast on any PC</td></tr></table>
+<tr><td>Speed</td><td>Depends on your hardware and model</td><td>Depends on the provider and connection</td></tr></table>
 <p>See the <a href="/requirements/">system requirements</a> or the <a href="/faq/">FAQ</a>.</p>"""
     page("ai-models", "AI Models for YUNA: Ollama, OpenAI, Claude, Gemini, DeepSeek, Groq",
          "Run compatible local Ollama models with YUNA or connect your own cloud AI provider. Local chat can work offline after model download; online features and cloud providers require an internet connection.",
@@ -203,8 +207,9 @@ def build_models():
 
 # --------------------------------------------------------------------------- Requirements
 def build_requirements():
-    body = """<h1>YUNA system requirements: no GPU needed</h1>
-<p class="lead">YUNA runs on modest Windows hardware. A graphics card is optional.</p>
+    body = """<h1>YUNA system requirements: GPU optional</h1>
+<p class="lead">YUNA targets Windows PCs. A dedicated graphics card is not required to launch the app, but local AI model performance depends on your hardware and model choice.</p>
+<p>Choose <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Basic from Microsoft Store</a> or <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Pro from GitHub</a>. Pro includes expanded Windows and shell tools for experienced users.</p>
 <h2>Minimum</h2>
 <ul><li><strong>CPU:</strong> Intel Core i5 6th gen or AMD Ryzen 5 1600 / FX-8350</li>
 <li><strong>RAM:</strong> 8 GB (16 GB recommended)</li>
@@ -217,8 +222,8 @@ def build_requirements():
 <p>Internet is needed for model downloads, web search, license validation, and cloud AI providers. Local chat with an already-downloaded Ollama model can work offline. Cloud prompts are sent to the provider you select.</p>
 <h2>Mac and Linux</h2>
 <p>YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced. More answers in the <a href="/faq/">FAQ</a>.</p>"""
-    page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, No GPU Needed",
-         "YUNA supports Windows 10 and 11, with 8 GB RAM as the published minimum and no dedicated GPU requirement. Local model performance depends on the hardware and model selected.",
+    page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, GPU Optional",
+         "YUNA supports Windows 10 and 11, with 8 GB RAM as the published minimum. A dedicated GPU is optional; local model performance depends on the hardware and model selected.",
          body)
 
 
@@ -308,10 +313,10 @@ def build_blog():
             "author": {"@type": "Person", "name": author},
             "publisher": {"@type": "Organization", "name": "YUNA", "url": SITE + "/"},
             "mainEntityOfPage": f"{SITE}/blog/{slug}/",
-            **({"datePublished": d, "dateModified": d} if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else {}),
+            **({"datePublished": d, "dateModified": TODAY} if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else {}),
         }]
         page(f"blog/{slug}", f"{title} | YUNA Blog", excerpt[:155], body, schema,
-             og_type="article", lastmod=d if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else None)
+             og_type="article", lastmod=TODAY)
         cards.append(f'<a class="card" href="/blog/{E(slug)}/"><h2>{E(title)}</h2><p>{E(excerpt)}</p>'
                      f'<p class="meta">{E(d)}</p></a>')
 
