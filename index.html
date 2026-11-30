@@ -22,18 +22,18 @@
 <title>YUNA — Local AI Companion & Desktop Assistant for Windows</title>
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="./preview/favicon-32x32.png">
-<meta name="description" content="YUNA is a Windows AI companion and desktop assistant with voice, Live2D, local Ollama models, optional cloud AI, web search and approved PC tools. Lifetime license from $10.">
+<meta name="description" content="YUNA is a Windows AI companion and desktop assistant with voice, Live2D, local Ollama, optional cloud AI and practical PC tools. Get Basic on Microsoft Store or Pro on GitHub.">
 <meta name="author" content="Code-7">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="YUNA — Local AI Companion & Desktop Assistant for Windows">
-<meta property="og:description" content="A voice AI companion with a living Live2D face, local AI support and practical desktop tools. Pay once from $10.">
+<meta property="og:description" content="A voice AI companion with Live2D, local AI support and desktop tools. Basic on Microsoft Store; Pro on GitHub.">
 <meta property="og:image" content="https://yunaai.online/preview/og-image.png">
 <meta property="og:url" content="https://yunaai.online/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YUNA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YUNA — Local AI Companion & Desktop Assistant for Windows">
-<meta name="twitter:description" content="A voice AI companion with a living face, local AI support and desktop tools. From $10.">
+<meta name="twitter:description" content="A voice AI companion with Live2D, local AI support and desktop tools. Basic on Microsoft Store; Pro on GitHub.">
 <meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
 <link rel="canonical" href="https://yunaai.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -615,30 +615,23 @@ body.ty-mode>#thank-you{display:flex!important}
 
   <div class="buy" id="contact">
     <div class="tabs" role="tablist">
-      <button class="tab active" id="tab-kofi" type="button" onclick="switchPay('kofi')" role="tab" aria-selected="true" aria-controls="panel-kofi">Ko-fi · instant key</button>
-      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · manual key</button>
+      <button class="tab active" id="tab-kofi" type="button" onclick="switchPay('kofi')" role="tab" aria-selected="true" aria-controls="panel-kofi">Ko-fi · Pro</button>
+      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · Pro</button>
     </div>
 
     <div class="panel active" id="panel-kofi" role="tabpanel">
-      <div class="price-big">From $10 <small>one-time payment · lifetime license</small></div>
-      <ol class="steps"><li>Pay on Ko-fi.</li><li>Your key is emailed instantly (check spam).</li><li>Open YUNA, paste the key, start talking.</li></ol>
-      <a href="https://ko-fi.com/s/45662d5cc0" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Get my key on Ko-fi</a>
-      <p class="small">Want Pro? Contribute $15 or more. Pro includes up to 3 separate license keys — keep them for your devices or gift them to friends. Send your Ko-fi receipt on Discord.</p>
+      <div class="price-big">$15 <small>Pro · one-time payment</small></div>
+      <ol class="steps"><li>Choose a contribution of $15 or more on Ko-fi.</li><li>Send your Ko-fi receipt through Discord or email so we can verify the Pro order.</li><li>Receive your Pro license key and download the Pro edition from GitHub.</li></ol>
+      <a href="https://ko-fi.com/s/45662d5cc0" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Get YUNA Pro on Ko-fi</a>
+      <p class="small">Pro includes expanded Windows and shell tools, plus up to 3 separate license keys. Basic is purchased separately through Microsoft Store.</p>
     </div>
 
     <div class="panel" id="panel-pp" role="tabpanel">
-      <div class="pp-plans">
-        <button class="po selected" type="button" id="pp-plan-basic" onclick="selectPlan('pp','basic')"><b>Basic · $10</b><span>All core features</span></button>
-        <button class="po" type="button" id="pp-plan-pro" onclick="selectPlan('pp','pro')"><b>Pro · $15</b><span>Up to 3 license keys</span></button>
-      </div>
-      <div class="total"><span>Total due</span><strong id="pp-total-label">$10 USD · Basic</strong></div>
-      <div id="pp-basic-wrap">
-        <div class="pp-area" id="paypal-wrap-basic"><div id="paypal-container-KKXAYU67ZVMR2"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
-      </div>
-      <div id="pp-pro-wrap" style="display:none">
+      <div class="total"><span>Total due</span><strong id="pp-total-label">$15 USD · Pro</strong></div>
+      <div id="pp-pro-wrap">
         <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
       </div>
-      <p class="small">Keys are sent manually after payment is verified. Keep your PayPal transaction ID. The thank-you page does not verify payment by itself.</p>
+      <p class="small">Pro keys are issued after payment is verified. Keep your PayPal transaction ID or Ko-fi receipt. The thank-you page does not verify payment by itself.</p>
     </div>
 
     <div class="help">
@@ -726,18 +719,16 @@ body.ty-mode>#thank-you{display:flex!important}
     <div class="ck">✓</div>
     <h2>Thank you for your purchase!</h2>
     <p style="color:var(--mute)">
-  <b>Ko-fi:</b> your key is emailed to you automatically — check your inbox and spam folder.
-  <b>PayPal:</b> keys are delivered manually after payment is verified.
-  Here is how to claim yours.
+  Your Pro order is completed after payment is verified. Basic is purchased separately through Microsoft Store and does not use this Pro key checkout.
 </p>
     <ol>
-      <li><b>Open Discord.</b> Open a ticket or send a direct message to the team.</li>
-      <li><b>Send your payment proof.</b> PayPal receipt or transaction ID, plus your plan: Basic $10 or Pro $15.</li>
-      <li><b>Receive your key</b> by Discord DM, or by email if you prefer.</li>
+      <li><b>Open Discord or email.</b> Contact support with your Ko-fi receipt or PayPal transaction ID.</li>
+      <li><b>Confirm your Pro order.</b> Include the email address where you want your license key delivered.</li>
+      <li><b>Receive your Pro key.</b> Download the Pro edition from the official GitHub release and activate it.</li>
     </ol>
     <div class="row">
       <a class="btn" href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer">Open Discord</a>
-      <a class="btn ghost" href="mailto:hello@yunaai.online?subject=YUNA%20Purchase%20%E2%80%94%20Licence%20Key%20Request&body=Hi%2C%20I%20just%20purchased%20YUNA.%0A%0APlan%3A%20(Basic%20%2F%20Pro)%0APayment%20method%3A%20(PayPal)%0ATransaction%20ID%3A%20%0A%0AThanks!">Email us instead</a>
+      <a class="btn ghost" href="mailto:hello@yunaai.online?subject=YUNA%20Purchase%20%E2%80%94%20Licence%20Key%20Request&body=Hi%2C%20I%20just%20purchased%20YUNA.%0A%0APlan%3A%20Pro%0APayment%20method%3A%20(PayPal)%0ATransaction%20ID%3A%20%0A%0AThanks!">Email us instead</a>
     </div>
     <p class="small" style="margin-bottom:1rem">Keep your receipt as proof of purchase. We never ask for card details or wallet passwords.</p>
     <button class="back" type="button" onclick="hideThankYou()">← Back to the site</button>
@@ -775,18 +766,8 @@ function switchPay(id){
   if(id==='pp'){
     var p=(typeof window.loadPayPal==='function')?window.loadPayPal():Promise.resolve();
     p.then(function(){
-      if(typeof window.__renderPP==='function')window.__renderPP(document.getElementById('pp-plan-pro').classList.contains('selected')?'pro':'basic');
+      if(typeof window.__renderPP==='function')window.__renderPP('pro');
     }).catch(function(){});
-  }
-}
-function selectPlan(method,plan){
-  if(method==='pp'){
-    document.getElementById('pp-plan-basic').classList.toggle('selected',plan==='basic');
-    document.getElementById('pp-plan-pro').classList.toggle('selected',plan==='pro');
-    document.getElementById('pp-basic-wrap').style.display=plan==='basic'?'block':'none';
-    document.getElementById('pp-pro-wrap').style.display=plan==='pro'?'block':'none';
-    document.getElementById('pp-total-label').textContent=plan==='basic'?'$10 USD · Basic':'$15 USD · Pro';
-    if(typeof window.__renderPP==='function')window.__renderPP(plan==='pro'?'pro':'basic');
   }
 }
 function showThankYou(){
@@ -922,7 +903,6 @@ window.loadPayPal=function(){
   }
   window.__renderPP=function(which){
     if(which==='pro')renderHosted('5XJJ8XDLXC2RS','#paypal-container-5XJJ8XDLXC2RS','#paypal-wrap-pro');
-    else renderHosted('KKXAYU67ZVMR2','#paypal-container-KKXAYU67ZVMR2','#paypal-wrap-basic');
   };
 })();
 (function(){
