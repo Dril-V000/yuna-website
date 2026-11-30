@@ -135,7 +135,7 @@ def app_schema(extra=None):
         "description": "Windows AI companion with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic is distributed through Microsoft Store; Pro is distributed through GitHub.",
         "url": SITE + "/",
         "image": OG_IMAGE,
-        "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"},
+        
     }
     if extra:
         s.update(extra)
@@ -149,7 +149,7 @@ FAQS = [
     ("Can I use my own OpenAI or Claude API key?",
      "Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and more. Enter your API key in settings and use any model you have access to."),
     ("Does it run without a GPU?",
-     "Yes. A GPU is optional. YUNA runs on CPU-only machines; an i5 with 8 GB RAM is enough. A GPU makes larger models faster, but it's not required to get started."),
+     "A dedicated GPU is optional. The published minimum is 8 GB RAM, but local AI performance depends on your CPU, available memory, graphics hardware, and model size. Some models may run slowly or may not fit on your system."),
     ("Can I change Yuna's personality?",
      "Yes, completely. Edit the system prompt directly from the settings panel. Name it, set the tone, define how she responds. You can also create entirely separate characters."),
     ("What's the refund policy?",
@@ -192,12 +192,12 @@ def build_models():
 <h2>Local or cloud: which should you pick?</h2>
 <table><tr><th></th><th>Local (Ollama)</th><th>Cloud (API key)</th></tr>
 <tr><td>Privacy</td><td>Local prompts are processed on your PC</td><td>Requests are sent to the provider</td></tr>
-<tr><td>Internet</td><td>Only for the first model download</td><td>Required</td></tr>
-<tr><td>Cost</td><td>Free after you buy YUNA</td><td>Provider usage fees</td></tr>
+<tr><td>Internet</td><td>Needed for downloads and online features; local chat can work offline after model download</td><td>Required for requests</td></tr>
+<tr><td>Cost</td><td>No per-request provider fee; uses your PC and electricity</td><td>Provider usage fees may apply</td></tr>
 <tr><td>Speed</td><td>Depends on your hardware</td><td>Fast on any PC</td></tr></table>
 <p>See the <a href="/requirements/">system requirements</a> or the <a href="/faq/">FAQ</a>.</p>"""
     page("ai-models", "AI Models for YUNA: Ollama, OpenAI, Claude, Gemini, DeepSeek, Groq",
-         "Run YUNA with local Ollama models or connect your own OpenAI, Claude, Gemini, DeepSeek or Groq API key. Fully offline option, no subscription.",
+         "Run compatible local Ollama models with YUNA or connect your own cloud AI provider. Local chat can work offline after model download; online features and cloud providers require an internet connection.",
          body)
 
 
@@ -218,7 +218,7 @@ def build_requirements():
 <h2>Mac and Linux</h2>
 <p>YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced. More answers in the <a href="/faq/">FAQ</a>.</p>"""
     page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, No GPU Needed",
-         "YUNA runs on an i5 or Ryzen 5 with 8 GB RAM, with no GPU required. Windows 10 and 11. Offline after the first model download.",
+         "YUNA supports Windows 10 and 11, with 8 GB RAM as the published minimum and no dedicated GPU requirement. Local model performance depends on the hardware and model selected.",
          body)
 
 
