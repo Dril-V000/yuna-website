@@ -153,8 +153,6 @@ FAQS = [
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
     ("Is a YUNA license required?",
      "The Windows download is free. A Basic or Pro license is purchased separately on the YUNA website to activate the selected license tier."),
-    ("What is different about YUNA Pro?",
-     "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience through Microsoft Store."),
     ("Can I use my own OpenAI or Claude API key?",
      "Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and more. Enter your API key in settings and use any model you have access to."),
     ("Does it run without a GPU?",
