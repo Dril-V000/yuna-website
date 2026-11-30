@@ -53,7 +53,7 @@ Quantized versions of this model fit comfortably on almost any modern hardware c
 
 ## A Practical Option for Windows Users
 
-Developers looking for a lightweight desktop experience often seek out integrated desktop utilities that bundle local runtimes with user-facing interfaces. For Windows users who want a local AI companion with a Live2D face, YUNA is one practical option. It provides a visual frontend for running offline language models while maintaining user privacy and local control. More details and downloads can be found at https://ko-fi.com/s/45662d5cc0 on Ko-fi.
+Developers looking for a lightweight desktop experience often seek out integrated desktop utilities that bundle local runtimes with user-facing interfaces. For Windows users who want a local AI companion with a Live2D face, YUNA is one practical option. It provides a visual frontend for running offline language models while maintaining user privacy and local control. More details and downloads can be found on the [YUNA editions page](https://yunaai.online/#editions).
 
 ---
 
