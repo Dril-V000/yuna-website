@@ -59,7 +59,7 @@ To make the experience usable, apply these optimization strategies:
 
 ## A Practical Option for Windows Users
 
-Navigating local artificial intelligence setups on standard hardware can sometimes feel tedious when dealing purely with command-line interfaces and configuration files. If you are operating on a Windows machine and looking for a practical option for Windows users who want a local AI companion with a Live2D face, you can explore [YUNA](https://ko-fi.com/s/45662d5cc0), which packages local model integration into an accessible desktop application.
+Navigating local artificial intelligence setups on standard hardware can sometimes feel tedious when dealing purely with command-line interfaces and configuration files. If you are operating on a Windows machine and looking for a practical option for Windows users who want a local AI companion with a Live2D face, you can explore [YUNA Basic on Microsoft Store and YUNA Pro on GitHub](https://yunaai.online/#editions), which packages local model integration into an accessible desktop application.
 
 ---
 
