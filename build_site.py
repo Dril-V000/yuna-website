@@ -115,7 +115,7 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
-<a href="https://ko-fi.com/code7" rel="noopener">Support</a><br>&copy; 2026 YUNA</footer>
+<a href="/#contact" rel="noopener">Buy a license</a><br>&copy; 2026 YUNA</footer>
 </body>
 </html>
 """
@@ -148,7 +148,7 @@ FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Where can I get YUNA Basic and YUNA Pro?",
-     "YUNA is free to download for Windows. Download Basic from the Microsoft Store or Pro from the official GitHub release page. Basic and Pro licenses are sold on this website for $10 and $15 respectively. PayPal accepts both plans; Ko-fi is available for Pro."),
+     "YUNA is free to download for Windows. Download Basic from the Microsoft Store or Pro from the official GitHub release page. Basic and Pro licenses are sold on this website for $10 and $15 respectively. Payhip sells both Basic ($10) and Pro ($15) with automatic delivery of the purchase files and license instructions to your checkout email. PayPal is also available, but PayPal orders are fulfilled manually after payment verification and delivery may take some time."),
     ("What is different about YUNA Pro?",
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
     ("Is a YUNA license required?",
