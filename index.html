@@ -460,7 +460,8 @@ body.ty-mode>#thank-you{display:flex!important}
     <h3>Help bring the next chapter of YUNA to life</h3>
     <p>Your contribution helps me continue improving YUNA, fixing bugs, and funding development of YUNA Code. Community donations and investment will make it possible to dedicate more time and resources to the project. Every contribution is appreciated.</p>
     <div class="row">
-      <a href="https://ko-fi.com/code7" target="_blank" rel="noopener noreferrer" class="btn">Support YUNA on Ko-fi</a>
+      <a href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer" class="btn">Buy YUNA Basic · $10</a>
+      <a href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer" class="btn ghost">Buy YUNA Pro · $15</a>
       <a href="mailto:hello@yunaai.online?subject=YUNA%20Investment%20or%20Partnership" class="btn ghost">Discuss investment or partnership</a>
     </div>
   </div>
@@ -517,15 +518,18 @@ body.ty-mode>#thank-you{display:flex!important}
 
   <div class="buy" id="contact">
     <div class="tabs" role="tablist">
-      <button class="tab" id="tab-kofi" type="button" onclick="switchPay('kofi')" role="tab" aria-selected="false" aria-controls="panel-kofi">Ko-fi · Pro</button>
-      <button class="tab active" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="true" aria-controls="panel-pp">PayPal · Basic / Pro</button>
+      <button class="tab active" id="tab-payhip" type="button" onclick="switchPay('payhip')" role="tab" aria-selected="true" aria-controls="panel-payhip">Payhip · Instant delivery</button>
+      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · Manual delivery</button>
     </div>
 
-    <div class="panel" id="panel-kofi" role="tabpanel">
-      <div class="price-big">$15 <small>Pro · one-time payment</small></div>
-      <ol class="steps"><li>Choose a contribution of $15 or more on Ko-fi.</li><li>Send your Ko-fi receipt through Discord or email so we can verify the Pro order.</li><li>Receive your Pro license key and download the Pro edition from GitHub.</li></ol>
-      <a href="https://ko-fi.com/s/45662d5cc0" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Get YUNA Pro on Ko-fi</a>
-      <p class="small">Ko-fi checkout is for the Pro license. To buy a Basic or Pro license with PayPal, choose the plan in the PayPal tab. Both Windows downloads are free.</p>
+    <div class="panel active" id="panel-payhip" role="tabpanel">
+      <div class="price-big">Instant <small>automatic license delivery</small></div>
+      <p class="small" style="margin:.35rem 0 1rem">Choose your edition below. Payhip automatically delivers your purchase files and license instructions to the email address used at checkout.</p>
+      <div class="pp-plans">
+        <a class="po" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><b>YUNA Basic · $10</b><span>Lifetime license · Automatic delivery</span></a>
+        <a class="po" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><b>YUNA Pro · $15</b><span>Lifetime license · Up to 3 keys · Automatic delivery</span></a>
+      </div>
+      <p class="small">After checkout, check the email address you used on Payhip, including its spam folder. Follow the included instructions to activate your license. Windows downloads are free.</p>
     </div>
 
     <div class="panel active" id="panel-pp" role="tabpanel">
@@ -540,7 +544,7 @@ body.ty-mode>#thank-you{display:flex!important}
       <div id="pp-pro-wrap" style="display:none">
         <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
       </div>
-      <p class="small">License keys are delivered after payment is verified. Keep your PayPal transaction ID. The thank-you page does not verify payment by itself. Windows downloads are free and are linked in the license cards above.</p>
+      <p class="small">PayPal orders are fulfilled manually after payment verification. Your license key will be sent by email; manual delivery may take some time. Keep your PayPal transaction ID and contact support if needed. Windows downloads are free.</p>
     </div>
 
     <div class="help">
@@ -555,7 +559,7 @@ body.ty-mode>#thank-you{display:flex!important}
     </div>
   </div>
 
-  <div class="note" style="max-width:760px;margin-top:1.5rem">Enjoying YUNA? <a href="https://ko-fi.com/code7" target="_blank" rel="noopener noreferrer"><b>Support the project on Ko-fi</b></a> and help add new features.</div>
+  <div class="note" style="max-width:760px;margin-top:1.5rem">Ready to get YUNA? Purchase <a href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer"><b>Basic</b></a> or <a href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer"><b>Pro</b></a> through Payhip for automatic delivery.</div>
 </div></section>
 
 <section id="faq" class="alt"><div class="w">
@@ -629,11 +633,11 @@ body.ty-mode>#thank-you{display:flex!important}
     <div class="ck">✓</div>
     <h2>Thank you for your purchase!</h2>
     <p style="color:var(--mute)">
-  Your license order is completed after payment is verified. This checkout accepts both Basic ($10) and Pro ($15) license purchases. Windows downloads are free and are linked in the license cards.
+  Thank you for supporting YUNA! If you purchased through Payhip, your purchase files and license instructions are delivered automatically by Payhip to the email address used at checkout. If you paid through PayPal, delivery is manual after payment verification and may take some time. Windows downloads are free.
 </p>
     <ol>
-      <li><b>Open Discord or email.</b> Contact support with your Ko-fi receipt or PayPal transaction ID.</li>
-      <li><b>Confirm your plan.</b> Tell us whether you purchased Basic ($10) or Pro ($15), and include the email address for delivery.</li>
+      <li><b>Open Discord or email.</b> For PayPal purchases, contact support with your PayPal transaction ID. Payhip purchases are delivered automatically by email.</li>
+      <li><b>Confirm your plan.</b> For PayPal, tell us whether you purchased Basic ($10) or Pro ($15), and include the email address where you want the key sent.</li>
       <li><b>Receive your license key.</b> Download YUNA for free from the relevant Windows download link and activate the license.</li>
     </ol>
     <div class="row">
@@ -668,7 +672,7 @@ function tf(el){
   if(!open){it.classList.add('open');el.setAttribute('aria-expanded','true');}
 }
 function switchPay(id){
-  ['pp','kofi'].forEach(function(k){
+  ['payhip','pp'].forEach(function(k){
     var on=(k===id),tab=document.getElementById('tab-'+k),panel=document.getElementById('panel-'+k);
     if(tab){tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');}
     if(panel)panel.classList.toggle('active',on);
@@ -827,7 +831,7 @@ window.loadPayPal=function(){
     if(which==='basic')renderHosted('KKXAYU67ZVMR2','#paypal-container-KKXAYU67ZVMR2','#paypal-wrap-basic');
     else if(which==='pro')renderHosted('5XJJ8XDLXC2RS','#paypal-container-5XJJ8XDLXC2RS','#paypal-wrap-pro');
   };
-  // PayPal is the default checkout so Basic buyers see their payment option immediately.
+  // Payhip is the default checkout; PayPal remains available with manual fulfillment.
   window.addEventListener('DOMContentLoaded',function(){
     window.loadPayPal().then(function(){window.__renderPP('basic');}).catch(function(err){
       console.warn('[YUNA] PayPal checkout could not initialize:',err);
