@@ -12,7 +12,7 @@ We're excited to launch the **YUNA blog** — a space for updates, tutorials, an
 
 ## Why a blog?
 
-YUNA is built for privacy-first, offline AI. We think the tools should be as **transparent** as the philosophy. This blog is where we pull back the curtain.
+YUNA is built around local-first AI, with optional cloud providers and online features when you choose to use them. We think the tools should be as **transparent** as the philosophy. This blog is where we pull back the curtain.
 
 ### A quick code sample
 
