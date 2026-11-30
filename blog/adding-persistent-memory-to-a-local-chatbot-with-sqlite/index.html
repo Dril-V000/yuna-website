@@ -128,7 +128,7 @@ if __name__ == &quot;__main__&quot;:
 <p>To keep your local ai chatbot memory efficient, implement a sliding window or a summarization routine. The simple script above uses a hard limit on the SQL query via LIMIT 10, which grabs the ten most recent messages. While effective for short-term recall, this can drop important details discussed earlier in the chat. </p>
 <p>A more robust production approach involves periodically reading older messages, passing them to a fast local model to generate a paragraph summary, and storing that summary in a separate table or as a system prompt at the beginning of the message array. This keeps storage footprint minimal while preserving long-term context without bloating RAM.</p>
 <h2 id="a-practical-option-for-windows-users">A Practical Option for Windows Users</h2>
-<p>Writing custom Python scripts and managing local databases offers maximum control, but it requires continuous maintenance and terminal interaction. If you prefer a pre-built setup, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face, and you can find more details at https://ko-fi.com/s/45662d5cc0.</p>
+<p>Writing custom Python scripts and managing local databases offers maximum control, but it requires continuous maintenance and terminal interaction. If you prefer a pre-built setup, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face, and you can compare the Microsoft Store Basic edition and GitHub Pro edition on the [YUNA editions page](https://yunaai.online/#editions).</p>
 <hr />
 <p>Disclosure: I am the developer of YUNA, the software mentioned in the last section.</p></div></article>
 <div class="cta-box"><strong>Choose your YUNA edition</strong><br>
