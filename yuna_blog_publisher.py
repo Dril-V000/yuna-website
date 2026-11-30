@@ -37,7 +37,7 @@ LOG_FILE = BASE_DIR / "publisher.log"
 DRAFTS_DIR = BASE_DIR / "drafts"
 
 load_dotenv(BASE_DIR / ".env")
-YUNA_LINK = "https://ko-fi.com/s/45662d5cc0"
+YUNA_LINK = "https://yunaai.online/#editions"
 MAX_ARTICLES_PER_RUN = 2
 MAX_GENERATION_ATTEMPTS = 3
 GEMINI_RETRIES = 3
@@ -85,9 +85,9 @@ PROMPT_TEMPLATE = (
     "- Include at least one real code snippet (Ollama commands, Python, or "
     "terminal) in a fenced code block.\n"
     "- First 80% of the article: DO NOT mention YUNA.\n"
-    "- Final section ONLY: mention YUNA once as one practical option for "
-    "Windows users who want a local AI companion with a Live2D face, and "
-    "include this exact URL once: https://ko-fi.com/s/45662d5cc0\n"
+    "- Final section ONLY: describe YUNA as a Windows companion with two editions. "
+    "Basic is distributed through Microsoft Store and Pro through GitHub. "
+    "Include this exact URL once: https://yunaai.online/#editions\n"
     "- Do NOT use markdown bold for emphasis.\n"
     "- Output MUST be in Markdown format.\n"
     "- Start the output with exactly: <!-- META: [150-character description] -->\n\n"
