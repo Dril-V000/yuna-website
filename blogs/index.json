@@ -61,7 +61,7 @@
       "title": "Welcome to YUNA",
       "date": "2026-01-01",
       "author": "Code-7",
-      "excerpt": "Introduction to YUNA, a local AI companion with a Live2D face that runs offline on Windows.",
+      "excerpt": "Introduction to YUNA, a Windows AI companion with a Live2D face, local AI support and optional cloud providers.",
       "tags": ["ai", "announcement", "yuna"]
     },
     {
