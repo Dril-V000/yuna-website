@@ -104,12 +104,13 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 {ld}
 </head>
 <body>
-<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#pricing">Get YUNA</a></nav>
+<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#editions">Choose edition</a></nav>
 <main class="wrap">
 {body}
-<div class="cta-box"><strong>YUNA: local AI companion with a Live2D face</strong><br>
-<span class="meta">Runs offline on Windows. Pay once, from $10.</span><br>
-<a class="btn" href="/#pricing">See pricing</a></div>
+<div class="cta-box"><strong>Choose your YUNA edition</strong><br>
+<span class="meta">Basic is on Microsoft Store. Pro is the advanced GitHub edition.</span><br>
+<a class="btn" href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Get Basic · Microsoft Store</a>
+<a class="btn" href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Get Pro · GitHub</a></div>
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
@@ -131,8 +132,7 @@ def app_schema(extra=None):
         "name": "YUNA",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "description": "Local AI companion with voice conversation and a Live2D animated face. "
-                       "Runs offline, no subscription.",
+        "description": "Windows AI companion with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic is distributed through Microsoft Store; Pro is distributed through GitHub.",
         "url": SITE + "/",
         "image": OG_IMAGE,
         "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"},
@@ -145,7 +145,7 @@ def app_schema(extra=None):
 # --------------------------------------------------------------------------- FAQ
 FAQS = [
     ("Does YUNA need an internet connection?",
-     "Only on first launch to download the AI model. After that it's fully offline. No cloud calls, no telemetry, nothing leaves your machine."),
+     "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Can I use my own OpenAI or Claude API key?",
      "Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and more. Enter your API key in settings and use any model you have access to."),
     ("Does it run without a GPU?",
@@ -153,9 +153,9 @@ FAQS = [
     ("Can I change Yuna's personality?",
      "Yes, completely. Edit the system prompt directly from the settings panel. Name it, set the tone, define how she responds. You can also create entirely separate characters."),
     ("What's the refund policy?",
-     "Due to the digital nature of the product, we offer support-first resolution. If YUNA doesn't work on your machine and we're unable to fix the issue, you may request a refund within 7 days of purchase, minus any applicable transfer fees or taxes."),
+     "Refund requests are reviewed under the YUNA Terms of Service and applicable consumer-protection laws. Please contact support within 14 days of purchase where possible. This does not limit any longer or mandatory rights under applicable law."),
     ("Does it work on Mac or Linux?",
-     "Currently Windows 10 and 11 only. Mac and Linux support are planned for a future release. Existing license holders will get access at no extra cost."),
+     "YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced."),
     ("How do I transfer my license to a new PC?",
      "Contact us through Discord or email with your license key and proof of purchase. We'll deactivate the old device and reactivate on your new machine, free of charge."),
 ]
@@ -169,7 +169,7 @@ def build_faq():
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS],
     }]
     page("faq", "YUNA FAQ: Offline Use, GPU, Pricing, Refunds & Licenses",
-         "Answers about YUNA, the local AI companion: offline use, GPU requirements, API keys, personalities, refunds and license transfers.",
+         "Answers about YUNA Basic on Microsoft Store and YUNA Pro on GitHub, local and cloud AI, Windows tools, licenses, refunds and support.",
          f'<h1>YUNA frequently asked questions</h1><p class="lead">Quick answers about running YUNA, licenses and support.</p>{items}',
          schema)
 
@@ -179,7 +179,7 @@ def build_models():
     body = """<h1>Use any AI model with YUNA: local or via API</h1>
 <p class="lead">YUNA is a voice AI companion with a Live2D face. The "brain" is up to you: run a model fully on your PC with Ollama, or connect your own API key.</p>
 <h2>Run locally with Ollama</h2>
-<p>Any Ollama model works out of the box. If it runs on Ollama, it runs in YUNA, with no configuration. Whatever you have pulled (Qwen, DeepSeek-R1, Llama, Gemma, Mistral and others) appears automatically. Nothing leaves your machine and no API key is needed.</p>
+<p>Connect a compatible model through Ollama running on your PC. The models available to YUNA depend on your Ollama installation and the app's supported connection format. When you use a local Ollama model, prompts are processed on your device rather than sent to a cloud AI provider. An internet connection is still needed for model downloads and online features.</p>
 <h2>Connect a cloud provider with your own API key</h2>
 <ul>
 <li><strong>OpenAI</strong>: use any GPT model your key can access.</li>
@@ -191,7 +191,7 @@ def build_models():
 <p>Enter the key in settings, pick the model you like and switch whenever you want.</p>
 <h2>Local or cloud: which should you pick?</h2>
 <table><tr><th></th><th>Local (Ollama)</th><th>Cloud (API key)</th></tr>
-<tr><td>Privacy</td><td>Everything stays on your PC</td><td>Messages go to the provider</td></tr>
+<tr><td>Privacy</td><td>Local prompts are processed on your PC</td><td>Requests are sent to the provider</td></tr>
 <tr><td>Internet</td><td>Only for the first model download</td><td>Required</td></tr>
 <tr><td>Cost</td><td>Free after you buy YUNA</td><td>Provider usage fees</td></tr>
 <tr><td>Speed</td><td>Depends on your hardware</td><td>Fast on any PC</td></tr></table>
@@ -213,10 +213,10 @@ def build_requirements():
 <li><strong>OS:</strong> Windows 10 or Windows 11</li></ul>
 <h2>Recommended</h2>
 <p>Core i7 / Ryzen 7, 16 GB RAM and a dedicated CUDA GPU. Larger models such as Llama 3.1 8B and Gemma 2 9B run noticeably faster.</p>
-<h2>Internet</h2>
-<p>Needed only on first launch to download the model. After that YUNA works fully offline, with no cloud and no telemetry.</p>
+<h2>Internet connection</h2>
+<p>Internet is needed for model downloads, web search, license validation, and cloud AI providers. Local chat with an already-downloaded Ollama model can work offline. Cloud prompts are sent to the provider you select.</p>
 <h2>Mac and Linux</h2>
-<p>Not yet. They are planned, and existing license holders will get access at no extra cost. More answers in the <a href="/faq/">FAQ</a>.</p>"""
+<p>YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced. More answers in the <a href="/faq/">FAQ</a>.</p>"""
     page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, No GPU Needed",
          "YUNA runs on an i5 or Ryzen 5 with 8 GB RAM, with no GPU required. Windows 10 and 11. Offline after the first model download.",
          body)
