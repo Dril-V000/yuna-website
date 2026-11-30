@@ -62,7 +62,7 @@ Choose LM Studio if you prefer a graphical interface for browsing Hugging Face, 
 
 ## A Practical Option for Windows Users
 
-While command-line tools and heavy desktop suites cover most development scenarios, some desktop users prefer a more integrated, ambient experience for their local AI tasks. For Windows users seeking a lightweight, practical option that combines local LLM capabilities with an interactive interface, [YUNA](https://ko-fi.com/s/45662d5cc0) serves as a functional local AI companion featuring a Live2D face, allowing you to run models locally while maintaining a visual desktop assistant.
+While command-line tools and heavy desktop suites cover most development scenarios, some desktop users prefer a more integrated, ambient experience for their local AI tasks. For Windows users seeking a lightweight, practical option that combines local LLM capabilities with an interactive interface, [YUNA Basic on Microsoft Store and YUNA Pro on GitHub](https://yunaai.online/#editions) serves as a functional local AI companion featuring a Live2D face, allowing you to run models locally while maintaining a visual desktop assistant.
 
 ---
 
