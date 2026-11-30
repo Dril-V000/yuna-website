@@ -125,7 +125,7 @@ A more robust production approach involves periodically reading older messages, 
 
 ## A Practical Option for Windows Users
 
-Writing custom Python scripts and managing local databases offers maximum control, but it requires continuous maintenance and terminal interaction. If you prefer a pre-built setup, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face, and you can find more details at https://ko-fi.com/s/45662d5cc0.
+Writing custom Python scripts and managing local databases offers maximum control, but it requires continuous maintenance and terminal interaction. If you prefer a pre-built setup, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face, and you can find more details on the [YUNA editions page](https://yunaai.online/#editions).
 
 ---
 
