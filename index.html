@@ -517,18 +517,19 @@ body.ty-mode>#thank-you{display:flex!important}
   </div>
 
   <div class="buy" id="contact">
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tab-payhip" type="button" onclick="switchPay('payhip')" role="tab" aria-selected="true" aria-controls="panel-payhip">Payhip · Instant delivery</button>
+      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · Manual delivery</button>
+    </div>
     <div class="panel active" id="panel-payhip" role="tabpanel">
       <div class="price-big">Instant <small>automatic license delivery</small></div>
       <p class="small" style="margin:.35rem 0 1rem">Choose your edition below. Payhip automatically delivers your purchase files and license instructions to the email address used at checkout.</p>
       <div class="pp-plans">
-        <a class="po" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><b>YUNA Basic · $10</b><span>Lifetime license · Automatic delivery</span></a>
-        <a class="po" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><b>YUNA Pro · $15</b><span>Lifetime license · Up to 3 keys · Automatic delivery</span></a>
+        <a class="btn" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer">Buy YUNA Basic · $10</a>
+        <a class="btn" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer">Buy YUNA Pro · $15</a>
       </div>
       <p class="small">After checkout, check the email address you used on Payhip, including its spam folder. Follow the included instructions to activate your license. Windows downloads are free.</p>
-      <div style="margin-top:1rem;text-align:center">
-        <button class="btn ghost" type="button" onclick="switchPay('pp')">Prefer PayPal? Pay manually instead</button>
-        <p class="small" style="margin-top:.5rem">Payhip checkout above provides automatic delivery. PayPal orders are fulfilled manually and may take some time.</p>
-      </div>
+      <p class="small" style="margin-top:1rem">Payhip provides automatic delivery. Prefer PayPal? Select the PayPal tab above. PayPal orders are fulfilled manually and may take some time.</p>
     </div>
 
     <div class="panel" id="panel-pp" role="tabpanel">
@@ -544,9 +545,6 @@ body.ty-mode>#thank-you{display:flex!important}
         <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
       </div>
       <p class="small">PayPal orders are fulfilled manually after payment verification. Your license key will be sent by email; manual delivery may take some time. Keep your PayPal transaction ID and contact support if needed. Windows downloads are free.</p>
-      <div style="margin-top:1rem;text-align:center">
-        <button class="btn ghost" type="button" onclick="switchPay('payhip')">← Back to Payhip automatic checkout</button>
-      </div>
     </div>
 
     <div class="help">
