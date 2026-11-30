@@ -104,13 +104,14 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 {ld}
 </head>
 <body>
-<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#editions">Choose edition</a></nav>
+<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#contact">Buy a license</a></nav>
 <main class="wrap">
 {body}
-<div class="cta-box"><strong>Choose your YUNA edition</strong><br>
-<span class="meta">Basic is on Microsoft Store. Pro is the advanced GitHub edition.</span><br>
-<a class="btn" href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Get Basic · Microsoft Store</a>
-<a class="btn" href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Get Pro · GitHub</a></div>
+<div class="cta-box"><strong>YUNA is free to download for Windows</strong><br>
+<span class="meta">Basic license: $10 · Pro license: $15. Licenses are purchased on this website.</span><br>
+<a class="btn" href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Free download · Basic</a>
+<a class="btn" href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Free download · Pro</a>
+<a class="btn" href="/#contact">Buy a license</a></div>
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
@@ -132,10 +133,10 @@ def app_schema(extra=None):
         "name": "YUNA",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "description": "Windows AI companion with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic is distributed through Microsoft Store; Pro is distributed through GitHub.",
+        "description": "Free Windows AI companion download with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic and Pro licenses are sold on the YUNA website.",
         "url": SITE + "/",
         "image": OG_IMAGE,
-        
+        "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"},
     }
     if extra:
         s.update(extra)
@@ -147,7 +148,11 @@ FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Where can I get YUNA Basic and YUNA Pro?",
-     "YUNA Basic is distributed through the Microsoft Store. YUNA Pro is the advanced edition distributed through the official GitHub release page. The edition you choose determines which features and Windows tools are available."),
+     "YUNA is free to download for Windows. Download Basic from the Microsoft Store or Pro from the official GitHub release page. Basic and Pro licenses are sold on this website for $10 and $15 respectively. PayPal accepts both plans; Ko-fi is available for Pro."),
+    ("What is different about YUNA Pro?",
+     "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
+    ("Is a YUNA license required?",
+     "The Windows download is free. A Basic or Pro license is purchased separately on the YUNA website to activate the selected license tier."),
     ("What is different about YUNA Pro?",
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience through Microsoft Store."),
     ("Can I use my own OpenAI or Claude API key?",
@@ -173,7 +178,7 @@ def build_faq():
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS],
     }]
     page("faq", "YUNA FAQ: Offline Use, GPU, Pricing, Refunds & Licenses",
-         "Answers about YUNA Basic on Microsoft Store and YUNA Pro on GitHub, local and cloud AI, Windows tools, licenses, refunds and support.",
+         "Answers about free YUNA Windows downloads, Basic and Pro license prices, local and cloud AI, Windows tools, refunds and support.",
          f'<h1>YUNA frequently asked questions</h1><p class="lead">Quick answers about running YUNA, licenses and support.</p>{items}',
          schema)
 
@@ -208,8 +213,8 @@ def build_models():
 # --------------------------------------------------------------------------- Requirements
 def build_requirements():
     body = """<h1>YUNA system requirements: GPU optional</h1>
-<p class="lead">YUNA targets Windows PCs. A dedicated graphics card is not required to launch the app, but local AI model performance depends on your hardware and model choice.</p>
-<p>Choose <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Basic from Microsoft Store</a> or <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Pro from GitHub</a>. Pro includes expanded Windows and shell tools for experienced users.</p>
+<p class="lead">YUNA is free to download for Windows. A dedicated graphics card is not required to launch the app, but local AI model performance depends on your hardware and model choice.</p>
+<p>Download <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Basic free from Microsoft Store</a> or <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Pro free from GitHub</a>. Buy a Basic license for $10 or a Pro license for $15 on the <a href="/#contact">YUNA website</a>. Pro includes expanded Windows and shell tools for experienced users.</p>
 <h2>Minimum</h2>
 <ul><li><strong>CPU:</strong> Intel Core i5 6th gen or AMD Ryzen 5 1600 / FX-8350</li>
 <li><strong>RAM:</strong> 8 GB (16 GB recommended)</li>
@@ -223,7 +228,7 @@ def build_requirements():
 <h2>Mac and Linux</h2>
 <p>YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced. More answers in the <a href="/faq/">FAQ</a>.</p>"""
     page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, GPU Optional",
-         "YUNA supports Windows 10 and 11, with 8 GB RAM as the published minimum. A dedicated GPU is optional; local model performance depends on the hardware and model selected.",
+         "YUNA is a free Windows download supporting Windows 10 and 11, with 8 GB RAM as the published minimum. Basic and Pro licenses are purchased separately on the website.",
          body)
 
 
