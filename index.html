@@ -273,9 +273,9 @@ body.ty-mode>#thank-you{display:flex!important}
   <div>
     <span class="pill">Version 1.3 · Windows 10 / 11</span>
     <h1>Your AI companion. <em>Your desktop assistant.</em></h1>
-    <p class="sub">YUNA is free to download for Windows. Buy a Basic or Pro license here: Basic gives you the core companion experience, while Pro adds expanded Windows and shell tools for experienced users. Use local AI with Ollama or connect a cloud provider you choose.</p>
+    <p class="sub">Download YUNA for Windows for free. Purchase a one-time Basic or Pro license on this website: Basic unlocks the core companion experience, while Pro adds expanded Windows and shell tools for experienced users. Use local AI with Ollama or connect a cloud provider you choose.</p>
     <div class="row">
-      <a href="#contact" class="btn">Buy a License</a>
+      <a href="#contact" class="btn">Buy Basic / Pro License</a>
     </div>
     <div class="row" style="margin-top:.8rem">
       <a href="#demo" class="btn ghost">Watch the demo</a>
@@ -517,18 +517,18 @@ body.ty-mode>#thank-you{display:flex!important}
 
   <div class="buy" id="contact">
     <div class="tabs" role="tablist">
-      <button class="tab active" id="tab-kofi" type="button" onclick="switchPay('kofi')" role="tab" aria-selected="true" aria-controls="panel-kofi">Ko-fi · Pro</button>
-      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · Basic / Pro</button>
+      <button class="tab" id="tab-kofi" type="button" onclick="switchPay('kofi')" role="tab" aria-selected="false" aria-controls="panel-kofi">Ko-fi · Pro</button>
+      <button class="tab active" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="true" aria-controls="panel-pp">PayPal · Basic / Pro</button>
     </div>
 
-    <div class="panel active" id="panel-kofi" role="tabpanel">
+    <div class="panel" id="panel-kofi" role="tabpanel">
       <div class="price-big">$15 <small>Pro · one-time payment</small></div>
       <ol class="steps"><li>Choose a contribution of $15 or more on Ko-fi.</li><li>Send your Ko-fi receipt through Discord or email so we can verify the Pro order.</li><li>Receive your Pro license key and download the Pro edition from GitHub.</li></ol>
       <a href="https://ko-fi.com/s/45662d5cc0" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%">Get YUNA Pro on Ko-fi</a>
       <p class="small">Ko-fi checkout is for the Pro license. To buy a Basic or Pro license with PayPal, choose the plan in the PayPal tab. Both Windows downloads are free.</p>
     </div>
 
-    <div class="panel" id="panel-pp" role="tabpanel">
+    <div class="panel active" id="panel-pp" role="tabpanel">
       <div class="pp-plans">
         <button class="po selected" type="button" id="pp-plan-basic" onclick="selectPlan('basic')" aria-pressed="true"><b>Basic · $10</b><span>Standard companion license · 1 device</span></button>
         <button class="po" type="button" id="pp-plan-pro" onclick="selectPlan('pro')" aria-pressed="false"><b>Pro · $15</b><span>Advanced Windows tools · up to 3 keys</span></button>
@@ -827,6 +827,14 @@ window.loadPayPal=function(){
     if(which==='basic')renderHosted('KKXAYU67ZVMR2','#paypal-container-KKXAYU67ZVMR2','#paypal-wrap-basic');
     else if(which==='pro')renderHosted('5XJJ8XDLXC2RS','#paypal-container-5XJJ8XDLXC2RS','#paypal-wrap-pro');
   };
+  // PayPal is the default checkout so Basic buyers see their payment option immediately.
+  window.addEventListener('DOMContentLoaded',function(){
+    window.loadPayPal().then(function(){window.__renderPP('basic');}).catch(function(err){
+      console.warn('[YUNA] PayPal checkout could not initialize:',err);
+      var msg=document.querySelector('#paypal-wrap-basic .pp-skel-text');
+      if(msg)msg.textContent='PayPal could not load. Please refresh or contact support.';
+    });
+  });
 })();
 (function(){
   if(typeof window.showThankYou==='function'&&!window.showThankYou.__wrapped){
