@@ -87,7 +87,7 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 {ld}
 </head>
 <body>
-<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#contact">Buy a license</a></nav>
+<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#pricing">Choose edition</a></nav>
 <main class="wrap">
 {body}
 <div class="cta-box">
@@ -101,7 +101,7 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
-<a href="/#contact" rel="noopener">Buy a license</a><br>&copy; 2026 YUNA</footer>
+<a href="/#pricing" rel="noopener">Choose edition</a><br>&copy; 2026 YUNA</footer>
 </body>
 </html>
 """
