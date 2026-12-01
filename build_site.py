@@ -72,6 +72,9 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico">
 <meta name="theme-color" content="#F7F4FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="{og_type}">
