@@ -30,43 +30,26 @@ OG_IMAGE = SITE + "/preview/og-image.png"
 TODAY = date.today().isoformat()
 E = html.escape
 
-CSS = """:root{--bg:#04040c;--card:#0d0d1f;--border:rgba(110,150,255,.14);--accent:#64b5f6;--accent2:#a78bfa;--text:#eef1ff;--text2:#9aa3cc;--text3:#5a6390}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap;padding:.85rem 1.5rem;background:rgba(4,4,12,.92);border-bottom:1px solid var(--border)}
-nav .logo{font-weight:700;letter-spacing:5px;color:var(--accent);text-decoration:none;margin-right:auto}
-nav a{color:var(--text2);text-decoration:none;font-size:.9rem}
-nav a:hover{color:var(--accent)}
-nav a.cta{background:linear-gradient(135deg,#64b5f6,#a78bfa);color:#04040c;padding:.45rem 1rem;border-radius:9px;font-weight:700}
-.wrap{max-width:820px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
-h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.15;margin-bottom:1rem}
-h2{font-size:1.45rem;margin:2.2rem 0 .7rem}
-h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:#7dd3fc}
-p,li{color:var(--text2);margin:.7rem 0}
-ul,ol{padding-left:1.5rem}
-a{color:var(--accent)}
-.lead{font-size:1.1rem}
-.card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.3rem;margin:1rem 0;text-decoration:none}
-a.card:hover{border-color:rgba(110,150,255,.45)}
-.card h2,.card h3{margin:0 0 .4rem;color:var(--text)}
-.card p{margin:.3rem 0}
-.meta{color:var(--text3);font-size:.85rem}
-.stars{color:#fbbf24;letter-spacing:2px}
-.md pre{background:#07071a;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow-x:auto}
-.md code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
-.md img{max-width:100%;border-radius:10px}
-.md table{border-collapse:collapse;width:100%}
-.md th,.md td{border-bottom:1px solid var(--border);padding:.5rem;text-align:left}
-.md blockquote{border-left:3px solid var(--accent2);padding-left:1rem;margin:1rem 0}
-.cta-box{margin-top:2.5rem;padding:1.4rem;border:1px solid var(--border);border-radius:12px;background:var(--card);text-align:center}
-.cta-box a.btn{display:inline-block;margin-top:.6rem;background:linear-gradient(135deg,#64b5f6,#a78bfa);color:#04040c;padding:.6rem 1.4rem;border-radius:9px;font-weight:700;text-decoration:none}
-footer{text-align:center;padding:2rem 1rem;border-top:1px solid var(--border);color:var(--text3);font-size:.85rem}
-footer a{color:var(--text2)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+CSS = """
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--surface-alt:#faf9fe;--ink:#211d2b;--muted:#716c7d;--line:#ebe7f2;--purple:#7254d8;--purple-hover:#6042c3;--deep:#49328f;--lavender:#f7f4ff;--shadow:0 12px 36px rgba(45,31,85,.07);--heading:Manrope,system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--purple);text-underline-offset:3px}a:hover{color:var(--purple-hover)}:focus-visible{outline:3px solid rgba(114,84,216,.35);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:clamp(.7rem,2vw,1.3rem);flex-wrap:wrap;min-height:70px;padding:.75rem max(24px,calc((100vw - 1160px)/2));background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav .logo{margin-right:auto;color:var(--ink);font:800 1.35rem var(--heading);letter-spacing:.17em;text-decoration:none}nav a{color:#625d6d;text-decoration:none;font-size:.9rem;font-weight:650}nav a:hover{color:var(--purple)}nav a.cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.65rem 1.05rem;border:1px solid var(--purple);border-radius:11px;background:var(--purple);color:#fff;font-weight:750;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+nav a.cta:hover,.btn:hover{background:var(--purple-hover);border-color:var(--purple-hover);color:#fff;transform:translateY(-1px)}.btn.secondary{background:#fff;border-color:#d8cfee;color:var(--deep);box-shadow:none}.btn.secondary:hover{background:var(--lavender);border-color:#b9a8ea;color:var(--deep)}
+.wrap{width:min(920px,calc(100% - 48px));margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) 0 4.5rem}
+h1,h2,h3{font-family:var(--heading);color:var(--ink);line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(2.1rem,5vw,3.35rem);font-weight:800;margin:0 0 1rem}h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:2.25rem 0 .7rem}h3{font-size:1.12rem;margin:1.4rem 0 .45rem}
+p,li{color:#625d6d;margin:.7rem 0}ul,ol{padding-left:1.45rem}a{overflow-wrap:anywhere}.lead{font-size:1.12rem;color:var(--muted);max-width:760px}
+.card{display:block;margin:1rem 0;padding:1.25rem 1.35rem;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none}.card:hover{border-color:#cfc2ec;transform:translateY(-2px)}.card h2,.card h3{margin:0 0 .4rem;color:var(--ink)}.card p{margin:.35rem 0;color:var(--muted)}
+.meta{color:#817b8d;font-size:.85rem}.stars{color:#a8752c;letter-spacing:2px}.md{overflow-wrap:anywhere}.md pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:12px;background:#f7f5fa;color:#302a3c}.md code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.md img{max-width:100%;height:auto;border-radius:12px}.md table{width:100%;border-collapse:collapse}.md th,.md td{padding:.65rem;border-bottom:1px solid var(--line);text-align:left}.md blockquote{margin:1rem 0;padding:.3rem 1rem;border-left:3px solid var(--purple);color:var(--muted);background:var(--lavender)}
+.cta-box{margin-top:3rem;padding:clamp(1.4rem,4vw,2rem);border:1px solid #e5ddf7;border-radius:20px;background:linear-gradient(135deg,#faf9fe,#f4efff);text-align:center}.cta-box h2{margin:0 0 .45rem}.cta-box p{max-width:680px;margin:.4rem auto 1rem}.cta-box .actions{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1rem}.cta-box a{margin:.2rem}
+footer{padding:2rem 1.2rem;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.86rem;text-align:center}footer a{color:#655c78;margin:0 .4rem}footer a:hover{color:var(--purple)}
+@media(max-width:680px){nav{gap:.45rem .8rem;padding:1rem 18px}nav .logo{width:100%;margin:0}nav a:not(.logo):not(.cta){font-size:.82rem}.wrap{width:calc(100% - 36px)}.lead{font-size:1.02rem}.cta-box .actions{flex-direction:column}.cta-box .btn{width:100%}.md table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 """
 
 NAV = [("/#features", "Features"), ("/ai-models/", "AI Models"), ("/requirements/", "Requirements"),
-       ("/faq/", "FAQ"), ("/blog/", "Blog")]
+       ("/faq/", "FAQ"), ("/reviews/", "Reviews"), ("/blog/", "Blog")]
 
 generated = []  # URL paths for the sitemap, e.g. "blog/"
 
@@ -88,7 +71,7 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico">
-<meta name="theme-color" content="#04040c">
+<meta name="theme-color" content="#F7F4FF">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="{og_type}">
@@ -107,11 +90,14 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 <nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#contact">Buy a license</a></nav>
 <main class="wrap">
 {body}
-<div class="cta-box"><strong>YUNA is free to download for Windows</strong><br>
-<span class="meta">Basic license: $10 · Pro license: $15. Licenses are purchased on this website.</span><br>
-<a class="btn" href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Free download · Basic</a>
-<a class="btn" href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Free download · Pro</a>
-<a class="btn" href="/#contact">Buy a license</a></div>
+<div class="cta-box">
+<h2>Choose your YUNA edition</h2>
+<p>YUNA is a paid Windows product. Choose a lifetime license: Basic for $10 or Pro for $15. One payment, no recurring YUNA subscription.</p>
+<div class="actions">
+<a class="btn" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer">Get Basic · $10</a>
+<a class="btn" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer">Get Pro · $15</a>
+<a class="btn secondary" href="/#contact">PayPal alternative</a>
+</div></div>
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
@@ -133,7 +119,7 @@ def app_schema(extra=None):
         "name": "YUNA",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "description": "Free Windows AI companion download with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic and Pro licenses are sold on the YUNA website.",
+        "description": "Paid Windows AI companion with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic lifetime license $10; Pro lifetime license $15.",
         "url": SITE + "/",
         "image": OG_IMAGE,
         "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"},
@@ -148,11 +134,11 @@ FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Where can I get YUNA Basic and YUNA Pro?",
-     "YUNA is free to download for Windows. Download Basic from the Microsoft Store or Pro from the official GitHub release page. Basic and Pro licenses are sold on this website for $10 and $15 respectively. Payhip sells both Basic ($10) and Pro ($15) with automatic delivery of the purchase files and license instructions to your checkout email. PayPal is also available, but PayPal orders are fulfilled manually after payment verification and delivery may take some time."),
+     "YUNA is a paid Windows software product. Choose a lifetime Basic license for $10 or a lifetime Pro license for $15. After purchasing, install Basic from the Microsoft Store or Pro from the official GitHub release. Payhip automatically delivers the purchase files and license instructions to your checkout email. PayPal is also available, but PayPal orders are fulfilled manually after payment verification and delivery may take some time."),
     ("What is different about YUNA Pro?",
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
-    ("Is a YUNA license required?",
-     "The Windows download is free. A Basic or Pro license is purchased separately on the YUNA website to activate the selected license tier."),
+    ("Is YUNA free?",
+     "No. YUNA is a paid Windows software product. A paid Basic ($10) or Pro ($15) lifetime license is required for the edition you choose. Both are one-time purchases with no recurring YUNA subscription."),
     ("Can I use my own OpenAI or Claude API key?",
      "Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and more. Enter your API key in settings and use any model you have access to."),
     ("Does it run without a GPU?",
@@ -176,7 +162,7 @@ def build_faq():
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS],
     }]
     page("faq", "YUNA FAQ: Offline Use, GPU, Pricing, Refunds & Licenses",
-         "Answers about free YUNA Windows downloads, Basic and Pro license prices, local and cloud AI, Windows tools, refunds and support.",
+         "Answers about YUNA's paid Basic and Pro lifetime licenses, local and cloud AI, Windows tools, refunds and support.",
          f'<h1>YUNA frequently asked questions</h1><p class="lead">Quick answers about running YUNA, licenses and support.</p>{items}',
          schema)
 
@@ -211,8 +197,8 @@ def build_models():
 # --------------------------------------------------------------------------- Requirements
 def build_requirements():
     body = """<h1>YUNA system requirements: GPU optional</h1>
-<p class="lead">YUNA is free to download for Windows. A dedicated graphics card is not required to launch the app, but local AI model performance depends on your hardware and model choice.</p>
-<p>Download <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Basic free from Microsoft Store</a> or <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">Pro free from GitHub</a>. Buy a Basic license for $10 or a Pro license for $15 on the <a href="/#contact">YUNA website</a>. Pro includes expanded Windows and shell tools for experienced users.</p>
+<p class="lead">YUNA is a paid Windows application with two lifetime license editions. A dedicated graphics card is not required to launch the app, but local AI model performance depends on your hardware and model choice.</p>
+<p>Choose <strong>Basic ($10)</strong> or <strong>Pro ($15)</strong> as a one-time lifetime license on the <a href="/#pricing">YUNA website</a>. After purchase, install Basic from the <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc?hl=en-US&amp;gl=DZ">Microsoft Store</a> or Pro from the <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v">official GitHub release</a>. Pro includes expanded Windows and shell tools for experienced users.</p>
 <h2>Minimum</h2>
 <ul><li><strong>CPU:</strong> Intel Core i5 6th gen or AMD Ryzen 5 1600 / FX-8350</li>
 <li><strong>RAM:</strong> 8 GB (16 GB recommended)</li>
@@ -226,7 +212,7 @@ def build_requirements():
 <h2>Mac and Linux</h2>
 <p>YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced. More answers in the <a href="/faq/">FAQ</a>.</p>"""
     page("requirements", "YUNA System Requirements: Windows 10/11, 8 GB RAM, GPU Optional",
-         "YUNA is a free Windows download supporting Windows 10 and 11, with 8 GB RAM as the published minimum. Basic and Pro licenses are purchased separately on the website.",
+         "YUNA is a paid Windows application supporting Windows 10 and 11, with 8 GB RAM as the published minimum. Basic lifetime license $10; Pro lifetime license $15.",
          body)
 
 
