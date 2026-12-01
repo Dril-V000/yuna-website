@@ -30,8 +30,7 @@ OG_IMAGE = SITE + "/preview/og-image.png"
 TODAY = date.today().isoformat()
 E = html.escape
 
-CSS = """
-:root{color-scheme:light;--bg:#fff;--surface:#fff;--surface-alt:#faf9fe;--ink:#211d2b;--muted:#716c7d;--line:#ebe7f2;--purple:#7254d8;--purple-hover:#6042c3;--deep:#49328f;--lavender:#f7f4ff;--shadow:0 12px 36px rgba(45,31,85,.07);--heading:Manrope,system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+CSS = """:root{color-scheme:light;--bg:#fff;--surface:#fff;--surface-alt:#faf9fe;--ink:#211d2b;--muted:#716c7d;--line:#ebe7f2;--purple:#7254d8;--purple-hover:#6042c3;--deep:#49328f;--lavender:#f7f4ff;--shadow:0 12px 36px rgba(45,31,85,.07);--heading:Manrope,system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--purple);text-underline-offset:3px}a:hover{color:var(--purple-hover)}:focus-visible{outline:3px solid rgba(114,84,216,.35);outline-offset:3px}
 nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:clamp(.7rem,2vw,1.3rem);flex-wrap:wrap;min-height:70px;padding:.75rem max(24px,calc((100vw - 1160px)/2));background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
@@ -40,13 +39,12 @@ nav a.cta:hover,.btn:hover{background:var(--purple-hover);border-color:var(--pur
 .wrap{width:min(920px,calc(100% - 48px));margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) 0 4.5rem}
 h1,h2,h3{font-family:var(--heading);color:var(--ink);line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(2.1rem,5vw,3.35rem);font-weight:800;margin:0 0 1rem}h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:2.25rem 0 .7rem}h3{font-size:1.12rem;margin:1.4rem 0 .45rem}
 p,li{color:#625d6d;margin:.7rem 0}ul,ol{padding-left:1.45rem}a{overflow-wrap:anywhere}.lead{font-size:1.12rem;color:var(--muted);max-width:760px}
-.card{display:block;margin:1rem 0;padding:1.25rem 1.35rem;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none}.card:hover{border-color:#cfc2ec;transform:translateY(-2px)}.card h2,.card h3{margin:0 0 .4rem;color:var(--ink)}.card p{margin:.35rem 0;color:var(--muted)}
+.card{display:block;margin:1rem 0;padding:1.25rem 1.35rem;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none;transition:transform .18s,border-color .18s}.card:hover{border-color:#cfc2ec;transform:translateY(-2px)}.card h2,.card h3{margin:0 0 .4rem;color:var(--ink)}.card p{margin:.35rem 0;color:var(--muted)}
 .meta{color:#817b8d;font-size:.85rem}.stars{color:#a8752c;letter-spacing:2px}.md{overflow-wrap:anywhere}.md pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:12px;background:#f7f5fa;color:#302a3c}.md code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.md img{max-width:100%;height:auto;border-radius:12px}.md table{width:100%;border-collapse:collapse}.md th,.md td{padding:.65rem;border-bottom:1px solid var(--line);text-align:left}.md blockquote{margin:1rem 0;padding:.3rem 1rem;border-left:3px solid var(--purple);color:var(--muted);background:var(--lavender)}
 .cta-box{margin-top:3rem;padding:clamp(1.4rem,4vw,2rem);border:1px solid #e5ddf7;border-radius:20px;background:linear-gradient(135deg,#faf9fe,#f4efff);text-align:center}.cta-box h2{margin:0 0 .45rem}.cta-box p{max-width:680px;margin:.4rem auto 1rem}.cta-box .actions{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1rem}.cta-box a{margin:.2rem}
 footer{padding:2rem 1.2rem;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.86rem;text-align:center}footer a{color:#655c78;margin:0 .4rem}footer a:hover{color:var(--purple)}
 @media(max-width:680px){nav{gap:.45rem .8rem;padding:1rem 18px}nav .logo{width:100%;margin:0}nav a:not(.logo):not(.cta){font-size:.82rem}.wrap{width:calc(100% - 36px)}.lead{font-size:1.02rem}.cta-box .actions{flex-direction:column}.cta-box .btn{width:100%}.md table{display:block;overflow-x:auto}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-"""
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}"""
 
 NAV = [("/#features", "Features"), ("/ai-models/", "AI Models"), ("/requirements/", "Requirements"),
        ("/faq/", "FAQ"), ("/reviews/", "Reviews"), ("/blog/", "Blog")]
