@@ -80,7 +80,7 @@ This returns a JSON payload containing the generated response, execution statist
 
 ## A Practical Option for Windows Users
 
-When you want to expand beyond CLI interactions and are looking for a practical option for Windows users who want a local AI companion with a Live2D face, you can explore [YUNA Basic on Microsoft Store and YUNA Pro on GitHub](https://yunaai.online/#editions), which integrates smoothly with local backends like Ollama to provide an interactive desktop experience.
+When you want to expand beyond CLI interactions and are looking for a practical option for Windows users who want a local AI companion with a Live2D face, you can explore [YUNA Basic on Microsoft Store and YUNA Pro on GitHub](https://yunaai.online/#pricing), which integrates smoothly with local backends like Ollama to provide an interactive desktop experience.
 
 ---
 
