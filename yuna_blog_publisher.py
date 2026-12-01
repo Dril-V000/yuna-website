@@ -37,7 +37,7 @@ LOG_FILE = BASE_DIR / "publisher.log"
 DRAFTS_DIR = BASE_DIR / "drafts"
 
 load_dotenv(BASE_DIR / ".env")
-YUNA_LINK = "https://yunaai.online/#editions"
+YUNA_LINK = "https://yunaai.online/#pricing"
 MAX_ARTICLES_PER_RUN = 2
 MAX_GENERATION_ATTEMPTS = 3
 GEMINI_RETRIES = 3
@@ -85,9 +85,12 @@ PROMPT_TEMPLATE = (
     "- Include at least one real code snippet (Ollama commands, Python, or "
     "terminal) in a fenced code block.\n"
     "- First 80% of the article: DO NOT mention YUNA.\n"
-    "- Final section ONLY: describe YUNA as a Windows companion with two editions. "
-    "Basic is distributed through Microsoft Store and Pro through GitHub. "
-    "Include this exact URL once: https://yunaai.online/#editions\n"
+    "- Final section ONLY: describe YUNA as a PAID Windows software product with two lifetime license editions. "
+    "Basic costs $10 and Pro costs $15; both are one-time purchases with no recurring YUNA subscription. "
+    "Do not call YUNA free, a free app, a free download, or an optional upgrade to a free product. "
+    "Explain that after purchasing the chosen edition, customers install Basic from Microsoft Store or Pro from the official GitHub release. "
+    "Payhip provides automatic delivery of purchase files and license instructions; PayPal orders are fulfilled manually after payment verification and may take some time. "
+    "Include this exact URL once: https://yunaai.online/#pricing\n"
     "- Do NOT use markdown bold for emphasis.\n"
     "- Output MUST be in Markdown format.\n"
     "- Start the output with exactly: <!-- META: [150-character description] -->\n\n"
