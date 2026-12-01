@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-</a>
 <html lang="en">
 <head>
 <script>
@@ -19,21 +18,21 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUNA — Your Local AI Companion & Desktop Assistant for Windows</title>
+<title>YUNA — AI Companion &amp; Desktop Assistant for Windows</title>
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="./preview/favicon-32x32.png">
-<meta name="description" content="Download YUNA for Windows free. Buy a Basic license for $10 or Pro for $15 on our website. Voice, Live2D, local Ollama, cloud AI and desktop tools.">
+<meta name="description" content="Meet YUNA: a Windows AI companion with a Live2D character, voice chat, local Ollama support and practical desktop tools. Free app download; one-time Basic and Pro licenses.">
 <meta name="author" content="Code-7">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="YUNA — Your Local AI Companion & Desktop Assistant for Windows">
-<meta property="og:description" content="Basic license $10, Pro license $15. Voice, Live2D, local AI and desktop tools.">
+<meta property="og:description" content="A Windows AI companion with a living Live2D character, voice chat, local AI and useful desktop tools. Download free; choose a one-time license.">
 <meta property="og:image" content="https://yunaai.online/preview/og-image.png">
 <meta property="og:url" content="https://yunaai.online/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YUNA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YUNA — Your Local AI Companion & Desktop Assistant for Windows">
-<meta name="twitter:description" content="Free Windows download. Basic license $10, Pro license $15. Voice, Live2D, local AI and desktop tools.">
+<meta name="twitter:description" content="A Windows AI companion with a living Live2D character, voice chat, local AI and useful desktop tools. Download free; choose a one-time license.">
 <meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
 <link rel="canonical" href="https://yunaai.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,355 +242,407 @@ body.ty-mode>#thank-you{display:flex!important}
 #features .extra-card{background:var(--paper)}
 @media(max-width:860px){.more-sections{margin:1rem 1rem 2rem}}
 
+
+/* ===== Conversion-focused YUNA homepage refresh ===== */
+:root{color-scheme:dark;--bg:#08080e;--paper:#11111b;--ink:#f7f5ff;--mute:#b2aec4;--line:#292638;--v:#8668ff;--v2:#211a3e;--pk:#ff83a2;--ok:#55d6a6}
+body{background:radial-gradient(ellipse at 84% 2%,rgba(123,91,255,.12),transparent 34%),var(--bg)}
+.w{max-width:1160px}
+nav{background:rgba(8,8,14,.88);border-bottom-color:#ffffff12}
+nav .w{height:72px}
+.logo{letter-spacing:.16em}
+.links a{font-size:.9rem}
+.announcement{border-bottom:1px solid #ffffff10;background:#100e1b;color:#d9d3ef;font-size:.84rem}
+.announcement .w{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.announcement .w>div{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.announcement a{color:#cbbfff;font-weight:700;text-decoration:none;white-space:nowrap}
+.announcement-note{color:var(--mute)}
+.announcement-dot{width:8px;height:8px;border-radius:50%;background:#62d9a5;box-shadow:0 0 0 4px #62d9a522}
+.hero{padding:clamp(3.3rem,6vw,5.6rem) 0 4.5rem}
+.hero .w{grid-template-columns:minmax(0,1.05fr) minmax(340px,.88fr);gap:clamp(2rem,5vw,4.6rem)}
+.hero-copy{min-width:0}
+.pill{background:#211b3c;color:#d6ccff;border:1px solid #ffffff12}
+h1{font-size:clamp(2.75rem,5.5vw,4.6rem);letter-spacing:-.045em;line-height:1.02}
+h1 em{color:#ff91ad}
+.hero p.sub{max-width:590px;font-size:clamp(1.06rem,1.5vw,1.2rem);line-height:1.7;margin-bottom:1.55rem;color:#c0bbd0}
+.hero-actions{gap:.75rem}
+.hero-actions .btn{min-height:52px}
+.hero-watch{margin-top:1.1rem;font-size:.94rem}
+.hero-watch a{color:#d2c8ff;text-decoration:none;font-weight:700}
+.hero-facts{gap:1.5rem;margin-top:1.9rem}
+.hero-facts>div{font-size:.8rem;color:var(--mute)}
+.hero-facts b{font-size:1.03rem;margin-bottom:.12rem}
+.hero-fineprint{margin-top:1rem;font-size:.8rem;color:#918ca4;max-width:530px}
+.stage{height:540px;border-radius:230px 230px 30px 30px;background:radial-gradient(ellipse at 50% 76%,#8d5bff48,transparent 58%),radial-gradient(ellipse at 70% 16%,#ff789c2b,transparent 50%),#090811;box-shadow:0 26px 90px rgba(122,92,255,.15)}
+section{padding:5rem 0}
+.alt{background:rgba(255,255,255,.018);border-color:#ffffff12}
+.section-heading{max-width:720px;margin:0 0 2rem}
+.section-heading h2{margin:.65rem 0 .7rem;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em}
+.section-heading .sub{max-width:670px;font-size:1.04rem;line-height:1.7}
+.eyebrow{display:inline-flex;align-items:center;color:#c5b7ff;font-size:.72rem;font-weight:800;letter-spacing:.12em}
+.demo-section .section-heading{text-align:center;margin:0 auto 2rem}
+.demo-section .section-heading .sub{margin:0 auto}
+.video-frame{max-width:940px;margin:0 auto;overflow:hidden;border:1px solid #ffffff20;border-radius:20px;background:#030307;box-shadow:0 24px 70px #0008}
+.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.benefit-card{padding:1.55rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171522,#101018);min-height:225px}
+.benefit-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#8b70ff1d;color:#cfbfff;font-size:1.45rem;margin-bottom:1.15rem}
+.benefit-card h3{font-size:1.12rem;margin-bottom:.55rem}
+.benefit-card p{color:var(--mute);font-size:.94rem;line-height:1.7}
+.real-screens{margin-top:3rem}
+.real-screens-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.real-screens-heading h3{margin-top:.5rem;font-size:1.45rem}
+.real-screens-heading p{color:var(--mute);font-size:.86rem}
+.shots{margin-top:0;gap:1rem}
+.shot{border-radius:16px;background:#101018;border-color:#ffffff18}
+.shot img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+.shot figcaption{padding:.75rem 1rem}
+.shot button{padding:.4rem .85rem}
+.note{max-width:950px;margin:1.5rem auto 0;background:#15111a;border-color:#6a4b37;border-left-color:#f2b56e;color:#c4bdcc}
+.note b{color:#fff0d9}
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.step-card{padding:1.55rem;border:1px solid var(--line);border-radius:18px;background:#101018}
+.step-card>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#211a3e;color:#c9bcff;font-weight:800;font-size:.82rem;margin-bottom:1rem}
+.step-card h3{margin-bottom:.5rem}
+.step-card p{color:var(--mute);font-size:.93rem;line-height:1.7}
+.setup-links{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.5rem}
+.setup-links a{color:#c5b7ff;font-size:.9rem;font-weight:700;text-decoration:none}
+.reviews-wrap{padding:1.5rem 0 2.5rem}
+.reviews-wrap .rv-section{padding:3.5rem 1rem;background:transparent}
+.reviews-wrap .rv-grid{margin-top:2rem}
+.pricing-section{padding-top:4rem}
+.plans{max-width:940px;gap:1rem}
+.plan{padding:clamp(1.4rem,3vw,2rem);border-radius:20px;background:#11111b;border-color:#ffffff17}
+.plan.hot{border:1px solid #957cff;box-shadow:0 16px 55px #7b5bff17;background:linear-gradient(155deg,#171426,#101018)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.plan .n{color:#d4caff;letter-spacing:.12em;font-size:.78rem}
+.plan-label{font-size:.75rem;color:#aaa3bc;padding:.28rem .65rem;border:1px solid #ffffff18;border-radius:999px}
+.plan .p{font-size:3.35rem;letter-spacing:-.05em;margin:.8rem 0 .2rem}
+.plan-term{font-size:.83rem;color:#c1b8e0;font-weight:700}
+.plan-summary{margin-top:.75rem;color:var(--mute);font-size:.92rem}
+.plan ul{margin:1.2rem 0 1.4rem}
+.plan li{font-size:.9rem;line-height:1.55;padding:.42rem 0 .42rem 1.45rem}
+.plan li::before{color:#65d9a8}
+.plan-buy{width:100%;min-height:48px}
+.plan-download{display:block;text-align:center;margin-top:.85rem;font-size:.83rem;font-weight:700;color:#c5b7ff;text-decoration:none}
+.plan-download:hover{text-decoration:underline}
+.pricing-footnote{max-width:900px;margin:1.4rem auto 0;color:var(--mute);font-size:.86rem;line-height:1.65}
+.pricing-footnote p+p{margin-top:.45rem}
+.pricing-footnote a{color:#c5b7ff}
+.paypal-box{max-width:940px;margin:2rem auto 0;background:#101018;border-radius:18px;padding:1.5rem}
+.checkout-heading{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.checkout-heading h3{font-size:1.35rem;margin-top:.3rem}
+.checkout-heading p{max-width:470px;color:var(--mute);font-size:.86rem;line-height:1.6}
+.paypal-details{margin-top:1.2rem;border:1px solid #ffffff18;border-radius:13px;background:#09090f;overflow:hidden}
+.paypal-details>summary{padding:1rem 1.2rem;list-style:none;cursor:pointer;font-weight:700;color:#f5f1ff}
+.paypal-details>summary::-webkit-details-marker{display:none}
+.paypal-details>summary:after{content:"+";float:right;color:#c9bcff;font-size:1.2rem}
+.paypal-details[open]>summary:after{content:"−"}
+.paypal-inner{padding:1.2rem;border-top:1px solid #ffffff12}
+.paypal-inner .pp-plans{max-width:540px}
+.paypal-inner .pp-area{width:100%}
+.paypal-inner .total{max-width:540px;margin:0 auto 1rem}
+.faq{max-width:860px}
+.fi{border-color:#ffffff16}
+.fa{line-height:1.7}
+.fi.open .fa{max-height:500px}
+.technical-details{max-width:900px;margin:2rem auto 0;border:1px solid #ffffff18;border-radius:16px;background:#101018;overflow:hidden}
+.technical-details>summary{padding:1.1rem 1.3rem;color:#f5f1ff;list-style:none;cursor:pointer;font-weight:700}
+.technical-details>summary::-webkit-details-marker{display:none}
+.technical-details>summary:after{content:"+";float:right;color:#c9bcff}
+.technical-details[open]>summary:after{content:"−"}
+.technical-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.2rem;border-top:1px solid #ffffff12}
+.technical-grid h3{font-size:1rem;margin-bottom:.45rem}
+.technical-grid p{font-size:.87rem;color:var(--mute);line-height:1.7}
+.creator-section{padding:1rem 0 3rem}
+.about-panel{max-width:940px;margin:0 auto;background:#101018;border-color:#ffffff18}
+.about-content{padding:0 1.3rem 1.4rem}
+.cta{background:radial-gradient(ellipse at 50% 0%,#7c5cff24,transparent 65%),#0b0912;border-top:1px solid #ffffff16;padding:4.5rem 0}
+.cta .eyebrow{margin-bottom:1rem}
+.cta h2{font-size:clamp(2rem,4vw,3rem)}
+.cta p{max-width:630px;margin:.8rem auto 1.4rem;color:#c1bad4}
+.cta .row{justify-content:center}
+.cta .btn{background:#ff83a2;border-color:#ff83a2;color:#210b14}
+.cta .btn.ghost{background:transparent;border-color:#6a5a95;color:#e2dcf6}
+footer{border-top:1px solid #ffffff12}
+footer .w{max-width:1120px}
+footer .fl{gap:.8rem 1.2rem}
+footer .small{max-width:760px;margin-left:auto;margin-right:auto;line-height:1.65}
+@media(max-width:860px){
+  .hero .w{grid-template-columns:1fr;gap:2rem}
+  .stage{height:440px;order:-1;max-width:570px;width:100%;margin:0 auto;border-radius:190px 190px 24px 24px}
+  .benefit-grid,.steps-grid{grid-template-columns:1fr}
+  .benefit-card{min-height:0}
+  .technical-grid{grid-template-columns:1fr}
+  .checkout-heading{align-items:flex-start;flex-direction:column;gap:.75rem}
+}
+@media(max-width:640px){
+  .announcement .w{align-items:flex-start;padding-top:.7rem;padding-bottom:.7rem;flex-direction:column;gap:.4rem}
+  .announcement-note{display:none}
+  .hero{padding-top:2.5rem}
+  .hero-facts{gap:1rem}
+  section{padding:3.6rem 0}
+  .real-screens-heading{align-items:flex-start;flex-direction:column;gap:.3rem}
+  .plans{grid-template-columns:1fr}
+  .paypal-box{padding:1rem}
+  .paypal-inner{padding:.8rem}
+  .setup-links{gap:.8rem;flex-direction:column}
+}
+
 </style>
 <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YUNA", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Free Windows AI companion download with voice, Live2D, local Ollama support, optional cloud AI and desktop tools. Basic and Pro licenses are sold on the YUNA website.", "url": "https://yunaai.online/", "sameAs": ["https://code-7x.itch.io/yuna-ai"], "image": "https://yunaai.online/preview/og-image.png", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YUNA", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "description": "A Windows AI companion with Live2D, voice conversations, local Ollama support and optional Windows tools."", "url": "https://yunaai.online/", "sameAs": ["https://code-7x.itch.io/yuna-ai"], "image": "https://yunaai.online/preview/og-image.png", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "10", "highPrice": "15"}}</script>
 </head>
 <body>
+<nav id="mainNav">
+  <div class="w">
+    <a class="logo" href="#top" aria-label="YUNA home">YUNA</a>
+    <button class="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav(this)">☰</button>
+    <ul class="links" id="navLinks">
+      <li><a href="#features">Why YUNA</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#pricing" class="btn sm">Get YUNA</a>
+  </div>
+</nav>
 
-<nav id="mainNav"><div class="w">
-  <a class="logo" href="#top">YUNA</a>
-  <button class="tog" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav(this)">☰</button>
-  <ul class="links" id="navLinks">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#demo">See it in action</a></li>
-    <li><a href="/reviews/">Reviews</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="/blog/">Blog</a></li>
-  </ul>
-  <a href="#contact" class="btn sm">Buy a License</a>
-</div></nav>
-
-<div class="w">
-  <div class="saashub-trust"><span>YUNA Basic is now available on Microsoft Store</span></div>
+<div class="announcement">
+  <div class="w">
+    <div><span class="announcement-dot"></span><strong>YUNA Basic is available on the Microsoft Store</strong><span class="announcement-note">Free app download · Windows 10 / 11</span></div>
+    <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer">Get the app →</a>
+  </div>
 </div>
 
-<header class="hero" id="top"><div class="w">
-  <div>
-    <span class="pill">Version 1.3 · Windows 10 / 11</span>
-    <h1>Your AI companion. <em>Your desktop assistant.</em></h1>
-    <p class="sub">Download YUNA for Windows for free. Purchase a one-time Basic or Pro license on this website: Basic unlocks the core companion experience, while Pro adds expanded Windows and shell tools for experienced users. Use local AI with Ollama or connect a cloud provider you choose.</p>
-    <div class="row">
-      <a href="#contact" class="btn">Buy Basic / Pro License</a>
-    </div>
-    <div class="row" style="margin-top:.8rem">
-      <a href="#demo" class="btn ghost">Watch the demo</a>
-    </div>
-    <div class="facts"><div><b>Basic</b>Store edition</div><div><b>Pro</b>Advanced Windows access</div><div><b>Local AI</b>with Ollama</div></div>
-  </div>
-  <div class="stage" id="live2d-panel">
-    <canvas id="yuna-live2d"></canvas>
-    <div id="live2d-loading"><div class="spin"></div><span>Loading Yuna…</span></div>
-    <div class="cap">“Hi there! Did you miss me ”</div>
-  </div>
-</div></header>
-
-<section id="demo" class="alt"><div class="w">
-  <div class="ttl"><h2>See a real session</h2><p class="sub">Voice, Live2D face and local AI running together.</p></div>
-  <div style="max-width:880px;border-radius:18px;overflow:hidden;border:1px solid var(--line)">
-    <iframe src="https://www.youtube.com/embed/eqpU0-PWISY" title="YUNA — AI Companion Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>
-  </div>
-</div></section>
-
-<section id="features"><div class="w">
-  <div class="ttl"><h2>A companion for conversations and everyday PC tasks.</h2><p class="sub">Talk naturally, get practical help, and shape how YUNA looks and responds. Here’s what each feature means in daily use.</p></div>
-  <div class="extra-grid">
-    <article class="extra-card"><div class="extra-icon">✦</div><h3>A companion with a face and voice</h3><p>Talk naturally, hear replies aloud, and see a Live2D character react during the conversation.</p></article>
-    <article class="extra-card"><div class="extra-icon">⌘</div><h3>Useful desktop help</h3><p>Search the web, save notes, inspect project files, and get help with everyday Windows tasks.</p></article>
-    <article class="extra-card"><div class="extra-icon">◈</div><h3>Your choice of AI</h3><p>Use a local Ollama model or connect a cloud provider with your own API key.</p></article>
-  </div>
-  <div class="note warn"><b>You stay in control.</b> Supported commands and system-changing actions require your manual approval before execution. <b>YUNA Pro (GitHub) is intended for technically experienced Windows users:</b> approved operations can still cause data loss or system problems if used incorrectly. Review every prompt carefully and keep backups. Web search and cloud AI need an internet connection.</div>
-  <details class="more-inline">
-    <summary>Explore the detailed feature list</summary>
-    <div class="more-inline-content">
-
-  <div class="grp">
-    <h3>Useful actions, right from chat</h3>
-    <div>
-      <div class="items">
-        <div><b>Finds current information</b><span>Ask YUNA to search the web, then follow up in the same conversation instead of starting over with a separate search.</span></div>
-        <div><b>Opens the page you need</b><span>Ask her to open a link and it appears in your browser, ready for you to read or continue working.</span></div>
-        <div><b>Saves notes on your PC</b><span>Turn a thought or reminder into a local note you can find later, without moving it through another app.</span></div>
-        <div><b>Opens installed Windows apps</b><span>Ask for an app by name and YUNA can find it in your installed apps. She shows an approval step before launching it.</span></div>
-        <div><b>Finds information in project files</b><span>Ask YUNA to list folders or search text files for a name, setting, or line of code. File tools stay within the project area and skip protected files.</span></div>
-        <div><b>Edits files with a backup</b><span>YUNA can write or add text to project files after you approve. Before replacing an existing file, she can save a dated backup.</span></div>
-        <div><b>Checks your PC at a glance</b><span>Get basic Windows, processor, memory, and disk usage details through read-only checks—useful when you are troubleshooting or checking requirements.</span></div>
+<header class="hero" id="top">
+  <div class="w">
+    <div class="hero-copy">
+      <span class="pill">A Windows AI companion · Version 1.3</span>
+      <h1>A companion with a face. <em>An assistant for your PC.</em></h1>
+      <p class="sub">Meet YUNA: a voice-enabled AI companion with a living Live2D character and practical Windows tools. Chat with a local Ollama model, or connect the AI provider you choose.</p>
+      <div class="row hero-actions">
+        <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="btn">Download Basic — Free</a>
+        <a href="#pricing" class="btn ghost">Compare Basic &amp; Pro</a>
       </div>
-      <p class="sm" style="margin-top:.9rem;color:var(--mute);font-size:.9rem">Web search, opening links, and saving notes are built-in actions. Opening apps, changing files, and running shell commands use approval steps.</p>
+      <p class="hero-watch"><a href="#demo">Watch the real app in action ↓</a></p>
+      <div class="facts hero-facts">
+        <div><b>Live2D + voice</b>See and hear YUNA</div>
+        <div><b>Local AI option</b>With Ollama</div>
+        <div><b>One-time</b>No subscription</div>
+      </div>
+      <p class="hero-fineprint">The Windows app is free to download. Basic and Pro are separate one-time license purchases.</p>
+    </div>
+
+    <div class="stage" id="live2d-panel" aria-label="Live2D YUNA character">
+      <canvas id="yuna-live2d"></canvas>
+      <div id="live2d-loading"><div class="spin"></div><span>Loading Yuna…</span></div>
+      <div class="cap">“Hi there! Did you miss me?”</div>
+    </div>
+  </div>
+</header>
+
+<section id="demo" class="alt demo-section">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">REAL APP DEMO</span>
+      <h2>See YUNA in a real session.</h2>
+      <p class="sub">Watch the actual Windows app: voice conversation, Live2D animation and local AI working together.</p>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/eqpU0-PWISY" title="YUNA — AI Companion Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT MAKES YUNA DIFFERENT</span>
+      <h2>More personal than a chat window.</h2>
+      <p class="sub">YUNA brings conversation, a visible character and useful desktop help into one Windows app.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <article class="benefit-card">
+        <div class="benefit-icon">✦</div>
+        <h3>A character you can see and hear</h3>
+        <p>Talk or type, hear replies aloud and watch YUNA blink, speak and react through Live2D expressions.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon">⌘</div>
+        <h3>Choose where your AI runs</h3>
+        <p>Use Ollama for on-device conversations, or bring your own API key for supported cloud providers. Cloud usage fees are separate.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon">◈</div>
+        <h3>Useful help on Windows</h3>
+        <p>Search the web, open links, save notes and work with project files. Pro adds broader Windows tools for experienced users.</p>
+      </article>
+    </div>
+
+    <div class="real-screens">
+      <div class="real-screens-heading">
+        <div><span class="eyebrow">REAL SCREENSHOTS</span><h3>YUNA doing the work.</h3></div>
+        <p>These are screenshots from the application.</p>
+      </div>
       <div class="shots">
-        <figure class="shot"><img src="./preview/screenshot-search.png" alt="YUNA searching the web and answering a user question" loading="lazy"><figcaption>Web search <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'Web search')" aria-label="View web search screenshot">View</button></figcaption></figure>
-        <figure class="shot"><img src="./preview/screenshot-system.png" alt="YUNA checking Python version and saving a note locally" loading="lazy"><figcaption>System and notes <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'System and notes')" aria-label="View system screenshot">View</button></figcaption></figure>
+        <figure class="shot">
+          <img src="./preview/screenshot-search.png" alt="Screenshot of YUNA searching the web and answering a user question" loading="lazy">
+          <figcaption>Web search <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'YUNA web search screenshot')" aria-label="View web search screenshot">View</button></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./preview/screenshot-system.png" alt="Screenshot of YUNA checking a Windows system detail and saving a note" loading="lazy">
+          <figcaption>System information and notes <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'YUNA system and notes screenshot')" aria-label="View system screenshot">View</button></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="note warn"><b>You stay in control.</b> Actions that open apps, edit files or run system commands show an approval step first. Pro's advanced shell tools are intended for experienced Windows users; review every command carefully and keep backups. When you use a cloud AI provider or web search, an internet connection is required.</div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">GETTING STARTED</span>
+      <h2>Three steps. Your setup, your choice.</h2>
+      <p class="sub">No subscription and no YUNA cloud account needed for local Ollama conversations.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card"><span>01</span><h3>Download the Windows app</h3><p>Get Basic from Microsoft Store or Pro from the official GitHub release. Both app downloads are free.</p></article>
+      <article class="step-card"><span>02</span><h3>Choose your AI</h3><p>Connect Ollama for local conversations, or add your own API key for a supported cloud provider.</p></article>
+      <article class="step-card"><span>03</span><h3>Activate your license</h3><p>Choose Basic or Pro with a one-time payment. Payhip sends purchase instructions automatically; PayPal delivery is manual.</p></article>
+    </div>
+    <div class="setup-links">
+      <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer">Download Basic free ↗</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer">Download Pro free ↗</a>
+      <a href="/requirements/">Check system requirements ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-wrap">
+  <div class="w"><div id="reviews"></div></div>
+</section>
+
+<section id="pricing" class="pricing-section">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">SIMPLE, ONE-TIME PRICING</span>
+      <h2>Choose the YUNA license that fits.</h2>
+      <p class="sub">Pay once and keep your license. The Windows app downloads are free; the license unlocks the edition you choose.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-top"><div class="n">BASIC</div><span class="plan-label">The companion experience</span></div>
+        <div class="p">$10</div>
+        <p class="plan-term">One-time payment · Lifetime license</p>
+        <p class="plan-summary">For everyday conversations with YUNA.</p>
+        <ul>
+          <li>Live2D character, voice and text chat</li>
+          <li>Local Ollama or supported cloud AI</li>
+          <li>Conversation history and memory context</li>
+          <li>Custom characters and personalization</li>
+          <li>1 license key for 1 device</li>
+        </ul>
+        <a href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer" class="btn plan-buy">Buy Basic · $10</a>
+        <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="plan-download">Download the app free from Microsoft Store ↗</a>
+      </article>
+
+      <article class="plan hot">
+        <div class="plan-top"><div class="n">PRO</div><span class="plan-label">For advanced Windows workflows</span></div>
+        <div class="p">$15</div>
+        <p class="plan-term">One-time payment · Lifetime license</p>
+        <p class="plan-summary">Everything in Basic, plus expanded Windows capabilities.</p>
+        <ul>
+          <li>Everything in the Basic companion experience</li>
+          <li><b>Expanded CMD and PowerShell tools</b> with approval required</li>
+          <li><b>Broader Windows actions</b> for files, processes, services, network and Registry tasks, subject to safeguards</li>
+          <li>Early access to new features and beta releases</li>
+          <li>Priority technical support</li>
+          <li><b>Up to 3 separate license keys</b> for your devices or to gift</li>
+        </ul>
+        <a href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer" class="btn plan-buy">Buy Pro · $15</a>
+        <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer" class="plan-download">Download the app free from GitHub ↗</a>
+      </article>
+    </div>
+
+    <div class="pricing-footnote">
+      <p>Payhip provides automatic delivery to the email address used at checkout. YUNA does not include cloud-provider usage fees; those are billed by the provider you choose.</p>
+      <p>Need another payment method? <a href="#contact">PayPal is available below</a>, with manual delivery after payment verification.</p>
+    </div>
+
+    <div class="buy paypal-box" id="contact">
+      <div class="checkout-heading">
+        <div><span class="eyebrow">ALTERNATIVE PAYMENT</span><h3>Prefer PayPal?</h3></div>
+        <p>PayPal orders are verified manually. Your license key is sent by email after verification, so delivery may take some time.</p>
+      </div>
+      <details id="paypal-details" class="paypal-details">
+        <summary>Open secure PayPal checkout</summary>
+        <div class="paypal-inner">
+          <div class="pp-plans">
+            <button class="po selected" type="button" id="pp-plan-basic" onclick="selectPlan('basic')" aria-pressed="true"><b>Basic · $10</b><span>1 key · 1 device</span></button>
+            <button class="po" type="button" id="pp-plan-pro" onclick="selectPlan('pro')" aria-pressed="false"><b>Pro · $15</b><span>Up to 3 keys</span></button>
+          </div>
+          <div class="total"><span>Total due</span><strong id="pp-total-label">$10 USD · Basic</strong></div>
+          <div id="pp-basic-wrap">
+            <div class="pp-area" id="paypal-wrap-basic"><div id="paypal-container-KKXAYU67ZVMR2"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">PayPal checkout will load when opened…</span></div></div>
+          </div>
+          <div id="pp-pro-wrap" style="display:none">
+            <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">PayPal checkout will load when opened…</span></div></div>
+          </div>
+          <p class="small">Keep your PayPal transaction ID. After paying, contact support if you need to confirm the email address for delivery.</p>
+        </div>
+      </details>
+      <div class="help">
+        <b style="color:var(--ink)">Need help with payment or activation?</b>
+        <div class="row">
+          <a href="mailto:hello@yunaai.online?subject=YUNA%20Payment%20Help" class="btn ghost sm">Email YUNA Support</a>
+          <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Discord</a>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="grp">
-    <h3>PC troubleshooting, with your approval</h3>
-    <div>
-      <p style="color:var(--mute)">When a task needs a system command, YUNA explains a possible fix and shows you exactly what she plans to run. Use it to inspect logs, check a stuck port, or handle a repetitive task. Nothing runs until you approve it.</p>
-      <div class="items" style="margin-top:1rem">
-        <div><b>Describe the issue</b><span>For example: “Why is port 3000 stuck?”</span></div>
-        <div><b>Review the suggestion</b><span>YUNA shows the command and what it is meant to check.</span></div>
-        <div><b>Choose whether to run it</b><span>You approve the command, or decline it. Your choice is explicit.</span></div>
-        <div><b>Understand the result</b><span>YUNA reads the output and explains what it means in plain language.</span></div>
+<section id="faq" class="alt">
+  <div class="w">
+    <div class="section-heading"><span class="eyebrow">GOOD TO KNOW</span><h2>Questions before you download?</h2></div>
+    <div class="faq">
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Does YUNA need an internet connection?</div><div class="fa">An already-downloaded Ollama model can power local conversations on your PC. Internet is needed to download the app or model, use web search, or connect cloud AI providers.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Are my conversations private?</div><div class="fa">When you use a local Ollama model, prompts are processed on your PC. When you choose a cloud provider, your prompts are sent to that provider and handled under its policies. YUNA does not add its own telemetry.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">What is the difference between Basic and Pro?</div><div class="fa">Basic unlocks the core companion experience: Live2D, voice, chat, memory and AI-provider options. Pro includes those features plus expanded Windows and shell tools, early access, beta releases, priority support and up to 3 separate license keys. Pro's advanced tools are intended for experienced Windows users.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Do I need a dedicated GPU?</div><div class="fa">No dedicated GPU is required. A compatible local model can run on CPU, but speed depends on your processor, memory and the model you choose. 8 GB RAM is the minimum listed; 16 GB is recommended.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">How does delivery work?</div><div class="fa">Payhip automatically emails your purchase files and license instructions. PayPal orders are fulfilled manually after payment verification and may take some time.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Which operating systems are supported?</div><div class="fa">YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not currently supported.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">What is the refund policy?</div><div class="fa">Refund requests are reviewed under the Terms of Service and applicable consumer-protection laws. Contact support within 14 days of purchase where possible.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Can I move my license to another PC?</div><div class="fa">Yes. Contact support with your license key and proof of purchase. The old device can be deactivated and the license reactivated on a new device.</div></div>
+    </div>
+
+    <details class="technical-details">
+      <summary>Technical details and supported AI providers</summary>
+      <div class="technical-grid">
+        <div><h3>System requirements</h3><p>Windows 10 or 11 · Core i5 6th gen or Ryzen 5 1600 class CPU · 8 GB RAM minimum (16 GB recommended) · 2–8 GB storage depending on model. A dedicated GPU is optional.</p></div>
+        <div><h3>AI providers</h3><p>Ollama for local models, or supported providers including OpenAI, Anthropic Claude, Google Gemini, DeepSeek and Groq. Cloud providers require your own API key and may charge separately.</p></div>
+        <div><h3>Desktop tools and permissions</h3><p>Web search, opening links and saving notes are built in. Opening apps, editing files and running shell commands use approval steps. Review proposed actions before approving them.</p></div>
       </div>
-      <div class="note warn"><b>Always blocked:</b> deleting system folders, wiping drives, shutdown or reboot, registry deletion, changing accounts and passwords, turning off the firewall or Defender.</div>
-    </div>
+      <div class="setup-links"><a href="/ai-models/">AI models guide ↗</a><a href="/requirements/">Full system requirements ↗</a><a href="/faq/">Full FAQ ↗</a></div>
+    </details>
   </div>
+</section>
 
-  <div class="grp">
-    <h3>A more present conversation</h3>
-    <div class="items">
-      <div><b>Live2D expressions</b><span>YUNA blinks, lip-syncs, and changes expression as she speaks, so you can see the conversation as well as hear it.</span></div>
-      <div><b>Talk without typing</b><span>Speak hands-free and hear her reply aloud. You can interrupt when you want to add something or change direction.</span></div>
-      <div><b>Conversation context</b><span>Up to 8,000 characters of rolling context help YUNA keep track of what you have been discussing. Full chat history lets you revisit earlier sessions.</span></div>
-      <div><b>A tone that feels friendly</b><span>YUNA is designed for concise, warm replies that work well in voice conversations. Customize her prompt to adjust the style.</span></div>
-    </div>
-  </div>
-
-  <div class="grp">
-    <h3>Make YUNA fit you</h3>
-    <div>
-      <div class="items">
-        <div><b>Choose where AI runs</b><span>Use an Ollama model locally for on-device conversations, or connect a cloud provider when you want its models. Cloud requests go to the provider you select.</span></div>
-        <div><b>Pick a companion</b><span>Start with Yuna, Haru, or Majo, each with a distinct personality, or create a character that feels more like your own.</span></div>
-        <div><b>Set the conversation style</b><span>Switch between Smart, Fun, and Professional modes, then customize the prompt to guide how your companion responds.</span></div>
-        <div><b>Personalize the experience</b><span>Change the background and voice, and bring in a compatible Live2D model to give your desktop companion a look of your own.</span></div>
-      </div>
-      <p style="margin-top:1.2rem;font-weight:700">Connect the AI you prefer</p>
-      <div class="chips"><span>Ollama (local, any model)</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>DeepSeek</span><span>Groq</span></div>
-      <p class="small">Add your own API key for cloud providers; YUNA’s license does not include those providers’ usage fees.</p>
-    </div>
-  </div>
-</div></div>
-  </details>
-</div></section>
-<details class="more-sections">
-  <summary>Explore setup, AI models, characters, desktop tools and the roadmap</summary>
-  <div class="more-sections-content">
-
-<section class="alt"><div class="w">
-  <div class="ttl"><h2>Up and running in four steps</h2></div>
-  <ol class="steps" style="font-size:1rem;max-width:640px;margin-left:1.2rem">
-    <li><b style="color:var(--ink)">Choose your edition.</b> Get Basic from Microsoft Store or Pro from the official GitHub release.</li>
-    <li><b style="color:var(--ink)">Install YUNA.</b> Follow the setup and activation instructions for your edition.</li>
-    <li><b style="color:var(--ink)">Choose your AI.</b> Connect Ollama locally or configure a cloud provider with your own API key.</li>
-    <li><b style="color:var(--ink)">Start talking.</b> Use voice or text and customize your companion.</li>
-  </ol>
-  <h3 style="margin-top:2rem">Requirements</h3>
-  <div class="specs" style="margin-top:.8rem">
-    <div><b>CPU</b><span>Core i5 6th gen or Ryzen 5 1600</span></div>
-    <div><b>RAM</b><span>8 GB (16 GB recommended)</span></div>
-    <div><b>Storage</b><span>2–8 GB, depends on model</span></div>
-    <div><b>GPU</b><span>Optional, makes big models faster</span></div>
-    <div><b>System</b><span>Windows 10 or 11</span></div>
-    <div><b>Internet</b><span>First launch (model download), plus web search if you use it</span></div>
-  </div>
-</div></section>
-
-<section id="ai-setup" class="yuna-extra"><div class="w">
-  <div class="ttl"><h2>Choose the AI behind YUNA</h2><p class="sub">Your companion, your model, your choice. Start locally or connect a provider you already use.</p></div>
-  <div class="extra-grid">
-    <article class="extra-card"><div class="extra-icon">🦙</div><h3>Run AI locally with Ollama</h3><p>Connect local models through Ollama. Your prompts stay on your PC when you use a local model, and you don't need a cloud API key.</p><span class="extra-tag">Local-first option</span></article>
-    <article class="extra-card"><div class="extra-icon">☁️</div><h3>Connect cloud AI providers</h3><p>Use your own API key with supported providers such as OpenAI, Anthropic, Google Gemini, DeepSeek and Groq. You control which provider and model you connect.</p><span class="extra-tag">Bring your own API key</span></article>
-    <article class="extra-card"><div class="extra-icon">🔌</div><h3>OpenAI-compatible endpoints</h3><p>Connect compatible services using a custom base URL, model name and API key, where the provider supports the OpenAI-compatible API format.</p><span class="extra-tag">Custom endpoint support</span></article>
-  </div>
-  <p class="extra-note">Local and cloud modes work differently: Ollama can run on-device, while cloud providers process requests on their own infrastructure and may require internet access.</p>
-</div></section>
-<section id="characters" class="yuna-extra alt"><div class="w">
-  <div class="ttl"><h2>Meet your companions</h2><p class="sub">Start with a built-in character, then make the experience your own.</p></div>
-  <div class="extra-grid">
-    <article class="extra-card character"><div class="character-face">🌸</div><h3>Yuna</h3><p>Warm, curious and expressive. A friendly everyday companion with a playful personality.</p></article>
-    <article class="extra-card character"><div class="character-face">🌿</div><h3>Haru</h3><p>Calm, measured and focused. A more composed presence for thoughtful conversations and practical help.</p></article>
-    <article class="extra-card character"><div class="character-face">🧙‍♀️</div><h3>Majo</h3><p>A distinct character joining the YUNA family, with her own atmosphere and personality.</p></article>
-    <article class="extra-card character"><div class="character-face">🎨</div><h3>Your own character</h3><p>Customize the persona and appearance, change backgrounds and voices, or import a compatible Live2D model.</p></article>
-  </div>
-</div></section>
-<section id="shell-details" class="yuna-extra"><div class="w">
-  <div class="ttl"><h2>Real desktop help, with you in control</h2><p class="sub">YUNA can open installed apps and check basic system details. For more involved tasks, she can propose a Windows command, show it to you, and wait for approval.</p></div>
-  <div class="shell-detail-grid">
-    <article class="extra-card"><div class="extra-icon">📜</div><h3>Understand logs</h3><p>Ask YUNA to inspect relevant output or log information and explain what may have gone wrong.</p></article>
-    <article class="extra-card"><div class="extra-icon">🩺</div><h3>Diagnose problems</h3><p>Use shell commands to inspect processes, ports, versions and other system details when troubleshooting.</p></article>
-    <article class="extra-card"><div class="extra-icon">🧰</div><h3>Help with repetitive tasks</h3><p>Run suitable commands for development workflows and everyday PC tasks instead of manually switching between tools.</p></article>
-  </div>
-  <div class="approval-flow"><div><b>1 · You ask</b><span>Describe what you want YUNA to do.</span></div><div><b>2 · She proposes</b><span>The exact command is shown before execution.</span></div><div><b>3 · You approve</b><span>Nothing runs until you explicitly allow it.</span></div><div><b>4 · She explains</b><span>YUNA reads the result and explains what happened.</span></div></div>
-  <div class="safety-note"><b>Permission and safety matter.</b><p>Shell access is approval-gated and includes blocked-command protections for destructive actions. Review every command before approving it. No software safety filter can guarantee that every command or outcome is risk-free.</p></div>
-</div></section>
-<section id="v13" class="yuna-extra alt"><div class="w">
-  <div class="ttl"><h2>What's new in YUNA v1.3</h2><p class="sub">A major step from an animated AI companion toward a practical desktop assistant.</p></div>
-  <div class="timeline">
-    <div><span class="timeline-dot">✦</span><p><b>Desktop tools</b><br>Web search, opening links, saving notes and system information.</p></div>
-    <div><span class="timeline-dot">✦</span><p><b>Approval-based shell helper</b><br>YUNA can propose commands for troubleshooting and tasks, but waits for your approval.</p></div>
-    <div><span class="timeline-dot">✦</span><p><b>More expressive Live2D</b><br>Facial reactions respond to the conversation, alongside blinking and lip-sync.</p></div>
-    <div><span class="timeline-dot">✦</span><p><b>Refined companion experience</b><br>Improved character behavior, voice experience and memory handling.</p></div>
-  </div>
-  <div class="video-compare"><div><b>Want to see the difference?</b><p>Watch the YUNA vs Codex comparison to understand where each tool fits.</p></div><a class="btn-secondary" href="https://youtu.be/XkBnIoNM9RU" target="_blank" rel="noopener noreferrer">Watch YUNA vs Codex ↗</a></div>
-</div></section>
-<section id="yuna-code" class="yuna-extra alt"><div class="w">
-  <div class="ttl">
-    <span class="pill">Planned project · In preparation</span>
-    <h2>What’s next: YUNA Code</h2>
-    <p class="sub">I’m preparing to begin work on YUNA Code — a dedicated version of YUNA made specifically for programmers, coding, and software development.</p>
-  </div>
-  <div class="extra-grid">
-    <article class="extra-card">
-      <div class="extra-icon">⌨️</div>
-      <h3>Made for developers</h3>
-      <p>YUNA Code will be a developer-focused AI assistant, designed around programming tasks and everyday software development workflows.</p>
-      <span class="extra-tag">Programming-focused</span>
-    </article>
-    <article class="extra-card">
-      <div class="extra-icon">💻</div>
-      <h3>Local AI by design</h3>
-      <p>The project is planned as a local-first experience, using AI models that run on your own computer rather than requiring a cloud AI service for its core workflow.</p>
-      <span class="extra-tag">Run AI locally</span>
-    </article>
-    <article class="extra-card">
-      <div class="extra-icon">🚀</div>
-      <h3>Official announcement later</h3>
-      <p>I’ll share the official YUNA Code announcement after development is complete and enough funding has been secured through investors or community donations.</p>
-      <span class="extra-tag">More details after completion</span>
-    </article>
-  </div>
-  <div class="code-funding-panel">
-    <h3>Choose how to purchase YUNA</h3>
-    <p>Buy a Basic or Pro lifetime license through Payhip for automatic delivery. Prefer PayPal? You can still pay through the PayPal checkout above; PayPal orders are processed manually after payment verification and delivery may take some time.</p>
-    <div class="row">
-      <a href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer" class="btn">Buy YUNA Basic · $10</a>
-      <a href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer" class="btn ghost">Buy YUNA Pro · $15</a>
-      <a href="mailto:hello@yunaai.online?subject=YUNA%20Investment%20or%20Partnership" class="btn ghost">Discuss investment or partnership</a>
-    </div>
-  </div>
-</div></section>
-
-<section id="getting-started" class="yuna-extra"><div class="w">
-  <div class="ttl"><h2>From download to your first conversation</h2><p class="sub">A straightforward setup designed for Windows users.</p></div>
-  <div class="approval-flow setup-flow"><div><b>1 · Get your license</b><span>Choose Basic or Pro and complete your purchase.</span></div><div><b>2 · Download YUNA</b><span>Install or launch the Windows application and activate your key.</span></div><div><b>3 · Choose an AI model</b><span>Set up a local Ollama model or connect your preferred API provider.</span></div><div><b>4 · Start chatting</b><span>Talk by voice or text and customize your companion.</span></div></div>
-  <div class="extra-grid requirements-grid"><article class="extra-card"><h3>Operating system</h3><p>Windows 10 or Windows 11.</p></article><article class="extra-card"><h3>Memory</h3><p>8 GB RAM minimum; 16 GB recommended for a more comfortable local-model experience.</p></article><article class="extra-card"><h3>Processor</h3><p>Modern Intel Core i5 or AMD Ryzen 5 class processor recommended.</p></article><article class="extra-card"><h3>Graphics</h3><p>A dedicated GPU is not required. Compatible local models can run on CPU, though performance depends on the model and hardware.</p></article></div>
-</div></section>
-
-  </div>
-</details>
-<section id="pricing"><div class="w">
-  <div class="ttl" id="editions"><h2>Choose your license.</h2><p class="sub">YUNA for Windows is free to download. Purchase a Basic or Pro license here. Pro adds expanded Windows and shell tools for experienced users.</p></div>
-
-  <div class="plans">
-    <div class="plan">
-      <div class="n">Basic License</div>
-      <div class="p">$10</div>
-      <p class="small">One-time license for the standard YUNA companion experience. The Windows app download is free.</p>
-      <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="btn sm" style="margin-top:.8rem">Free download · Microsoft Store</a>
-      <ul>
-        <li>Standard YUNA companion experience</li>
-        <li>Voice, Live2D, supported AI providers, memory and custom characters</li>
-        <li>One license key for one device</li>
-        <li class="no">Early access to new features</li>
-        <li class="no">Beta version access</li>
-        <li class="no">Priority technical support</li>
-        <li class="no">Full character customization service</li>
-      </ul>
-    </div>
-
-    <div class="plan hot">
-      <div class="n">Pro License</div>
-      <div class="p">$15</div>
-      <p class="small">One-time license for expanded Windows and shell tools. The Pro Windows download is free.</p>
-      <ul>
-        <li>Everything in the Basic companion experience</li>
-        <li><b>Expanded CMD and PowerShell access</b> for advanced Windows workflows, with approval required</li>
-        <li><b>Broader Windows tools</b> for file, process, service, network and Registry tasks, subject to the app's safeguards</li>
-        <li><b>Early access to new features and beta releases</b></li>
-        <li><b>Priority technical support</b></li>
-        <li><b>Up to 3 separate license keys</b> — activate them on up to 3 devices or gift the extra keys</li>
-      </ul>
-      <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer" class="btn sm" style="margin-top:1rem">Free download · GitHub</a>
-    </div>
-  </div>
-
-  <div class="reviews-link">
-    <span>Before you buy, see what <b>real users</b> say about YUNA.</span>
-    <a href="/reviews/" class="btn ghost sm">Read reviews →</a>
-  </div>
-
-  <div class="buy" id="contact">
-    <div class="tabs" role="tablist">
-      <button class="tab active" id="tab-payhip" type="button" onclick="switchPay('payhip')" role="tab" aria-selected="true" aria-controls="panel-payhip">Payhip · Instant delivery</button>
-      <button class="tab" id="tab-pp" type="button" onclick="switchPay('pp')" role="tab" aria-selected="false" aria-controls="panel-pp">PayPal · Manual delivery</button>
-    </div>
-    <div class="panel active" id="panel-payhip" role="tabpanel">
-      <div class="price-big">Instant <small>automatic license delivery</small></div>
-      <p class="small" style="margin:.35rem 0 1rem">Choose your edition below. Payhip automatically delivers your purchase files and license instructions to the email address used at checkout.</p>
-      <div class="pp-plans">
-        <a class="btn" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer">Buy YUNA Basic · $10</a>
-        <a class="btn" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer">Buy YUNA Pro · $15</a>
-      </div>
-      <p class="small">After checkout, check the email address you used on Payhip, including its spam folder. Follow the included instructions to activate your license. Windows downloads are free.</p>
-      <p class="small" style="margin-top:1rem">Payhip provides automatic delivery. Prefer PayPal? Select the PayPal tab above. PayPal orders are fulfilled manually and may take some time.</p>
-    </div>
-
-    <div class="panel" id="panel-pp" role="tabpanel">
-      <div class="pp-plans">
-        <button class="po selected" type="button" id="pp-plan-basic" onclick="selectPlan('basic')" aria-pressed="true"><b>Basic · $10</b><span>Standard companion license · 1 device</span></button>
-        <button class="po" type="button" id="pp-plan-pro" onclick="selectPlan('pro')" aria-pressed="false"><b>Pro · $15</b><span>Advanced Windows tools · up to 3 keys</span></button>
-      </div>
-      <div class="total"><span>Total due</span><strong id="pp-total-label">$10 USD · Basic</strong></div>
-      <div id="pp-basic-wrap">
-        <div class="pp-area" id="paypal-wrap-basic"><div id="paypal-container-KKXAYU67ZVMR2"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
-      </div>
-      <div id="pp-pro-wrap" style="display:none">
-        <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">Loading secure PayPal checkout…</span></div></div>
-      </div>
-      <p class="small">PayPal orders are fulfilled manually after payment verification. Your license key will be sent by email; manual delivery may take some time. Keep your PayPal transaction ID and contact support if needed. Windows downloads are free.</p>
-    </div>
-
-    <div class="help">
-      <b style="color:var(--ink)">Payment methods don’t work for you?</b> Contact me and we’ll find a solution.
-      <div class="row">
-        <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Discord</a>
-        <a href="https://code-7x.itch.io/yuna-ai" target="_blank" rel="noopener noreferrer" class="btn ghost sm">itch.io</a>
-        <a href="mailto:hello@yunaai.online?subject=YUNA%20Payment%20Help" class="btn ghost sm">YUNA Support</a>
-        <a href="mailto:hello@yunaai.online?subject=YUNA%20License%20Purchase" class="btn ghost sm">Email to buy</a>
-        <a href="https://www.youtube.com/@code7kjt" target="_blank" rel="noopener noreferrer" class="btn ghost sm">YouTube</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="note" style="max-width:760px;margin-top:1.5rem">Ready to get YUNA? Purchase <a href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer"><b>Basic</b></a> or <a href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer"><b>Pro</b></a> through Payhip for automatic delivery.</div>
-</div></section>
-
-<section id="faq" class="alt"><div class="w">
-  <div class="ttl"><h2>Questions</h2></div>
-  <div class="faq">
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Does YUNA need internet?</div><div class="fa">Local chat with an already-downloaded Ollama model can work offline. Internet is needed for web search, downloads, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider. YUNA does not add its own telemetry.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Can I use my own OpenAI or Claude key?</div><div class="fa">Yes. YUNA supports OpenAI, Anthropic, DeepSeek, Google Gemini, Groq and more. Enter your key in settings.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Does it run without a GPU?</div><div class="fa">Yes. An i5 with 8 GB RAM is enough. A GPU only makes larger models faster.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Can I change her personality?</div><div class="fa">Completely. Edit the prompt in settings, or create separate characters.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">What is the refund policy?</div><div class="fa">Refund requests are reviewed under our Terms of Service and applicable consumer-protection laws. Please contact support within 14 days of purchase where possible.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Mac or Linux?</div><div class="fa">YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not supported, and no release date has been announced.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">How many devices or people can use a license?</div><div class="fa">A Basic license includes one key for one device. Pro includes up to 3 separate keys. Each key can be activated on one device at a time; you can use the keys on your devices or gift unused extra keys. Both licenses are purchased on this website, while the Windows downloads are free.</div></div>
-    <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">How do I move my licence to a new PC?</div><div class="fa">Contact us on Discord or email with your key and proof of purchase. We deactivate the old device and reactivate the new one, free of charge.</div></div>
-  </div>
-</div></section>
-
-<section class="about-section" aria-label="About the creator and project">
+<section class="creator-section">
   <div class="w">
     <details class="about-panel">
-      <summary>About the creator &amp; the project</summary>
+      <summary>About the creator and the project</summary>
       <div class="about-content">
         <h3>Independently built by Code-7</h3>
-        <p>Hi, I'm Code-7, the independent developer behind YUNA. I started the project to build something more personal than a standard chatbot: an AI companion with a voice, a living character, and useful desktop capabilities.</p>
-        <p>YUNA is developed and maintained independently. I work on the application, its features, testing, website, and user support. It is an ongoing project, and real user feedback helps guide what I improve next.</p>
-        <h4>What guides the project</h4>
-        <ul>
-          <li><b>User control:</b> actions that can affect your PC require your approval.</li>
-          <li><b>Choice:</b> use local AI with Ollama or connect a cloud provider you choose.</li>
-          <li><b>Transparency:</b> clear information about internet requirements, provider use, and feature limitations.</li>
-          <li><b>Continuous improvement:</b> user feedback and bug reports help shape future updates.</li>
-        </ul>
-        <p>YUNA is not presented as a finished, flawless product. It is an independently developed application that keeps evolving through testing and feedback. Thank you to everyone who tries it, reports an issue, leaves a review, or supports its development.</p>
+        <p>YUNA is an independently developed Windows app. I started it to build something more personal than a standard chatbot: an AI companion with a voice, a living character and practical desktop capabilities.</p>
+        <p>I work on the application, testing, updates and user support. Feedback from people who use YUNA helps guide what gets improved next.</p>
         <div class="row">
           <a href="https://github.com/Dril-V000/yuna-AI" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="/reviews/">User reviews</a>
@@ -602,49 +653,54 @@ body.ty-mode>#thank-you{display:flex!important}
     </details>
   </div>
 </section>
-<section class="cta"><div class="w">
-  <h2>Ready to meet Yuna?</h2>
-  <p>Download YUNA for Windows for free. Choose a Basic or Pro license on this website.</p>
-  <div class="row">
-    <a href="#contact" class="btn">Buy a License</a>
-    <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="btn ghost">Free Basic download</a>
-    <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer" class="btn ghost">Free Pro download</a>
-    <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost">Join Discord</a>
-    <a href="https://code-7x.itch.io/yuna-ai" target="_blank" rel="noopener noreferrer" class="btn ghost">YUNA on itch.io</a>
-  </div>
-</div></section>
 
-<footer><div class="w">
-  <div class="fl">
-    <a href="/ai-models/">AI Models Guide</a><a href="/requirements/">System Requirements</a><a href="/faq/">Full FAQ</a><a href="/reviews/">Reviews</a><a href="/blog/">Blog</a>
-    <a href="https://www.youtube.com/@code7kjt" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a href="https://code-7x.itch.io/yuna-ai" target="_blank" rel="noopener noreferrer">itch.io</a>
-    <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md" target="_blank" rel="noopener noreferrer">Terms of Service</a>
-    <a href="/privacy/">Privacy Policy</a>
-    <a href="https://github.com/Dril-V000/yuna-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
-    
+<section class="cta">
+  <div class="w">
+    <span class="eyebrow">YOUR WINDOWS DESKTOP, YOUR AI</span>
+    <h2>Ready to meet YUNA?</h2>
+    <p>Download the app for free, see how it works, then choose Basic or Pro when you're ready.</p>
+    <div class="row">
+      <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="btn">Download Basic — Free</a>
+      <a href="#pricing" class="btn ghost">Compare licenses</a>
+      <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost">Ask a question</a>
+    </div>
   </div>
-  <p>© 2026 Code-7 &amp; Merry Yuna · All rights reserved. Unauthorized reproduction or redistribution of YUNA is prohibited.</p>
-  <p class="small" style="margin-top:1rem">By downloading, installing, activating, or using YUNA, you acknowledge that you have read and agree to our <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, to the extent permitted by applicable law.</p>
-</div></footer>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fl">
+      <a href="/ai-models/">AI Models</a>
+      <a href="/requirements/">System Requirements</a>
+      <a href="/faq/">Full FAQ</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://www.youtube.com/@code7kjt" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://code-7x.itch.io/yuna-ai" target="_blank" rel="noopener noreferrer">itch.io</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+    </div>
+    <p>© 2026 Code-7 &amp; Merry Yuna · All rights reserved.</p>
+    <p class="small">By downloading, installing, activating or using YUNA, you acknowledge the <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, to the extent permitted by applicable law.</p>
+  </div>
+</footer>
 
 <section id="thank-you" aria-hidden="true">
   <div class="ty">
     <div class="ck">✓</div>
-    <h2>Thank you for your purchase!</h2>
-    <p style="color:var(--mute)">
-  Thank you for supporting YUNA! If you purchased through Payhip, your purchase files and license instructions are delivered automatically by Payhip to the email address used at checkout. If you paid through PayPal, delivery is manual after payment verification and may take some time. Windows downloads are free.
-</p>
+    <h2>Thank you for supporting YUNA!</h2>
+    <p style="color:var(--mute)">Payhip purchases include automatic delivery of the purchase files and license instructions by email. PayPal orders are delivered manually after payment verification and may take some time. Windows app downloads are free.</p>
     <ol>
-      <li><b>Open Discord or email.</b> For PayPal purchases, contact support with your PayPal transaction ID. Payhip purchases are delivered automatically by email.</li>
-      <li><b>Confirm your plan.</b> For PayPal, tell us whether you purchased Basic ($10) or Pro ($15), and include the email address where you want the key sent.</li>
-      <li><b>Receive your license key.</b> Download YUNA for free from the relevant Windows download link and activate the license.</li>
+      <li><b>Check your email.</b> For Payhip purchases, look for the automatic delivery email, including the spam folder.</li>
+      <li><b>For PayPal purchases, contact support.</b> Include your transaction ID and tell us whether you purchased Basic or Pro.</li>
+      <li><b>Install and activate YUNA.</b> Download the appropriate Windows app and follow the license instructions.</li>
     </ol>
     <div class="row">
       <a class="btn" href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer">Open Discord</a>
-      <a class="btn ghost" href="mailto:hello@yunaai.online?subject=YUNA%20Purchase%20%E2%80%94%20Licence%20Key%20Request&body=Hi%2C%20I%20just%20purchased%20YUNA.%0A%0APlan%3A%20(Basic%20or%20Pro)%0APayment%20method%3A%20PayPal%0ATransaction%20ID%3A%20%0A%0AThanks!">Email us instead</a>
+      <a class="btn ghost" href="mailto:hello@yunaai.online?subject=YUNA%20Purchase%20%E2%80%94%20License%20Help">Email support</a>
     </div>
-    <p class="small" style="margin-bottom:1rem">Keep your receipt as proof of purchase. We never ask for card details or wallet passwords.</p>
+    <p class="small">Keep your receipt as proof of purchase. We never ask for card details or wallet passwords.</p>
     <button class="back" type="button" onclick="hideThankYou()">← Back to the site</button>
   </div>
 </section>
@@ -704,7 +760,7 @@ function showThankYou(){
 function hideThankYou(){
   document.body.classList.remove('ty-mode');
   var ty=document.getElementById('thank-you');if(ty)ty.setAttribute('aria-hidden','true');
-  document.title='YUNA — Local AI Companion & Desktop Assistant for Windows';
+  document.title='YUNA — AI Companion & Desktop Assistant for Windows';
   if(location.hash==='#thank-you')history.replaceState(null,'',location.pathname+location.search);
 }
 function goThankYou(){if(location.hash==='#thank-you'){showThankYou();}else{location.hash='#thank-you';}}
@@ -831,12 +887,20 @@ window.loadPayPal=function(){
     if(which==='basic')renderHosted('KKXAYU67ZVMR2','#paypal-container-KKXAYU67ZVMR2','#paypal-wrap-basic');
     else if(which==='pro')renderHosted('5XJJ8XDLXC2RS','#paypal-container-5XJJ8XDLXC2RS','#paypal-wrap-pro');
   };
-  // Payhip is the default checkout; PayPal remains available with manual fulfillment.
+  // Load PayPal only when a visitor opens the optional manual-checkout section.
   window.addEventListener('DOMContentLoaded',function(){
-    window.loadPayPal().then(function(){window.__renderPP('basic');}).catch(function(err){
-      console.warn('[YUNA] PayPal checkout could not initialize:',err);
-      var msg=document.querySelector('#paypal-wrap-basic .pp-skel-text');
-      if(msg)msg.textContent='PayPal could not load. Please refresh or contact support.';
+    var details=document.getElementById('paypal-details');
+    if(!details)return;
+    details.addEventListener('toggle',function(){
+      if(!details.open)return;
+      window.loadPayPal().then(function(){
+        var selected=document.getElementById('pp-plan-pro')&&document.getElementById('pp-plan-pro').classList.contains('selected')?'pro':'basic';
+        window.__renderPP(selected);
+      }).catch(function(err){
+        console.warn('[YUNA] PayPal checkout could not initialize:',err);
+        var msg=document.querySelector('#paypal-wrap-basic .pp-skel-text');
+        if(msg)msg.textContent='PayPal could not load. Please refresh or contact support.';
+      });
     });
   });
 })();
@@ -889,6 +953,7 @@ window.loadPayPal=function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))window.closeShotModal();});
 })();
 </script>
+
 
 </body>
 </html>
