@@ -80,7 +80,7 @@ Another approach is semantic routing. Use a lightweight local embedding model to
 
 ## A Practical Option for Windows Users
 
-Securing your development workflow requires balancing security, performance, and usability. For developers operating within a Windows environment who want to leverage local models without sacrificing convenience, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face. You can explore the setup details and configuration guides on [YUNA editions page](https://yunaai.online/#editions). When you configure YUNA to use a local Ollama model, those prompts are processed on your PC. If you choose a cloud AI provider, the relevant prompts are sent to that provider and handled under its policies.
+Securing your development workflow requires balancing security, performance, and usability. For developers operating within a Windows environment who want to leverage local models without sacrificing convenience, YUNA is one practical option for Windows users who want a local AI companion with a Live2D face. You can explore the setup details and configuration guides on [YUNA editions page](https://yunaai.online/#pricing). When you configure YUNA to use a local Ollama model, those prompts are processed on your PC. If you choose a cloud AI provider, the relevant prompts are sent to that provider and handled under its policies.
 
 ---
 
