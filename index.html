@@ -207,9 +207,6 @@ body.ty-mode>#thank-you{display:flex!important}
 .saashub-trust a:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .saashub-trust img{display:block;width:150px;height:auto;max-width:100%}
 
-/* Reviews prompt shown beside the pricing plans */
-.reviews-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;max-width:760px;margin-top:1.5rem;padding:.9rem 1.1rem;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pk);border-radius:10px;font-size:.92rem;color:var(--mute)}
-.reviews-link b{color:var(--ink)}
 
 .code-funding-panel{margin-top:1.5rem;padding:1.5rem;border:1px solid rgba(122,92,255,.35);border-radius:18px;background:linear-gradient(135deg,rgba(122,92,255,.10),rgba(255,111,145,.045))}
 .code-funding-panel h3{font-size:1.2rem}
@@ -306,9 +303,6 @@ section{padding:5rem 0}
 .step-card p{color:var(--mute);font-size:.93rem;line-height:1.7}
 .setup-links{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.5rem}
 .setup-links a{color:#c5b7ff;font-size:.9rem;font-weight:700;text-decoration:none}
-.reviews-wrap{padding:1.5rem 0 2.5rem}
-.reviews-wrap .rv-section{padding:3.5rem 1rem;background:transparent}
-.reviews-wrap .rv-grid{margin-top:2rem}
 .pricing-section{padding-top:4rem}
 .plans{max-width:940px;gap:1rem}
 .plan{padding:clamp(1.4rem,3vw,2rem);border-radius:20px;background:#11111b;border-color:#ffffff17}
@@ -402,7 +396,7 @@ footer .small{max-width:760px;margin-left:auto;margin-right:auto;line-height:1.6
     <ul class="links" id="navLinks">
       <li><a href="#features">Why YUNA</a></li>
       <li><a href="#demo">Demo</a></li>
-      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -524,9 +518,6 @@ footer .small{max-width:760px;margin-left:auto;margin-right:auto;line-height:1.6
   </div>
 </section>
 
-<section class="reviews-wrap">
-  <div class="w"><div id="reviews"></div></div>
-</section>
 
 <section id="pricing" class="pricing-section">
   <div class="w">
@@ -924,7 +915,6 @@ window.loadPayPal=function(){
 })();
 </script>
 
-<script src="./reviews.js"></script>
 <script>
 (function(){
   function guard(){
