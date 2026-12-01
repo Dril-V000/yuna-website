@@ -81,7 +81,7 @@ In this script, the stream parameter is set to false, which waits for the entire
 
 ## A Practical Option for Windows Users
 
-Navigating the command line and writing custom Python scripts satisfies many developers, but some users prefer a ready-made graphical interface for everyday interaction. If you want a local AI companion with a Live2D face that runs smoothly on your machine using your existing local setup, you might find YUNA interesting. You can compare the two editions on the [YUNA editions page](https://yunaai.online/#editions)
+Navigating the command line and writing custom Python scripts satisfies many developers, but some users prefer a ready-made graphical interface for everyday interaction. If you want a local AI companion with a Live2D face that runs smoothly on your machine using your existing local setup, you might find YUNA interesting. You can compare the two editions on the [YUNA editions page](https://yunaai.online/#pricing)
 
 ---
 
