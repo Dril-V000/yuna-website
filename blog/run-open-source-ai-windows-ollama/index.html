@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Run Open-Source AI Models on Windows with Ollama | YUNA</title><meta name="description" content="Learn how to run open-weight AI models locally on Windows using Ollama, choose a model for your PC, and connect a desktop interface such as YUNA."><meta name="keywords" content="open source AI, open source AI Windows, run AI locally, local AI Windows, run LLM locally, Ollama Windows, open weight models">
+<link rel="canonical" href="https://yunaai.online/blog/run-open-source-ai-windows-ollama/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="How to Run Open-Source AI Models on Windows with Ollama | YUNA"><meta property="og:description" content="Learn how to run open-weight AI models locally on Windows using Ollama, choose a model for your PC, and connect a desktop interface such as YUNA."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/run-open-source-ai-windows-ollama/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Run Open-Source AI Models on Windows with Ollama | YUNA"><meta name="twitter:description" content="Learn how to run open-weight AI models locally on Windows using Ollama, choose a model for your PC, and connect a desktop interface such as YUNA."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Run Open-Source AI Models on Windows with Ollama","description":"Learn how to run open-weight AI models locally on Windows using Ollama, choose a model for your PC, and connect a desktop interface such as YUNA.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/run-open-source-ai-windows-ollama/","datePublished":"2026-12-06","dateModified":"2026-12-06"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I run open-source AI on Windows without a GPU?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ollama can run some models on the CPU. Smaller models are generally more practical on modest computers, but response speed depends on the CPU, RAM, quantization and context length."}},{"@type":"Question","name":"Is Ollama completely offline?","acceptedAnswer":{"@type":"Answer","text":"Ollama can run downloaded local models without an internet connection. Initial model downloads, updates and cloud-model features require connectivity."}},{"@type":"Question","name":"Is YUNA open source?","acceptedAnswer":{"@type":"Answer","text":"No. YUNA is a proprietary paid Windows application. It can connect to compatible local models through Ollama; the model's license is separate from YUNA's license."}},{"@type":"Question","name":"What is the best local model for a Windows PC?","acceptedAnswer":{"@type":"Answer","text":"There is no single best model. Choose according to available RAM or VRAM, your task, supported languages, context needs and model license. Start with a smaller model and benchmark it on your own PC."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>How to Run Open-Source AI Models on Windows with Ollama</h1><p class="meta">2026-12-06 &middot; Code-7 <span class="meta">#windows</span> <span class="meta">#voice-ai</span> <span class="meta">#local-ai</span></p><div class="md"><p>Running AI locally on Windows is no longer limited to research labs or high-end servers. Tools such as Ollama let you download compatible language models and run them on a personal computer. This guide walks through the basics, from choosing a model to connecting a desktop interface.</p>
+<p><strong>Terminology matters:</strong> many models described as "open source" are more accurately called <em>open-weight</em>. Their weights are available to download, but licenses, training-data transparency and usage restrictions differ by model. Always read the license on the model's official page before using it commercially.</p>
+<h2 id="what-you-need">What you need to run local AI</h2>
+<ul><li>A Windows 10 or Windows 11 PC that meets the current Ollama system requirements.</li><li>Enough RAM or VRAM for the model, its context and other applications.</li><li>Storage for Ollama and the downloaded model files.</li><li>An internet connection for initial downloads. After the model is installed, local inference can work offline.</li></ul>
+<p>A dedicated GPU is not mandatory for every model. CPU inference is possible, but speed depends on your processor, memory bandwidth, model size and quantization. A smaller model that fits comfortably may provide a better experience than a larger model that forces your PC to swap memory.</p>
+<h2 id="install-ollama">Step 1: Install Ollama on Windows</h2>
+<p>Download the Windows installer from the <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">official Ollama download page</a>. Install it, then open Windows Terminal, PowerShell or Command Prompt. The Windows installation runs Ollama in the background and exposes a local API endpoint on your computer.</p>
+<p>Check the installation from a terminal:</p>
+<pre><code>ollama --version</code></pre>
+<p>If the command is not recognized, close and reopen the terminal after installation. If it still fails, check whether Ollama installed correctly and whether its application directory is available in your PATH.</p>
+<h2 id="choose-model">Step 2: Choose a model that fits your PC</h2>
+<p>Model size is one of the most important choices. Start with a small model, then move up only if your machine has enough memory. For example, the official Ollama library lists Qwen3.5 sizes including 0.8B, 2B, 4B and 9B variants. Their listed downloads range from about 1.2 GB for 0.8B to around 6.6–7.6 GB for 9B, depending on the tag.</p>
+<p>These are download sizes, not total memory requirements. The model needs additional working memory for context and inference, and the operating system and other apps also need RAM.</p>
+<ul>
+<li><strong>Very limited hardware:</strong> start with a compact 0.8B or 2B model.</li>
+<li><strong>General chat on a modest PC:</strong> try a 4B model first and monitor memory use.</li>
+<li><strong>More available RAM or VRAM:</strong> consider a 9B or 12B model, then test response speed and stability.</li>
+<li><strong>Large models:</strong> only choose them when your hardware has sufficient memory headroom.</li>
+</ul>
+<p>Browse the <a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">official Ollama model library</a> and read the model card for capabilities, required hardware and license.</p>
+<h2 id="run-model">Step 3: Download and run a local model</h2>
+<p>For a compact starting point, the following command downloads and starts Qwen3.5 4B:</p>
+<pre><code>ollama run qwen3.5:4b</code></pre>
+<p>To try a different family or size, use a tag that appears in the official library, for example:</p>
+<pre><code>ollama run qwen3.5:2b
+ollama run gemma4:12b</code></pre>
+<p>The first run downloads the model. Later runs can reuse the downloaded files. If a model is too slow or the system runs low on memory, stop it and try a smaller variant.</p>
+<h2 id="basic-commands">Step 4: Useful Ollama commands</h2>
+<pre><code>ollama list       # Show downloaded models
+ollama pull qwen3.5:4b
+ollama run qwen3.5:4b
+ollama ps         # Show running models
+ollama stop qwen3.5:4b</code></pre>
+<p>These commands help you download, run, inspect and stop models. For a full guide to choosing a model by hardware and task, see <a href="/blog/best-small-llms-you-can-run-offline-in-2026/">Best Ollama Models for Windows</a>.</p>
+<h2 id="use-gui">Step 5: Add a graphical interface</h2>
+<p>Ollama provides the local runtime. A separate application gives you a graphical way to interact with models.</p>
+<ul>
+<li><strong>LM Studio:</strong> a desktop app for finding, downloading and chatting with local models, plus serving local API endpoints.</li>
+<li><strong>Open WebUI:</strong> a self-hosted browser workspace that can connect to Ollama and other model providers.</li>
+<li><strong>YUNA:</strong> a paid Windows desktop companion with a Live2D character, voice and text conversations, memory context and local Ollama support.</li>
+</ul>
+<p>YUNA is not itself open source. It is a proprietary Windows application that can use compatible local models through Ollama. The model license and the YUNA application license are separate things.</p>
+<p>See our guide to the <a href="/blog/best-ollama-gui-windows/">best Ollama GUI for Windows</a> for a closer look at desktop interfaces and which workflow each one supports.</p>
+<h2 id="privacy">What stays local—and what may still go online?</h2>
+<p>When you run a downloaded model through the local Ollama service, prompts sent to that local model are processed on your PC. However, installing or updating software requires downloads, web search needs internet access, and cloud AI providers process requests on their own infrastructure. A desktop app may also use online speech services depending on its configuration.</p>
+<p>For privacy-sensitive work, identify every service used by the application: model runtime, speech recognition, text-to-speech, telemetry, web search and cloud fallback. "Local model support" does not automatically mean every application component is offline.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Can I run open-source AI on Windows without a GPU?</h3><p>Yes. Ollama can run some models on the CPU. Smaller models are generally more practical on modest computers, but response speed depends on the CPU, RAM, quantization and context length.</p>
+<h3>Is Ollama completely offline?</h3><p>Ollama can run downloaded local models without an internet connection. Initial model downloads, updates and cloud-model features require connectivity.</p>
+<h3>Is YUNA open source?</h3><p>No. YUNA is a proprietary paid Windows application. It can connect to compatible local models through Ollama; the model's license is separate from YUNA's license.</p>
+<h3>What is the best local model for a Windows PC?</h3><p>There is no single best model. Choose according to available RAM or VRAM, your task, supported languages, context needs and model license. Start with a smaller model and benchmark it on your own PC.</p>
+<h2 id="next">Turn your local model into a desktop companion</h2>
+<p>Once Ollama is working, you can choose a graphical interface that suits your workflow. If you want a Windows companion with a visual character, voice and local-model support, explore YUNA's editions.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See AI provider setup</a></p>
+<p class="meta">Official references: <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama for Windows</a> · <a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Ollama model library</a> · <a href="https://docs.ollama.com/api/introduction" target="_blank" rel="noopener noreferrer">Ollama API documentation</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
