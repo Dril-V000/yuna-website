@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Give Ollama a Voice: Local Speech-to-Text and TTS | YUNA</title><meta name="description" content="Build a voice interface for Ollama with local speech-to-text and text-to-speech. Compare Whisper, Vosk, Piper and Windows TTS, and wire the pipeline to the Ollama API."><meta name="keywords" content="Ollama voice, local text to speech Python, Whisper Ollama, Piper TTS, offline voice assistant Python, speech to text Ollama">
+<link rel="canonical" href="https://yunaai.online/blog/how-to-give-ollama-a-voice/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="How to Give Ollama a Voice: Local Speech-to-Text and TTS | YUNA"><meta property="og:description" content="Build a voice interface for Ollama with local speech-to-text and text-to-speech. Compare Whisper, Vosk, Piper and Windows TTS, and wire the pipeline to the Ollama API."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/how-to-give-ollama-a-voice/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Give Ollama a Voice: Local Speech-to-Text and TTS | YUNA"><meta name="twitter:description" content="Build a voice interface for Ollama with local speech-to-text and text-to-speech. Compare Whisper, Vosk, Piper and Windows TTS, and wire the pipeline to the Ollama API."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Give Ollama a Voice: Local Speech-to-Text and TTS","description":"Build a voice interface for Ollama with local speech-to-text and text-to-speech. Compare Whisper, Vosk, Piper and Windows TTS, and wire the pipeline to the Ollama API.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/how-to-give-ollama-a-voice/","datePublished":"2026-11-28","dateModified":"2026-11-28"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Ollama speak?","acceptedAnswer":{"@type":"Answer","text":"Ollama only produces text. To speak, you pair it with a text-to-speech engine and, for spoken input, a speech-to-text engine. The orchestration happens in your app."}},{"@type":"Question","name":"What is the best local TTS for a voice assistant?","acceptedAnswer":{"@type":"Answer","text":"Piper is a common choice for offline speech because it runs locally and is fast enough for conversation. Windows SAPI is simpler to call but sounds more synthetic. Online services sound better but require internet."}},{"@type":"Question","name":"How do I transcribe microphone input locally?","acceptedAnswer":{"@type":"Answer","text":"Use faster-whisper for accuracy or Vosk for low latency and low resource use. Both can run offline after downloading a model."}},{"@type":"Question","name":"How do I reduce voice assistant latency?","acceptedAnswer":{"@type":"Answer","text":"Stream the LLM response, synthesize the first sentence while the rest is still generating, use a small speech model, and keep the model in memory instead of reloading it for each turn."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>How to Give Ollama a Voice</h1><p class="meta">2026-11-28 &middot; Code-7 <span class="meta">#voice</span> <span class="meta">#python</span> <span class="meta">#tutorial</span></p><div class="md">
+<p>Ollama is a text engine. It cannot listen or speak by itself, but it exposes a clean local API, so adding a voice is mostly a matter of connecting three parts: microphone to text, text to model, model output to speech.</p>
+<p>This guide covers the architecture, the local components worth using, and the latency decisions that make a voice assistant feel natural.</p>
+<h2 id="pipeline">The pipeline</h2>
+<pre><code>Microphone -> Speech-to-Text -> Ollama chat -> Text-to-Speech -> Speaker</code></pre>
+<p>Two design choices matter early:</p>
+<ul>
+<li><strong>Push-to-talk or always listening?</strong> Push-to-talk is simpler, more private and avoids false triggers. Wake-word detection adds complexity and CPU cost.</li>
+<li><strong>Streaming or batch?</strong> Streaming lets speech start before the full answer exists, which greatly improves perceived speed.</li>
+</ul>
+<h2 id="stt">Speech-to-text options</h2>
+<table><thead><tr><th>Engine</th><th>Strengths</th><th>Trade-offs</th></tr></thead><tbody>
+<tr><td>faster-whisper</td><td>Accurate, multilingual, GPU optional</td><td>Higher memory use than tiny models suggest</td></tr>
+<tr><td>Vosk</td><td>Lightweight, low latency, streaming</td><td>Less accurate on noisy audio</td></tr>
+<tr><td>Windows speech APIs</td><td>Built in, no extra model</td><td>Configuration and language support vary</td></tr>
+<tr><td>Cloud STT</td><td>High accuracy, many languages</td><td>Audio leaves the device</td></tr>
+</tbody></table>
+<p>For a local-first assistant, start with a small faster-whisper model and move to Vosk if latency or memory is a problem. Test with your own microphone before tuning anything else.</p>
+<h2 id="tts">Text-to-speech options</h2>
+<table><thead><tr><th>Engine</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Piper</td><td>Fast local neural TTS, good balance for conversation</td></tr>
+<tr><td>Windows SAPI</td><td>Zero setup, robotic but reliable</td></tr>
+<tr><td>Online TTS services</td><td>Highest quality, requires internet and sends text out</td></tr>
+</tbody></table>
+<p>Piper is a common starting point because it runs offline and produces acceptable speech at conversational speed. Voice quality depends on the chosen voice model.</p>
+<h2 id="code">A minimal Python loop</h2>
+<pre><code>import ollama
+
+def ask(text: str) -> str:
+    reply = ollama.chat(
+        model="llama3.2:3b",
+        messages=[
+            {"role": "system", "content": "Answer in one or two short sentences."},
+            {"role": "user", "content": text},
+        ],
+    )
+    return reply["message"]["content"]
+
+while True:
+    text = transcribe_microphone()   # your STT function
+    if not text:
+        continue
+    answer = ask(text)
+    speak(answer)                    # your TTS function</code></pre>
+<p>Keep replies short for voice. A paragraph that reads well on screen is exhausting to listen to. A system prompt that caps length is the cheapest improvement you can make.</p>
+<h2 id="latency">Making it feel fast</h2>
+<ol>
+<li><strong>Keep the model loaded.</strong> Reloading a model per turn adds seconds.</li>
+<li><strong>Stream tokens.</strong> Use the streaming API and start TTS at the first sentence boundary.</li>
+<li><strong>Use a smaller model.</strong> A 3B model answering in one sentence often feels better than a 14B model pausing for ten seconds.</li>
+<li><strong>Pre-warm the speech engine.</strong> Loading a TTS voice on first use is noticeable.</li>
+<li><strong>Cut silence.</strong> Detect end of speech quickly instead of waiting for a fixed timeout.</li>
+</ol>
+<h2 id="interrupt">Handling interruptions</h2>
+<p>A natural assistant stops speaking when you start talking. That requires a microphone monitor running during playback and a way to cancel the current TTS stream. Without it, the assistant talks over you, which feels worse than a slower response.</p>
+<h2 id="privacy">Privacy notes</h2>
+<p>Local STT and TTS keep audio on the device. Cloud speech services do not. If the assistant also uses a cloud model, the transcript leaves the device even when the audio did not. Decide per feature, not per app.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Can Ollama speak?</h3><p>Ollama only produces text. To speak, pair it with a text-to-speech engine and, for spoken input, a speech-to-text engine. Your app orchestrates the parts.</p>
+<h3>What is the best local TTS for a voice assistant?</h3><p>Piper is a common choice for offline speech because it runs locally and is fast enough for conversation. Windows SAPI is simpler but sounds more synthetic.</p>
+<h3>How do I transcribe microphone input locally?</h3><p>Use faster-whisper for accuracy or Vosk for low latency and low resource use. Both can run offline after downloading a model.</p>
+<h3>How do I reduce voice assistant latency?</h3><p>Stream the LLM response, synthesize the first sentence while the rest is generating, use a small speech model, and keep the model loaded in memory.</p>
+<h2 id="try-yuna">Skip the plumbing</h2>
+<p>YUNA is a Windows AI companion that already includes voice and text conversations, a Live2D character and local Ollama support. See the <a href="/requirements/">requirements</a> and compare editions on the <a href="/#pricing">pricing page</a>.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See supported AI providers</a></p>
+<p class="meta">Related: <a href="/blog/how-to-build-a-desktop-ai-assistant-with-ollama/">Build a desktop AI assistant</a> · <a href="/blog/best-ai-voice-assistant-for-windows/">Best AI voice assistant for Windows</a> · <a href="/blog/best-offline-ai-assistant-for-windows/">Best offline AI assistant</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
