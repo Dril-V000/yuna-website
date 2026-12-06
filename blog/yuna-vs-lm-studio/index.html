@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUNA vs LM Studio: Companion App or Local Model Workbench? | YUNA</title><meta name="description" content="Compare YUNA and LM Studio: a Windows AI companion versus a local model workbench. Setup, model management, APIs, voice and the workflows each one fits."><meta name="keywords" content="YUNA vs LM Studio, LM Studio alternative, local LLM desktop app, Ollama desktop companion, run GGUF Windows">
+<link rel="canonical" href="https://yunaai.online/blog/yuna-vs-lm-studio/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="YUNA vs LM Studio: Companion App or Local Model Workbench? | YUNA"><meta property="og:description" content="Compare YUNA and LM Studio: a Windows AI companion versus a local model workbench. Setup, model management, APIs, voice and the workflows each one fits."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/yuna-vs-lm-studio/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="YUNA vs LM Studio: Companion App or Local Model Workbench? | YUNA"><meta name="twitter:description" content="Compare YUNA and LM Studio: a Windows AI companion versus a local model workbench. Setup, model management, APIs, voice and the workflows each one fits."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"YUNA vs LM Studio: Companion App or Local Model Workbench?","description":"Compare YUNA and LM Studio: a Windows AI companion versus a local model workbench. Setup, model management, APIs, voice and the workflows each one fits.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/yuna-vs-lm-studio/","datePublished":"2026-11-18","dateModified":"2026-11-18"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are YUNA and LM Studio competitors?","acceptedAnswer":{"@type":"Answer","text":"Only partly. LM Studio is a workbench for finding, downloading and running local models with a built-in server. YUNA is a Windows assistant that uses local models, with a character, voice and memory context. Many users can run both."}},{"@type":"Question","name":"Does LM Studio have an API?","acceptedAnswer":{"@type":"Answer","text":"Yes. LM Studio can serve loaded models through an OpenAI-compatible local API, which other applications can call."}},{"@type":"Question","name":"Can YUNA use models downloaded in LM Studio?","acceptedAnswer":{"@type":"Answer","text":"YUNA uses Ollama for local models, so models are managed through Ollama rather than LM Studio's library. Cloud providers can also be connected."}},{"@type":"Question","name":"Which one is better for coding?","acceptedAnswer":{"@type":"Answer","text":"LM Studio gives more direct control over model files, quantization and server settings, which suits experimentation. A dedicated coding editor integration is usually more productive than either app for serious development."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>YUNA vs LM Studio: Companion App or Local Model Workbench?</h1><p class="meta">2026-11-18 &middot; Code-7 <span class="meta">#comparison</span> <span class="meta">#lm-studio</span> <span class="meta">#local-ai</span></p><div class="md">
+<p>LM Studio and YUNA both run language models on your own PC, but they aim at different moments of the day. LM Studio is a workbench for finding, testing and serving models. YUNA is an assistant you keep open while you work.</p>
+<p><strong>Disclosure:</strong> YUNA is developed by the author of this site. It is one option in this comparison, not an independent review. Check each vendor's documentation for current features.</p>
+<h2 id="summary">Short answer</h2>
+<ul>
+<li><strong>LM Studio</strong> is the better choice when you want to browse model files, compare quantizations, manage downloads and expose a local API for other tools.</li>
+<li><strong>YUNA</strong> is the better choice when you want a Windows companion with a Live2D character, voice conversations, memory context and a simple interface over local or cloud models.</li>
+</ul>
+<h2 id="comparison">Side-by-side</h2>
+<table><thead><tr><th>Aspect</th><th>YUNA</th><th>LM Studio</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>Personal AI companion</td><td>Local model workbench</td></tr>
+<tr><td>Platform</td><td>Windows desktop</td><td>Windows, macOS and Linux desktop</td></tr>
+<tr><td>Local runtime</td><td>Ollama</td><td>Built-in GGUF runtime</td></tr>
+<tr><td>Model discovery</td><td>Through Ollama tags</td><td>Built-in catalogue and file browser</td></tr>
+<tr><td>API</td><td>Uses Ollama and cloud APIs</td><td>OpenAI-compatible local server</td></tr>
+<tr><td>Character and voice</td><td>Live2D avatar, voice and text</td><td>Chat interface, no companion character</td></tr>
+<tr><td>Best for</td><td>Daily conversation and desktop use</td><td>Testing models and feeding other apps</td></tr>
+<tr><td>Licensing</td><td>One-time Basic and Pro editions</td><td>Free desktop app with its own terms</td></tr>
+</tbody></table>
+<h2 id="workbench">What LM Studio does well</h2>
+<p>LM Studio makes model files visible. You can search a catalogue, see file sizes and quantization levels, download variants and compare them in the same interface. It can also serve a loaded model through a local OpenAI-compatible endpoint, which is convenient when another application needs a model but you do not want to run a separate inference stack.</p>
+<p>For experimentation, that transparency matters: you can change context length, GPU offload and sampling settings and immediately see the effect.</p>
+<h2 id="companion">What YUNA does differently</h2>
+<p>YUNA does not try to be a model browser. It assumes Ollama is the model layer and focuses on the experience around it: a character on screen, spoken and typed conversation, memory context, and a desktop presence that does not require a browser tab. It can also connect to supported cloud providers when a local model is not the right tool.</p>
+<p>The trade-off is control. If you want to compare three quantizations of the same model, LM Studio is more direct. If you want to talk to an assistant that feels present, YUNA is more direct.</p>
+<h2 id="hardware">Hardware and performance</h2>
+<p>Both depend on the same fundamentals: model size, quantization, VRAM and context length. A model that fits fully in VRAM will be fast in either app. A model that spills to system RAM will be slow in either app. LM Studio exposes more knobs for GPU offload; Ollama generally manages the split automatically.</p>
+<p>For practical model sizes by memory tier, see <a href="/blog/best-ollama-models-in-2026/">Best Ollama models in 2026</a>.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Local inference keeps prompts on the device in both cases. Online features change that: cloud providers, model downloads, web search and online speech services all require a connection. YUNA's cloud provider support is optional, and LM Studio's local server is local by default.</p>
+<h2 id="cost">Cost</h2>
+<p>LM Studio is a free desktop application. YUNA is sold as one-time Basic and Pro lifetime editions; see the <a href="/#pricing">pricing page</a> for current terms. Cloud API usage is billed by the provider in both cases.</p>
+<h2 id="together">Using both</h2>
+<p>A common setup is to keep LM Studio for testing and serving models to scripts, and YUNA for daily conversation and voice. They do not conflict as long as you watch total memory use; two runtimes loading large models at once will compete for RAM and VRAM.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Are YUNA and LM Studio competitors?</h3><p>Only partly. LM Studio is a workbench for finding, downloading and running local models with a built-in server. YUNA is a Windows assistant with a character, voice and memory context. Many users can run both.</p>
+<h3>Does LM Studio have an API?</h3><p>Yes. LM Studio can serve loaded models through an OpenAI-compatible local API.</p>
+<h3>Can YUNA use models downloaded in LM Studio?</h3><p>YUNA uses Ollama for local models, so models are managed through Ollama rather than LM Studio's library. Cloud providers can also be connected.</p>
+<h3>Which one is better for coding?</h3><p>LM Studio gives more direct control over model files, quantization and server settings. A dedicated editor integration is usually more productive for serious development.</p>
+<h2 id="try-yuna">Try YUNA on Windows</h2>
+<p>Explore the Live2D companion, voice conversations and local Ollama support. Check the <a href="/requirements/">system requirements</a> and compare editions on the <a href="/#pricing">pricing page</a>.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See supported AI providers</a></p>
+<p class="meta">Related: <a href="/blog/yuna-vs-open-webui/">YUNA vs Open WebUI</a> · <a href="/blog/best-ollama-gui-windows/">Best Ollama GUI for Windows</a> · <a href="/blog/best-ai-assistant-for-windows/">Best AI assistant for Windows</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
