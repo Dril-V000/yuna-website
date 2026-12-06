@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ollama Commands Cheat Sheet: Pull, Run, List and Remove Models | YUNA</title><meta name="description" content="A practical Ollama commands cheat sheet for Windows, macOS and Linux: pull, run, list, show, remove models, manage the server, use the REST API and write a Modelfile."><meta name="keywords" content="Ollama commands, ollama pull, ollama run, ollama list, ollama commands cheat sheet, ollama serve, ollama REST API">
+<link rel="canonical" href="https://yunaai.online/blog/ollama-commands-cheat-sheet/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="Ollama Commands Cheat Sheet: Pull, Run, List and Remove Models | YUNA"><meta property="og:description" content="A practical Ollama commands cheat sheet: pull, run, list, show, remove models, manage the server, use the REST API and write a Modelfile."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/ollama-commands-cheat-sheet/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ollama Commands Cheat Sheet: Pull, Run, List and Remove Models | YUNA"><meta name="twitter:description" content="A practical Ollama commands cheat sheet: pull, run, list, show, remove models, manage the server, use the REST API and write a Modelfile."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ollama Commands Cheat Sheet: Pull, Run, List and Remove Models","description":"A practical Ollama commands cheat sheet for Windows, macOS and Linux: pull, run, list, show, remove models, manage the server, use the REST API and write a Modelfile.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/ollama-commands-cheat-sheet/","datePublished":"2026-11-11","dateModified":"2026-11-11"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ollama pull do?","acceptedAnswer":{"@type":"Answer","text":"It downloads a model and its manifests from the Ollama library to your local model store. You can specify a tag such as llama3.2:3b, and later runs reuse the downloaded files."}},{"@type":"Question","name":"How do I see which models are installed?","acceptedAnswer":{"@type":"Answer","text":"Run ollama list to see installed models with their sizes. Use ollama ps to see which models are currently loaded into memory and how much runs on the GPU."}},{"@type":"Question","name":"How do I remove a model?","acceptedAnswer":{"@type":"Answer","text":"Run ollama rm followed by the model name, for example ollama rm llama3.2:3b. This deletes the local files; you can pull the model again later."}},{"@type":"Question","name":"Does Ollama have a REST API?","acceptedAnswer":{"@type":"Answer","text":"Yes. The local server listens on port 11434 by default and exposes endpoints such as /api/generate, /api/chat, /api/tags and /api/embeddings, which you can call with curl or any HTTP client."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>Ollama Commands Cheat Sheet</h1><p class="meta">2026-11-11 &middot; Code-7 <span class="meta">#ollama</span> <span class="meta">#cli</span> <span class="meta">#reference</span></p><div class="md">
+<p>This cheat sheet collects the Ollama commands you actually use, from downloading your first model to calling the local API from a script. Commands work the same on Windows PowerShell, macOS and Linux unless noted.</p>
+<h2 id="basics">Install and verify</h2>
+<pre><code>ollama --version
+ollama list</code></pre>
+<p>If the command is not recognized on Windows, reopen the terminal so the updated PATH is loaded. The desktop app and the CLI share the same model store.</p>
+<h2 id="models">Model commands</h2>
+<table><thead><tr><th>Task</th><th>Command</th></tr></thead><tbody>
+<tr><td>Download a model</td><td><code>ollama pull llama3.2:3b</code></td></tr>
+<tr><td>Run and chat</td><td><code>ollama run llama3.2:3b</code></td></tr>
+<tr><td>List installed models</td><td><code>ollama list</code></td></tr>
+<tr><td>Show model details</td><td><code>ollama show llama3.2:3b</code></td></tr>
+<tr><td>Show the Modelfile</td><td><code>ollama show --modelfile llama3.2:3b</code></td></tr>
+<tr><td>Remove a model</td><td><code>ollama rm llama3.2:3b</code></td></tr>
+<tr><td>Copy a model under a new name</td><td><code>ollama cp llama3.2:3b my-model</code></td></tr>
+<tr><td>List running models</td><td><code>ollama ps</code></td></tr>
+</tbody></table>
+<p>Always include a tag when accuracy matters. <code>ollama pull llama3.2</code> and <code>ollama pull llama3.2:3b</code> can resolve to different sizes, and the default tag may change over time.</p>
+<h2 id="run">Useful options inside ollama run</h2>
+<p>While a chat session is open, these commands control it:</p>
+<pre><code>/help
+/show info
+/set parameter temperature 0.4
+/clear
+/bye</code></pre>
+<p>Parameters such as temperature, top_p and num_ctx can be set per session. For permanent defaults, put them in a Modelfile.</p>
+<h2 id="server">Server and environment</h2>
+<pre><code>ollama serve
+set OLLAMA_HOST=127.0.0.1:11434
+set OLLAMA_MODELS=D:\ollama-models</code></pre>
+<p>On macOS and Linux use <code>export</code> instead of <code>set</code>. Change <code>OLLAMA_HOST</code> only when you need other machines to reach the API, and prefer binding to localhost for personal use.</p>
+<h2 id="modelfile">Create a custom model with a Modelfile</h2>
+<pre><code>FROM llama3.2:3b
+PARAMETER temperature 0.3
+PARAMETER num_ctx 8192
+SYSTEM "You are a concise assistant. Answer in short paragraphs."</code></pre>
+<p>Save the file and build the model:</p>
+<pre><code>ollama create my-assistant -f Modelfile
+ollama run my-assistant</code></pre>
+<p>This is the simplest way to ship a fixed system prompt and settings without repeating them in every client.</p>
+<h2 id="api">Call the REST API</h2>
+<p>The server exposes a local HTTP API on port 11434. A minimal generation request:</p>
+<pre><code>curl http://localhost:11434/api/generate -d "{\"model\":\"llama3.2:3b\",\"prompt\":\"Explain quantization in one paragraph\",\"stream\":false}"</code></pre>
+<p>A chat-style request uses <code>/api/chat</code> with a messages array, and <code>/api/tags</code> lists local models. Embeddings are available through <code>/api/embeddings</code> with an embedding model such as <code>nomic-embed-text</code>.</p>
+<p>For Python, the official client package keeps the same model names:</p>
+<pre><code>pip install ollama</code></pre>
+<pre><code>import ollama
+response = ollama.chat(
+    model="llama3.2:3b",
+    messages=[{"role": "user", "content": "Hello"}],
+)
+print(response["message"]["content"])</code></pre>
+<h2 id="maintenance">Maintenance and disk space</h2>
+<ul>
+<li>Models are large; a handful of 14B models can exceed 50GB.</li>
+<li>Use <code>ollama list</code> to review sizes, then remove what you no longer run.</li>
+<li>If you move the model directory, update <code>OLLAMA_MODELS</code> and restart the service.</li>
+</ul>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>What does ollama pull do?</h3><p>It downloads a model and its manifests from the Ollama library to your local model store. Later runs reuse the downloaded files.</p>
+<h3>How do I see which models are installed?</h3><p>Run <code>ollama list</code> for installed models and <code>ollama ps</code> for models currently loaded in memory.</p>
+<h3>How do I remove a model?</h3><p>Run <code>ollama rm model-name</code>. This deletes the local files; you can pull the model again later.</p>
+<h3>Does Ollama have a REST API?</h3><p>Yes. The server listens on port 11434 and exposes <code>/api/generate</code>, <code>/api/chat</code>, <code>/api/tags</code> and <code>/api/embeddings</code>.</p>
+<h2 id="try-yuna">Prefer a desktop interface?</h2>
+<p>YUNA wraps local Ollama models in a Windows companion with a Live2D character, voice and text conversations, memory context and optional cloud providers. See the <a href="/requirements/">requirements</a> and <a href="/#pricing">editions</a>.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See supported AI providers</a></p>
+<p class="meta">Related: <a href="/blog/best-ollama-models-in-2026/">Best Ollama models</a> · <a href="/blog/ollama-not-working-on-windows-common-errors-and-fixes/">Ollama errors and fixes</a> · <a href="/blog/best-ollama-gui-windows/">Best Ollama GUI</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
