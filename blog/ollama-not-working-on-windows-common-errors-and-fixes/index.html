@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ollama Not Working on Windows? Common Errors and Fixes | YUNA</title><meta name="description" content="Fix the most common Ollama problems on Windows: connection refused, model not found, GPU not detected, out-of-memory errors and slow generation. Step-by-step checks."><meta name="keywords" content="Ollama not working, Ollama connection refused, Ollama not responding, Ollama Windows errors, ollama serve, Ollama GPU not detected">
+<link rel="canonical" href="https://yunaai.online/blog/ollama-not-working-on-windows-common-errors-and-fixes/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="Ollama Not Working on Windows? Common Errors and Fixes | YUNA"><meta property="og:description" content="Fix the most common Ollama problems on Windows: connection refused, model not found, GPU not detected, out-of-memory errors and slow generation."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/ollama-not-working-on-windows-common-errors-and-fixes/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ollama Not Working on Windows? Common Errors and Fixes | YUNA"><meta name="twitter:description" content="Fix the most common Ollama problems on Windows: connection refused, model not found, GPU not detected, out-of-memory errors and slow generation."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ollama Not Working on Windows? Common Errors and Fixes","description":"Fix the most common Ollama problems on Windows: connection refused, model not found, GPU not detected, out-of-memory errors and slow generation.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/ollama-not-working-on-windows-common-errors-and-fixes/","datePublished":"2026-11-08","dateModified":"2026-11-08"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Ollama say connection refused on Windows?","acceptedAnswer":{"@type":"Answer","text":"Usually the Ollama background service is not running or the client is pointing at the wrong address. Start the Ollama app or run ollama serve, then confirm the API responds on http://localhost:11434."}},{"@type":"Question","name":"Why is my model missing after I pulled it?","acceptedAnswer":{"@type":"Answer","text":"Check ollama list for the exact tag. Names are case-sensitive in some clients, and a different OLLAMA_MODELS directory can make models appear missing after an environment change."}},{"@type":"Question","name":"Why is Ollama ignoring my GPU on Windows?","acceptedAnswer":{"@type":"Answer","text":"Update the GPU driver, check ollama ps to see whether layers are on the GPU, and confirm the model fits in VRAM. Integrated graphics and unsupported drivers may fall back to CPU silently."}},{"@type":"Question","name":"Why is generation so slow?","acceptedAnswer":{"@type":"Answer","text":"The model may be larger than available VRAM, the context window may be too large, or another application may be using the GPU. Reduce the model size or context length and watch memory during generation."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>Ollama Not Working on Windows? Common Errors and Fixes</h1><p class="meta">2026-11-08 &middot; Code-7 <span class="meta">#ollama</span> <span class="meta">#windows</span> <span class="meta">#troubleshooting</span></p><div class="md">
+<p>Ollama is usually quiet when it works and confusing when it does not. On Windows, most failures come from a small set of causes: the background service is not running, the client is calling the wrong address, the model name is wrong, or the model does not fit in memory.</p>
+<p>This guide walks through the errors people hit most often and the checks that resolve them, in the order worth trying them.</p>
+<h2 id="check-service">1. Confirm Ollama is actually running</h2>
+<p>Ollama runs a local API server, normally on port 11434. Open PowerShell and check:</p>
+<pre><code>curl http://localhost:11434/api/tags</code></pre>
+<p>A JSON response means the server is alive. If you get <em>connection refused</em> or a timeout, start the Ollama desktop app, or run <code>ollama serve</code> in a terminal and leave it open.</p>
+<p>Two common traps:</p>
+<ul>
+<li>You installed the CLI but never started the service.</li>
+<li>The service is running under a different user account, so your terminal cannot see it.</li>
+</ul>
+<h2 id="connection-refused">2. “Connection refused” from an app or script</h2>
+<p>If the browser check works but your app fails, the app is probably calling the wrong host. Inside Docker or WSL, <code>localhost</code> refers to that container or virtual machine, not to Windows. Use <code>http://host.docker.internal:11434</code> from Docker, or the Windows host IP from WSL.</p>
+<p>Also check whether <code>OLLAMA_HOST</code> was changed. Setting it to <code>0.0.0.0:11434</code> exposes the API on the network, which can be useful for a VM but is a security risk on shared networks. Bind to <code>127.0.0.1</code> unless you need otherwise.</p>
+<h2 id="model-not-found">3. “Model not found” or the model seems missing</h2>
+<p>Model names include a tag. <code>llama3.2</code> and <code>llama3.2:3b</code> can resolve differently, and some clients send a name the server does not have. Run:</p>
+<pre><code>ollama list
+ollama pull llama3.2:3b</code></pre>
+<p>If the list is empty after a working install, check <code>OLLAMA_MODELS</code>. Changing that environment variable moves the model store, so previously downloaded models appear to vanish until you point it back.</p>
+<h2 id="gpu">4. The GPU is not being used</h2>
+<p>Ollama can fall back to the CPU without a loud error. To see what is loaded and where:</p>
+<pre><code>ollama ps</code></pre>
+<p>If the model is 100% CPU, possible causes are an outdated driver, a model too large for VRAM, or a laptop that switched to integrated graphics. Update the vendor driver, close applications that reserve VRAM, and try a smaller model. A model that nearly fits can still offload partially, which is faster than pure CPU but slower than full GPU.</p>
+<h2 id="memory">5. Out-of-memory errors or the system freezing</h2>
+<p>Loading a model reserves memory for the weights plus the context cache. A 4.7GB download can need 6GB or more at runtime. If Windows starts swapping, generation slows to a crawl.</p>
+<ul>
+<li>Try a smaller parameter size or a lower quantization.</li>
+<li>Reduce the context window; long contexts grow the cache quickly.</li>
+<li>Close browser tabs and other GPU-heavy applications.</li>
+<li>Check <code>ollama ps</code> to see the GPU/CPU split.</li>
+</ul>
+<p>Our guide to <a href="/blog/running-ollama-without-a-gpu-what-to-expect-on-cpu-only-machines/">running Ollama without a GPU</a> explains what performance to expect on CPU-only machines.</p>
+<h2 id="slow">6. It works, but generation is very slow</h2>
+<p>Slow output is usually a memory-fit problem rather than a bug. If layers spill to system RAM, tokens per second drop sharply. First check whether the model runs fully on the GPU, then reduce the model size or context. Also confirm no other process is using the GPU, and avoid running two models at once.</p>
+<h2 id="firewall">7. Firewall or antivirus interference</h2>
+<p>If another device on your network cannot reach the API, Windows Firewall may be blocking the port. Allow the port only on a trusted private network, and never expose Ollama directly to the internet. The API has no authentication by default; put it behind a reverse proxy with access control if it must be reachable.</p>
+<h2 id="wsl">8. WSL behaves differently from Windows</h2>
+<p>Ollama installed on Windows and Ollama installed inside WSL are separate installations with separate model stores. Decide which one owns the service, then point clients at that instance. Mixing them is a frequent source of “connection refused” and “model not found” reports.</p>
+<h2 id="clean">9. A clean reinstall when nothing else works</h2>
+<p>Before reinstalling, collect evidence: the exact error text, the output of <code>ollama list</code>, and whether the API responds. If you do reinstall, back up the models directory first if it is large, then reinstall and log in again. This solves corrupted installs but rarely fixes configuration or memory problems.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Why does Ollama say connection refused on Windows?</h3><p>Usually the background service is not running or the client is pointing at the wrong address. Start the Ollama app or run <code>ollama serve</code>, then confirm the API responds on <code>http://localhost:11434</code>.</p>
+<h3>Why is my model missing after I pulled it?</h3><p>Check <code>ollama list</code> for the exact tag. Names are case-sensitive in some clients, and a different <code>OLLAMA_MODELS</code> directory can make models appear missing after an environment change.</p>
+<h3>Why is Ollama ignoring my GPU on Windows?</h3><p>Update the GPU driver, check <code>ollama ps</code> to see whether layers are on the GPU, and confirm the model fits in VRAM. Integrated graphics and unsupported drivers may fall back to CPU silently.</p>
+<h3>Why is generation so slow?</h3><p>The model may be larger than available VRAM, the context window may be too large, or another application may be using the GPU. Reduce the model size or context length and watch memory during generation.</p>
+<h2 id="try-yuna">A simpler way to run local models on Windows</h2>
+<p>YUNA is a Windows AI companion that connects to local Ollama models and adds a desktop interface with a Live2D character, voice conversations and memory context. It also supports optional cloud providers.</p>
+<p>See the <a href="/requirements/">system requirements</a> and compare editions on the <a href="/#pricing">pricing page</a>.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See supported AI providers</a></p>
+<p class="meta">Related: <a href="/blog/best-ollama-models-in-2026/">Best Ollama models in 2026</a> · <a href="/blog/best-ollama-gui-windows/">Best Ollama GUI for Windows</a> · <a href="/blog/running-ollama-without-a-gpu-what-to-expect-on-cpu-only-machines/">Ollama without a GPU</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
