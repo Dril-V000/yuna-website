@@ -35,7 +35,7 @@
 <meta name="twitter:description" content="A personal Windows AI companion with a living Live2D character, voice conversations, local or cloud AI, and useful desktop tools. Basic lifetime license $10 · Pro lifetime license $15.">
 <meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
 <link rel="canonical" href="https://yunaai.online/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cubism.live2d.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -67,9 +67,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bot
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
 </style>
-<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+<script defer src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YUNA","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"A paid Windows AI companion with Live2D, voice conversations, local Ollama support, optional cloud AI and desktop tools. Basic lifetime license: $10. Pro lifetime license: $15.","url":"https://yunaai.online/","sameAs":["https://code-7x.itch.io/yuna-ai"],"image":"https://yunaai.online/preview/og-image.png","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"10","highPrice":"15","offerCount":"2"}}</script>
 </head>
 <body>
@@ -471,6 +471,7 @@ checkThankYouHash();
 </script>
 
 <script>
+document.addEventListener('DOMContentLoaded',function(){
 (function(){
   'use strict';
   var MODEL='./yuna.model3.json';
@@ -542,6 +543,8 @@ checkThankYouHash();
   }
   init();
 })();
+
+});
 </script>
 
 <script>
