@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build a Desktop AI Assistant with Ollama and Python | YUNA</title><meta name="description" content="Build a Windows desktop AI assistant with Ollama and Python: a streaming chat window, global hotkey, tray icon, SQLite memory and packaging with PyInstaller."><meta name="keywords" content="desktop AI assistant Ollama, Python desktop assistant, Ollama streaming API, SQLite chat memory, PyInstaller AI app">
+<link rel="canonical" href="https://yunaai.online/blog/how-to-build-a-desktop-ai-assistant-with-ollama/"><link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="How to Build a Desktop AI Assistant with Ollama and Python | YUNA"><meta property="og:description" content="Build a Windows desktop AI assistant with Ollama and Python: a streaming chat window, global hotkey, tray icon, SQLite memory and packaging with PyInstaller."><meta property="og:type" content="article"><meta property="og:url" content="https://yunaai.online/blog/how-to-build-a-desktop-ai-assistant-with-ollama/"><meta property="og:site_name" content="YUNA"><meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Build a Desktop AI Assistant with Ollama and Python | YUNA"><meta name="twitter:description" content="Build a Windows desktop AI assistant with Ollama and Python: a streaming chat window, global hotkey, tray icon, SQLite memory and packaging with PyInstaller."><meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Build a Desktop AI Assistant with Ollama and Python","description":"Build a Windows desktop AI assistant with Ollama and Python: a streaming chat window, global hotkey, tray icon, SQLite memory and packaging with PyInstaller.","image":"https://yunaai.online/preview/og-image.png","author":{"@type":"Person","name":"Code-7"},"publisher":{"@type":"Organization","name":"YUNA","url":"https://yunaai.online/"},"mainEntityOfPage":"https://yunaai.online/blog/how-to-build-a-desktop-ai-assistant-with-ollama/","datePublished":"2026-12-01","dateModified":"2026-12-01"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a framework to build a desktop AI assistant?","acceptedAnswer":{"@type":"Answer","text":"No. A Python GUI toolkit such as PyQt, PySide or Tkinter is enough for a chat window. The AI part is an HTTP call to Ollama, and memory can be stored in SQLite."}},{"@type":"Question","name":"How do I stream responses from Ollama?","acceptedAnswer":{"@type":"Answer","text":"Call the chat endpoint with stream enabled and read the response incrementally. Each chunk contains part of the answer, which you append to the chat window as it arrives."}},{"@type":"Question","name":"How should I store conversation history?","acceptedAnswer":{"@type":"Answer","text":"Use SQLite for conversations and settings, and store only the context you actually send back to the model. Limit how much history is included so the prompt does not grow without bound."}},{"@type":"Question","name":"Can I ship a Python assistant as an EXE?","acceptedAnswer":{"@type":"Answer","text":"Yes. PyInstaller can bundle a Python desktop app into an executable. Expect to handle hidden imports, model files and code signing separately."}}]}</script>
+</head><body><nav><a class="logo" href="/">YUNA</a><a href="/#features">Features</a><a href="/ai-models/">AI Models</a><a href="/requirements/">Requirements</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav><main class="wrap"><p class="meta"><a href="/blog/">&larr; All posts</a></p><article><h1>How to Build a Desktop AI Assistant with Ollama</h1><p class="meta">2026-12-01 &middot; Code-7 <span class="meta">#python</span> <span class="meta">#desktop</span> <span class="meta">#ollama</span></p><div class="md">
+<p>A desktop assistant is a small shell around three capabilities: showing a conversation, calling a model, and remembering enough context to be useful. Ollama handles the model; the rest is ordinary desktop programming.</p>
+<p>This guide outlines a practical architecture in Python that you can build incrementally, from a chat window to a packaged Windows app.</p>
+<h2 id="stack">Choose the stack</h2>
+<table><thead><tr><th>Concern</th><th>Simple choice</th><th>More control</th></tr></thead><tbody>
+<tr><td>Window and widgets</td><td>Tkinter</td><td>PyQt or PySide</td></tr>
+<tr><td>Model access</td><td>Ollama REST API</td><td>Ollama Python client</td></tr>
+<tr><td>Memory</td><td>SQLite</td><td>SQLite plus embeddings</td></tr>
+<tr><td>Packaging</td><td>PyInstaller</td><td>Installer with code signing</td></tr>
+</tbody></table>
+<p>Start with Tkinter and the Ollama client if you only want to learn the flow. Move to Qt when you need rich styling, a tray icon and animations.</p>
+<h2 id="api">Call the model</h2>
+<pre><code>import ollama
+
+def chat(messages, model="llama3.2:3b"):
+    stream = ollama.chat(model=model, messages=messages, stream=True)
+    for chunk in stream:
+        yield chunk["message"]["content"]</code></pre>
+<p>Streaming is important for perceived speed. Append each chunk to the chat view instead of waiting for the full answer. Keep the model loaded between turns; reloading per message adds seconds.</p>
+<h2 id="window">Build the window</h2>
+<p>A useful first version has four parts:</p>
+<ul>
+<li>A scrollable transcript with distinct user and assistant styles.</li>
+<li>An input box that sends on Enter and keeps multiline pasting intact.</li>
+<li>A status line showing model name and whether inference is running.</li>
+<li>A stop button that cancels the current generation.</li>
+</ul>
+<p>Run the API call on a worker thread and send chunks to the UI thread through a queue. Blocking the UI thread is the most common beginner mistake in desktop assistants.</p>
+<h2 id="hotkey">Global hotkey and tray</h2>
+<p>A global shortcut lets you summon the assistant without leaving the current app. Register it with the platform API, and handle the case where the combination is already taken. A tray icon lets the app keep running with the window hidden.</p>
+<p>Be conservative with background behaviour: users should always know when the assistant is listening or capturing input.</p>
+<h2 id="memory">Memory that stays useful</h2>
+<p>Store conversations in SQLite with a timestamp, role and content. When sending a request, include a bounded window of recent messages rather than the entire history. Long prompts cost memory and context, and older messages can push out what matters.</p>
+<pre><code>CREATE TABLE messages (
+  id INTEGER PRIMARY KEY,
+  conversation_id TEXT,
+  role TEXT,
+  content TEXT,
+  created_at TEXT
+);</code></pre>
+<p>If you want the assistant to recall facts across sessions, add an explicit “memory” table and let the user edit it. Silent memory is hard to trust and harder to debug.</p>
+<h2 id="tools">Tools and system access</h2>
+<p>Once the chat works, you may want the assistant to open apps or read files. Treat that as a separate, permissioned feature. A model-generated command should be shown for approval before it runs, especially for anything that deletes or overwrites files.</p>
+<h2 id="packaging">Packaging</h2>
+<pre><code>pyinstaller --noconsole --onefile assistant.py</code></pre>
+<p>Packaging often surfaces hidden imports and resource paths. Keep data in the user's AppData directory, not next to the executable, and test on a clean machine. If you distribute the app, sign the executable to avoid SmartScreen warnings.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Do I need a framework to build a desktop AI assistant?</h3><p>No. A Python GUI toolkit such as PyQt, PySide or Tkinter is enough for a chat window. The AI part is an HTTP call to Ollama, and memory can be stored in SQLite.</p>
+<h3>How do I stream responses from Ollama?</h3><p>Call the chat endpoint with stream enabled and read the response incrementally. Each chunk contains part of the answer, which you append to the chat window.</p>
+<h3>How should I store conversation history?</h3><p>Use SQLite for conversations and settings, and store only the context you actually send to the model. Limit how much history is included.</p>
+<h3>Can I ship a Python assistant as an EXE?</h3><p>Yes. PyInstaller can bundle a Python desktop app into an executable. Expect to handle hidden imports, model files and code signing separately.</p>
+<h2 id="try-yuna">Or start from a finished app</h2>
+<p>YUNA is a Windows AI companion with a Live2D character, voice and text conversations, memory context and local Ollama support, available as one-time Basic and Pro editions. See the <a href="/requirements/">requirements</a> and <a href="/#pricing">pricing</a>.</p>
+<p><a class="btn" href="/#pricing">Explore YUNA editions</a> <a href="/ai-models/">See supported AI providers</a></p>
+<p class="meta">Related: <a href="/blog/how-to-give-ollama-a-voice/">Give Ollama a voice</a> · <a href="/blog/adding-persistent-memory-to-a-local-chatbot-with-sqlite/">Persistent memory with SQLite</a> · <a href="/blog/best-ai-assistant-for-windows/">Best AI assistant for Windows</a>.</p></div></article></main><footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/ai-models/">AI Models</a> · <a href="/privacy/">Privacy</a><p>© 2026 YUNA · Built independently by Code-7</p></footer></body></html>
