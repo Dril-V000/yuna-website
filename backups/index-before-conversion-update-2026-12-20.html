@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  if (location.hash === '#thank-you' && !window.__paid) {
+    var paid = false;
+    try { paid = sessionStorage.getItem('yuna_paid') === '1'; } catch(e){}
+    if (!paid) {
+      document.documentElement.style.visibility = 'hidden';
+      document.addEventListener('DOMContentLoaded', function(){
+        try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+        document.documentElement.style.visibility = '';
+      });
+    }
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUNA — Premium AI Companion &amp; Windows Assistant</title>
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="./preview/favicon-32x32.png">
+<meta name="description" content="Meet YUNA, a Windows AI companion with a living Live2D character, voice conversations, local and cloud AI, and practical desktop tools. Choose a paid lifetime Basic or Pro license.">
+<meta name="author" content="Code-7">
+<meta name="theme-color" content="#F7F4FF">
+<meta property="og:title" content="YUNA — Your Local AI Companion & Desktop Assistant for Windows">
+<meta property="og:description" content="A personal Windows AI companion with a living Live2D character, voice conversations, local or cloud AI, and useful desktop tools. Basic lifetime license $10 · Pro lifetime license $15.">
+<meta property="og:image" content="https://yunaai.online/preview/og-image.png">
+<meta property="og:url" content="https://yunaai.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YUNA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YUNA — Your Local AI Companion & Desktop Assistant for Windows">
+<meta name="twitter:description" content="A personal Windows AI companion with a living Live2D character, voice conversations, local or cloud AI, and useful desktop tools. Basic lifetime license $10 · Pro lifetime license $15.">
+<meta name="twitter:image" content="https://yunaai.online/preview/og-image.png">
+<link rel="canonical" href="https://yunaai.online/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cubism.live2d.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="text/javascript" src="https://payhip.com/payhip.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--surface-alt:#faf9fe;--surface-lavender:#f7f4ff;--ink:#211d2b;--mute:#716c7d;--line:#ebe7f2;--v:#7254d8;--v-hover:#6042c3;--v-deep:#49328f;--v-soft:#ede7ff;--ok:#269d72;--shadow:0 16px 46px rgba(45,31,85,.07);--shadow-soft:0 8px 26px rgba(45,31,85,.055);--heading:'Manrope',system-ui,sans-serif;--body:'DM Sans',system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}body,button,input,textarea{font-family:var(--body)}img{display:block;max-width:100%}a{color:var(--v);text-underline-offset:3px}a:hover{color:var(--v-hover)}button{font:inherit}:focus-visible{outline:3px solid rgba(114,84,216,.35);outline-offset:3px}
+[id]{scroll-margin-top:88px}h1,h2,h3,h4{font-family:var(--heading);color:var(--ink);letter-spacing:-.035em;line-height:1.13}h1{font-size:clamp(2.65rem,5.2vw,4.65rem);font-weight:800;letter-spacing:-.055em}h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800}h3{font-size:1.15rem;font-weight:750}p{margin:.55rem 0}.w{width:min(1160px,calc(100% - 48px));margin:0 auto}section{padding:clamp(4rem,7vw,6.5rem) 0}.sub{max-width:650px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.76rem 1.3rem;border:1px solid var(--v);border-radius:12px;background:var(--v);color:#fff;text-align:center;text-decoration:none;font-size:.94rem;font-weight:750;line-height:1.2;white-space:normal;box-shadow:0 5px 14px rgba(114,84,216,.12);transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s}.btn:hover{background:var(--v-hover);border-color:var(--v-hover);color:#fff;transform:translateY(-2px);box-shadow:0 9px 20px rgba(73,50,143,.15)}.btn:active{transform:translateY(0)}.btn.ghost,.btn.secondary{background:#fff;border-color:#d8cfee;color:var(--v-deep);box-shadow:none}.btn.ghost:hover,.btn.secondary:hover{background:var(--surface-lavender);border-color:#b9a8ea;color:var(--v-deep)}.btn.soft{background:var(--surface-lavender);border-color:var(--surface-lavender);color:var(--v-deep);box-shadow:none}.btn.soft:hover{background:var(--v-soft);border-color:var(--v-soft);color:var(--v-deep)}.btn.text{min-height:42px;padding:.45rem .65rem;background:transparent;border-color:transparent;color:var(--v);box-shadow:none}.btn.text:hover{background:var(--surface-lavender);border-color:transparent;color:var(--v-deep);transform:none}.btn.sm{min-height:42px;padding:.62rem 1rem;font-size:.88rem;border-radius:10px}.btn:disabled,.btn[aria-disabled="true"]{opacity:.56;cursor:not-allowed;transform:none;box-shadow:none}.row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}nav .w{display:flex;align-items:center;gap:1.5rem;min-height:74px}.logo{margin-right:auto;color:var(--ink);font:800 1.4rem var(--heading);letter-spacing:.18em;text-decoration:none}.logo:hover{color:var(--v)}.links{display:flex;align-items:center;gap:clamp(.85rem,2vw,1.45rem);list-style:none}.links a{color:#625d6d;text-decoration:none;font-size:.9rem;font-weight:650;transition:color .16s}.links a:hover{color:var(--v)}.tog{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.announcement{background:var(--surface-lavender);border-bottom:1px solid #eee8fb;color:var(--v-deep);font-size:.86rem}.announcement .w{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.announcement .w>div{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.announcement strong{font-weight:750}.announcement-note{color:var(--mute)}.announcement-dot{width:8px;height:8px;border-radius:50%;background:var(--v)}.announcement a{color:var(--v-deep);font-weight:750;text-decoration:none;white-space:nowrap}
+.hero{padding:clamp(3.5rem,7vw,6.25rem) 0 clamp(4rem,7vw,6.4rem);background:linear-gradient(180deg,#fff 0%,#fff 70%,#fcfbff 100%)}.hero .w{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,.9fr);gap:clamp(2.2rem,5vw,5rem);align-items:center}.hero-copy{min-width:0}.pill,.eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--v-deep);font-size:.76rem;font-weight:800;letter-spacing:.095em;text-transform:uppercase}.pill{margin-bottom:1.25rem;padding:.48rem .85rem;border:1px solid #e5ddf7;border-radius:999px;background:var(--surface-lavender);letter-spacing:.045em;text-transform:none}.hero h1{max-width:720px;margin:0 0 1.2rem}.hero h1 em{display:block;color:var(--v);font-style:normal}.hero p.sub{max-width:610px;margin:0 0 1.65rem;font-size:clamp(1.05rem,1.35vw,1.18rem);line-height:1.8;color:#625d6d}.hero-actions{gap:.75rem}.hero-watch{margin-top:1.2rem;font-size:.91rem}.hero-watch a{color:var(--v-deep);font-weight:700;text-decoration:none}.hero-facts{display:flex;gap:1.7rem;flex-wrap:wrap;margin-top:2.05rem}.hero-facts>div{color:var(--mute);font-size:.82rem;line-height:1.45}.hero-facts b{display:block;margin-bottom:.2rem;color:var(--ink);font:750 1rem var(--heading)}.hero-fineprint{max-width:580px;margin-top:1rem;color:#777181;font-size:.82rem}
+.stage{position:relative;isolation:isolate;min-height:555px;height:clamp(500px,48vw,620px);overflow:hidden;border:1px solid #e6def7;border-radius:250px 250px 30px 30px;background:radial-gradient(ellipse at 50% 54%,rgba(221,210,255,.58),transparent 57%),linear-gradient(145deg,#faf8ff,#f0eafe 68%,#fbfaff);box-shadow:var(--shadow)}.stage::before{position:absolute;inset:8% 11% 12%;z-index:-1;border:1px solid rgba(255,255,255,.72);border-radius:50% 50% 38% 38%;content:""}#yuna-live2d{position:absolute;inset:0;width:100%;height:100%;z-index:2}#live2d-loading{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:2rem;color:var(--v-deep);font-size:.85rem;text-align:center;pointer-events:none}.spin{width:34px;height:34px;border:3px solid #ded5f5;border-top-color:var(--v);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.cap{position:absolute;left:50%;bottom:20px;z-index:4;max-width:calc(100% - 32px);padding:.58rem 1rem;transform:translateX(-50%);border:1px solid rgba(231,224,246,.9);border-radius:999px;background:rgba(255,255,255,.9);color:var(--v-deep);font-size:.8rem;font-weight:750;text-align:center;white-space:nowrap;box-shadow:0 5px 18px rgba(45,31,85,.07)}
+.section-heading{max-width:740px;margin:0 0 2.25rem}.section-heading h2{margin:.6rem 0 .8rem}.section-heading .sub{font-size:1.02rem;line-height:1.75}.alt{background:var(--surface-alt);border-top:1px solid #f0edf6;border-bottom:1px solid #f0edf6}.demo-section .section-heading{text-align:center;margin:0 auto 2.15rem}.demo-section .section-heading .sub{margin:0 auto}.video-frame{max-width:980px;margin:0 auto;overflow:hidden;border:1px solid #e5e0ee;border-radius:22px;background:#171321;box-shadow:0 20px 55px rgba(45,31,85,.12)}.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.benefit-card{min-width:0;min-height:215px;padding:1.55rem 1.45rem;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft);transition:transform .2s,border-color .2s,box-shadow .2s}.benefit-card:hover{transform:translateY(-3px);border-color:#d9cef1;box-shadow:var(--shadow)}.benefit-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:1.05rem;border:1px solid #e9e1fb;border-radius:13px;background:var(--surface-lavender);color:var(--v);font-size:1.4rem}.benefit-card h3{margin:0 0 .55rem;font-size:1.1rem}.benefit-card p{color:var(--mute);font-size:.94rem;line-height:1.75}
+.real-screens{margin-top:3.4rem}.real-screens-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}.real-screens-heading h3{margin:.45rem 0 0;font-size:1.5rem}.real-screens-heading p{color:var(--mute);font-size:.88rem}.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-top:0}.shot{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft)}.shot img{width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#f5f3f9;cursor:zoom-in}.shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.85rem 1rem;color:var(--ink);font-size:.88rem;font-weight:700}.shot button{min-height:36px;padding:.42rem .85rem;border:1px solid #d8cfee;border-radius:9px;background:#fff;color:var(--v-deep);font-size:.82rem;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s}.shot button:hover{background:var(--surface-lavender);border-color:#b9a8ea}.note{max-width:950px;margin:1.5rem auto 0;padding:1rem 1.2rem;border:1px solid #e9e1fb;border-left:4px solid var(--v);border-radius:13px;background:var(--surface-lavender);color:#655d76;font-size:.9rem;line-height:1.7}.note b{color:var(--v-deep)}.note.warn{border-left-color:#b18a4f}
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.step-card{min-width:0;padding:1.55rem;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow-soft)}.step-card>span{display:inline-grid;place-items:center;width:36px;height:36px;margin-bottom:1rem;border-radius:11px;background:var(--surface-lavender);color:var(--v-deep);font:800 .82rem var(--heading)}.step-card h3{margin:0 0 .5rem}.step-card p{color:var(--mute);font-size:.93rem;line-height:1.75}.setup-links{display:flex;flex-wrap:wrap;gap:.85rem 1.35rem;margin-top:1.5rem}.setup-links a{color:var(--v-deep);font-size:.9rem;font-weight:750;text-decoration:none}.setup-links a:hover{text-decoration:underline}
+.reviews-section{background:linear-gradient(180deg,#faf9fe,#f7f4ff);border-top:1px solid #f0edf6;border-bottom:1px solid #f0edf6}.reviews-head{display:flex;align-items:end;justify-content:space-between;gap:1.2rem}.review-summary{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border:1px solid #e8e1f6;border-radius:13px;background:#fff;white-space:nowrap}.review-summary[hidden]{display:none}.review-summary>strong{font:800 1.35rem var(--heading);color:var(--ink)}.review-summary span{color:var(--mute);font-size:.82rem}.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.review-card{display:flex;flex-direction:column;min-width:0;padding:1.4rem;border:1px solid #e9e4f1;border-radius:17px;background:#fff;box-shadow:var(--shadow-soft)}.review-card .stars{margin-bottom:.9rem;color:#a8752c;letter-spacing:.13em;font-size:1rem}.review-card blockquote{flex:1;margin:0;color:#413b4d;font-size:.97rem;line-height:1.75}.review-person{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1.1rem;padding-top:.95rem;border-top:1px solid #f0edf4}.review-person strong{display:block;color:var(--ink);font-size:.9rem}.review-person span{display:block;color:var(--mute);font-size:.78rem}.review-proof{flex:0 0 auto;min-height:36px;padding:.42rem .72rem;border:1px solid #d8cfee;border-radius:9px;background:#fff;color:var(--v-deep);font-size:.78rem;font-weight:750;cursor:pointer}.review-proof:hover{background:var(--surface-lavender)}.reviews-footnote{margin-top:1.3rem;color:var(--mute);font-size:.87rem}.reviews-footnote a{color:var(--v-deep);font-weight:750;text-decoration:none}.review-loading{color:var(--mute)}
+.pricing-section{padding-top:clamp(4.2rem,7vw,6.2rem)}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;gap:1.15rem;margin:0 auto}.plan{display:flex;flex-direction:column;min-width:0;padding:clamp(1.4rem,3vw,2rem);border:1px solid var(--line);border-radius:21px;background:#fff;box-shadow:var(--shadow-soft)}.plan.hot{border:1.5px solid #c9b9ee;background:linear-gradient(155deg,#fbf9ff,#fff 70%);box-shadow:0 18px 48px rgba(73,50,143,.09)}.plan-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.plan .n{color:var(--v-deep);font:800 .78rem var(--heading);letter-spacing:.14em}.plan-label{padding:.28rem .65rem;border:1px solid #ebe6f4;border-radius:999px;color:#716c7d;font-size:.75rem;font-weight:650}.plan .p{margin:.75rem 0 .2rem;color:var(--ink);font:800 clamp(2.7rem,4vw,3.4rem)/1 var(--heading);letter-spacing:-.06em}.plan-term{color:var(--v-deep);font-size:.84rem;font-weight:750}.plan-summary{margin:.8rem 0 .25rem;color:var(--mute);font-size:.92rem}.plan ul{flex:1;margin:1rem 0 1.35rem;padding:0;list-style:none}.plan li{position:relative;padding:.42rem 0 .42rem 1.45rem;color:#5f596b;font-size:.91rem;line-height:1.55}.plan li::before{position:absolute;left:0;color:var(--ok);content:"✓";font-weight:800}.plan li.no{color:#9b96a5}.plan li.no::before{color:#9b96a5;content:"–"}.plan-buy{width:100%;margin-top:auto}.plan-download{display:block;margin-top:.85rem;color:var(--v-deep);font-size:.83rem;font-weight:750;text-align:center;text-decoration:none}.plan-download:hover{text-decoration:underline}.pricing-footnote{max-width:900px;margin:1.4rem auto 0;color:var(--mute);font-size:.86rem;line-height:1.7}.pricing-footnote p+p{margin-top:.45rem}.pricing-footnote a{color:var(--v-deep);font-weight:700}
+.buy.paypal-box{max-width:960px;margin:2rem auto 0;padding:1.45rem;border:1px solid var(--line);border-radius:18px;background:var(--surface-alt);box-shadow:var(--shadow-soft)}.checkout-heading{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.checkout-heading h3{margin:.35rem 0 0;font-size:1.35rem}.checkout-heading p{max-width:520px;color:var(--mute);font-size:.88rem;line-height:1.7}.paypal-details{margin-top:1.1rem;overflow:hidden;border:1px solid #e7e1f0;border-radius:13px;background:#fff}.paypal-details>summary,.technical-details>summary{padding:1rem 1.15rem;list-style:none;color:var(--ink);font-weight:750;cursor:pointer}.paypal-details>summary::-webkit-details-marker,.technical-details>summary::-webkit-details-marker{display:none}.paypal-details>summary:after,.technical-details>summary:after{float:right;color:var(--v);content:"+";font-size:1.2rem}.paypal-details[open]>summary:after,.technical-details[open]>summary:after{content:"−"}.paypal-inner{padding:1.1rem;border-top:1px solid var(--line)}.pp-plans{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:540px;margin:0 auto 1rem}.po{min-height:68px;padding:.8rem .95rem;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .18s,background .18s}.po.selected{border-color:#b7a3eb;background:var(--surface-lavender)}.po b{display:block;font-weight:800}.po span{display:block;color:var(--mute);font-size:.8rem}.total{display:flex;justify-content:space-between;gap:1rem;max-width:540px;margin:0 auto 1rem;padding:.75rem 1rem;border:1px dashed #d9d2e5;border-radius:10px;color:var(--mute);font-size:.9rem}.total strong{color:var(--ink)}.pp-area{position:relative;min-height:180px;max-width:440px;margin:0 auto;padding:14px;border:1px solid #e4dfeb;border-radius:14px;background:#f7f8fb}.pp-sk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;border-radius:14px;background:#f7f8fb;color:#536078;font-size:.8rem;text-align:center;pointer-events:none;transition:opacity .2s}.pp-area.loaded .pp-sk{opacity:0;visibility:hidden}.pp-sk .spin{width:28px;height:28px;border-color:#d4ddf0;border-top-color:#0079e1}.pp-area,.pp-area div,.pp-area span,.pp-area p,.pp-area label{color:#111827}.small{margin-top:.85rem;color:var(--mute);font-size:.82rem;line-height:1.65}.help{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}.help .row{margin-top:.65rem}
+.faq{max-width:860px}.fi{border-top:1px solid #e9e5ef}.fi:last-child{border-bottom:1px solid #e9e5ef}.fq{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;color:var(--ink);font-weight:750;cursor:pointer;user-select:none}.fq::after{flex:0 0 auto;color:var(--v);content:"+";font-size:1.25rem}.fi.open .fq::after{content:"−"}.fa{max-height:0;overflow:hidden;color:var(--mute);font-size:.94rem;line-height:1.75;transition:max-height .3s}.fi.open .fa{max-height:500px;padding-bottom:1.1rem}.technical-details{max-width:960px;margin:2rem auto 0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff}.technical-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;padding:1.2rem;border-top:1px solid var(--line)}.technical-grid h3{margin:0 0 .45rem;font-size:1rem}.technical-grid p{color:var(--mute);font-size:.87rem;line-height:1.7}
+.creator-section{padding:1rem 0 3.5rem}.about-panel{max-width:960px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}.about-panel>summary,.more-inline>summary,.more-sections>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;color:var(--ink);font-weight:750;cursor:pointer;list-style:none}.about-panel>summary::-webkit-details-marker,.more-inline>summary::-webkit-details-marker,.more-sections>summary::-webkit-details-marker{display:none}.about-panel>summary:after,.more-inline>summary:after,.more-sections>summary:after{color:var(--v);content:"+";font-size:1.25rem}.about-panel[open]>summary:after,.more-inline[open]>summary:after,.more-sections[open]>summary:after{content:"−"}.about-content{padding:0 1.3rem 1.4rem;color:var(--mute);font-size:.95rem;line-height:1.75}.about-content h3,.about-content h4{margin:1rem 0 .5rem;color:var(--ink)}.about-content p{margin:.7rem 0}.about-content .row{gap:.8rem 1rem;margin-top:1rem}.about-content .row a{font-weight:700}
+.cta{padding:clamp(3.8rem,7vw,5.3rem) 0;border-top:1px solid #e9e2f7;border-bottom:1px solid #e9e2f7;background:linear-gradient(125deg,#faf9fe,#f4efff 65%,#fff);text-align:center}.cta .eyebrow{margin-bottom:.9rem}.cta h2{margin:0 auto;font-size:clamp(2rem,4vw,3rem)}.cta p{max-width:670px;margin:.85rem auto 1.5rem;color:var(--mute)}.cta .row{justify-content:center}footer{padding:2.4rem 0 2.8rem;border-top:1px solid var(--line);background:#fff;color:var(--mute);font-size:.86rem;text-align:center}footer .w{max-width:1160px}footer .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 1.25rem;margin:0 0 1rem}footer a{color:#655c78;text-decoration:none}footer a:hover{color:var(--v)}footer .small{max-width:800px;margin:.8rem auto 0;line-height:1.7}
+#thank-you{display:none;min-height:100vh;padding:4rem 1.5rem;align-items:center;justify-content:center;background:#fff}body.ty-mode>*{display:none!important}body.ty-mode>#thank-you{display:flex!important}.ty{width:min(620px,100%);padding:clamp(1.5rem,4vw,2.4rem);border:1px solid var(--line);border-radius:22px;background:#fff;text-align:center;box-shadow:var(--shadow)}.ty .ck{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 1.2rem;border-radius:50%;background:#e3f5ed;color:var(--ok);font-size:1.9rem}.ty h2{font-size:2rem}.ty p{color:var(--mute)}.ty ol{margin:1.4rem 0;padding-left:1.2rem;color:var(--mute);text-align:left}.ty ol li{margin:.6rem 0}.ty ol b{color:var(--ink)}.ty .row{justify-content:center;margin-bottom:1rem}.ty .back{border:0;background:transparent;color:var(--v-deep);font:700 .9rem var(--body);text-decoration:underline;cursor:pointer}.modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:1.5rem;background:rgba(25,18,43,.76);backdrop-filter:blur(8px)}.modal.open{display:flex}.modal>div{position:relative;width:min(1100px,100%);max-height:90vh}.modal img{width:100%;max-height:86vh;object-fit:contain;border:1px solid #e7e2ee;border-radius:14px;background:#fff}.modal button{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow-soft)}
+.more-inline,.more-sections{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}.more-inline{margin-top:1.5rem}.more-sections{max-width:1080px;margin:1.5rem auto 3rem}.more-inline-content{padding:0 1.2rem 1.2rem}.more-sections-content{border-top:1px solid var(--line)}.more-sections-content>section:first-child{padding-top:3rem}.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.chips span{padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface-alt);font-size:.88rem;font-weight:600}.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem 2rem;max-width:860px}.specs b{display:block}.specs span{color:var(--mute);font-size:.92rem}
+@media(max-width:920px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:2rem}.stage{min-height:480px;height:500px;border-radius:210px 210px 24px 24px}.links{gap:.75rem}.links a{font-size:.83rem}}
+@media(max-width:800px){nav .w{min-height:68px;gap:.8rem}.tog{display:inline-grid;place-items:center}.links{display:none;position:absolute;top:68px;left:0;right:0;z-index:51;flex-direction:column;align-items:stretch;gap:0;padding:.7rem 24px 1rem;border-bottom:1px solid var(--line);background:rgba(255,255,255,.98);box-shadow:0 15px 25px rgba(45,31,85,.07)}.links.open{display:flex}.links li{width:100%}.links a{display:block;padding:.8rem .15rem;font-size:.95rem}nav .btn{display:none}.hero .w{grid-template-columns:1fr;gap:2rem}.hero-copy{order:0}.stage{order:1;width:min(560px,100%);height:clamp(390px,75vw,520px);margin:0 auto}.benefit-grid,.steps-grid{grid-template-columns:1fr}.benefit-card{min-height:0}.technical-grid{grid-template-columns:1fr}.checkout-heading{align-items:flex-start;flex-direction:column;gap:.6rem}}
+@media(max-width:640px){.w{width:min(100% - 36px,1160px)}.announcement .w{align-items:flex-start;flex-direction:column;gap:.35rem;padding-top:.65rem;padding-bottom:.65rem}.announcement-note{display:inline}.hero{padding:2.8rem 0 3.6rem}.hero h1{font-size:clamp(2.45rem,10.5vw,3.35rem)}.hero-facts{gap:1rem 1.3rem}section{padding:3.8rem 0}.real-screens-heading,.reviews-head{align-items:flex-start;flex-direction:column;gap:.55rem}.shots,.review-grid,.plans{grid-template-columns:1fr}.review-summary{white-space:normal}.stage{height:clamp(380px,108vw,455px);min-height:0;border-radius:190px 190px 22px 22px}.paypal-box{padding:1rem}.paypal-inner{padding:.8rem}.setup-links{gap:.7rem;flex-direction:column}.plan{padding:1.4rem}.plan li{font-size:.9rem}}
+@media(max-width:390px){.w{width:calc(100% - 28px)}.hero-actions{align-items:stretch}.hero-actions .btn{width:100%}.cap{font-size:.74rem}.review-person{align-items:flex-start;flex-direction:column}.review-proof{align-self:flex-start}.pp-plans{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+</style>
+<script defer src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YUNA","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"A paid Windows AI companion with Live2D, voice conversations, local Ollama support, optional cloud AI and desktop tools. Basic lifetime license: $10. Pro lifetime license: $15.","url":"https://yunaai.online/","sameAs":["https://code-7x.itch.io/yuna-ai"],"image":"https://yunaai.online/preview/og-image.png","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"10","highPrice":"15","offerCount":"2"}}</script>
+</head>
+<body>
+<nav id="mainNav">
+  <div class="w">
+    <a class="logo" href="#top" aria-label="YUNA home">YUNA</a>
+    <button class="tog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav(this)">☰</button>
+    <ul class="links" id="navLinks">
+      <li><a href="#features">Why YUNA</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#pricing" class="btn sm">Get YUNA</a>
+  </div>
+</nav>
+
+<div class="announcement">
+  <div class="w">
+    <div><span class="announcement-dot"></span><strong>Two paid lifetime editions</strong><span class="announcement-note">Basic $10 · Pro $15 · Windows 10 / 11</span></div>
+    <a href="#pricing">Compare editions →</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="w">
+    <div class="hero-copy">
+      <span class="pill">A Windows AI companion · Version 1.3</span>
+      <h1>Your AI companion.<em>A little more personal.</em></h1>
+      <p class="sub">Meet YUNA, a Windows AI companion with a living Live2D character, natural voice conversations, local or cloud AI, and practical desktop capabilities.</p>
+      <div class="row hero-actions">
+        <a href="https://payhip.com/b/xW9og" class="payhip-buy-button btn" data-product="xW9og" data-theme="none">Get YUNA Basic · $10</a>
+        <a href="#pricing" class="btn secondary">Compare Basic &amp; Pro</a>
+      </div>
+      <p class="hero-watch"><a href="#demo">Watch the real app in action ↓</a></p>
+      <div class="facts hero-facts">
+        <div><b>Live2D + voice</b>See and hear YUNA</div>
+        <div><b>Local AI option</b>With Ollama</div>
+        <div><b>One-time</b>No subscription</div>
+      </div>
+      <p class="hero-fineprint">YUNA is sold as a paid lifetime license. Choose Basic or Pro once — there is no recurring YUNA subscription.</p>
+    </div>
+
+    <div class="stage" id="live2d-panel" aria-label="Live2D YUNA character">
+      <canvas id="yuna-live2d"></canvas>
+      <div id="live2d-loading"><div class="spin"></div><span>Loading Yuna…</span></div>
+      <div class="cap">YUNA · your desktop companion</div>
+    </div>
+  </div>
+</header>
+
+<section id="demo" class="alt demo-section">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">REAL APP DEMO</span>
+      <h2>See YUNA in a real session.</h2>
+      <p class="sub">Watch the actual Windows app: voice conversation, Live2D animation and local AI working together.</p>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/eqpU0-PWISY" title="YUNA — AI Companion Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT MAKES YUNA DIFFERENT</span>
+      <h2>More personal than a chat window.</h2>
+      <p class="sub">YUNA brings conversation, a visible character and useful desktop help into one Windows app.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <article class="benefit-card">
+        <div class="benefit-icon">✦</div>
+        <h3>A character you can see and hear</h3>
+        <p>Talk or type, hear replies aloud and watch YUNA blink, speak and react through Live2D expressions.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon">⌘</div>
+        <h3>Choose where your AI runs</h3>
+        <p>Use Ollama for on-device conversations, or bring your own API key for supported cloud providers. Cloud usage fees are separate.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon">◈</div>
+        <h3>Useful help on Windows</h3>
+        <p>Search the web, open links, save notes and work with project files. Pro adds broader Windows tools for experienced users.</p>
+      </article>
+    </div>
+
+    <div class="real-screens">
+      <div class="real-screens-heading">
+        <div><span class="eyebrow">REAL SCREENSHOTS</span><h3>YUNA doing the work.</h3></div>
+        <p>These are screenshots from the application.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="./preview/screenshot-search.png" alt="Screenshot of YUNA searching the web and answering a user question" loading="lazy">
+          <figcaption>Web search <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'YUNA web search screenshot')" aria-label="View web search screenshot">View</button></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./preview/screenshot-system.png" alt="Screenshot of YUNA checking a Windows system detail and saving a note" loading="lazy">
+          <figcaption>System information and notes <button type="button" onclick="openShotModal(this.closest('.shot').querySelector('img').src,'YUNA system and notes screenshot')" aria-label="View system screenshot">View</button></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="note warn"><b>You stay in control.</b> Actions that open apps, edit files or run system commands show an approval step first. Pro's advanced shell tools are intended for experienced Windows users; review every command carefully and keep backups. When you use a cloud AI provider or web search, an internet connection is required.</div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">GETTING STARTED</span>
+      <h2>Get your YUNA edition set up.</h2>
+      <p class="sub">Choose a lifetime license, install the matching Windows app, then connect the AI provider you prefer.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card"><span>01</span><h3>Choose Basic or Pro</h3><p>Purchase the lifetime license that matches how you want to use YUNA.</p></article>
+      <article class="step-card"><span>02</span><h3>Install the Windows app</h3><p>Install Basic from Microsoft Store or get the Pro app from the official GitHub release.</p></article>
+      <article class="step-card"><span>03</span><h3>Activate and make it yours</h3><p>Enter your license key, then connect local Ollama or your preferred cloud AI provider.</p></article>
+    </div>
+    <div class="setup-links">
+      <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer">Install Basic app · Microsoft Store ↗</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer">Get Pro app · GitHub release ↗</a>
+      <a href="/requirements/">Check system requirements ↗</a>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="reviews" class="reviews-section">
+  <div class="w">
+    <div class="reviews-head">
+      <div class="section-heading">
+        <span class="eyebrow">REAL CUSTOMER FEEDBACK</span>
+        <h2>What YUNA users say.</h2>
+        <p class="sub">Feedback from customers who have tried YUNA. Read their words and view the original screenshots.</p>
+      </div>
+      <div class="review-summary" id="reviews-summary" hidden>
+        <strong id="reviews-average">—</strong>
+        <span id="reviews-count">Customer reviews</span>
+      </div>
+    </div>
+    <div class="review-grid" id="reviews-grid" aria-live="polite">
+      <p class="review-loading">Loading customer feedback…</p>
+    </div>
+    <p class="reviews-footnote">Every review is presented with its original wording. <a href="/reviews/">View the full review page →</a></p>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-section">
+  <div class="w">
+    <div class="section-heading">
+      <span class="eyebrow">SIMPLE, ONE-TIME PRICING</span>
+      <h2>Choose the YUNA license that fits.</h2>
+      <p class="sub">Two paid editions, each with a lifetime license. Pay once, choose the capabilities you need, and avoid recurring YUNA subscription fees.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-top"><div class="n">BASIC</div><span class="plan-label">The companion experience</span></div>
+        <div class="p">$10</div>
+        <p class="plan-term">One-time payment · Lifetime license</p>
+        <p class="plan-summary">For everyday conversations with YUNA.</p>
+        <ul>
+          <li>Live2D character, voice and text chat</li>
+          <li>Local Ollama or supported cloud AI</li>
+          <li>Conversation history and memory context</li>
+          <li>Custom characters and personalization</li>
+          <li>1 license key for 1 device</li>
+        </ul>
+        <a href="https://payhip.com/b/xW9og" class="payhip-buy-button btn plan-buy" data-product="xW9og" data-theme="none">Buy Basic · $10</a>
+        <a href="https://apps.microsoft.com/detail/9n2lp2xs28xc" target="_blank" rel="noopener noreferrer" class="plan-download">Install the Basic app · Microsoft Store ↗</a>
+      </article>
+
+      <article class="plan hot">
+        <div class="plan-top"><div class="n">PRO</div><span class="plan-label">For advanced Windows workflows</span></div>
+        <div class="p">$15</div>
+        <p class="plan-term">One-time payment · Lifetime license</p>
+        <p class="plan-summary">Everything in Basic, plus expanded Windows capabilities.</p>
+        <ul>
+          <li>Everything in the Basic companion experience</li>
+          <li><b>Expanded CMD and PowerShell tools</b> with approval required</li>
+          <li><b>Broader Windows actions</b> for files, processes, services, network and Registry tasks, subject to safeguards</li>
+          <li>Early access to new features and beta releases</li>
+          <li>Priority technical support</li>
+          <li><b>Up to 3 separate license keys</b> for your devices or to gift</li>
+        </ul>
+        <a href="https://payhip.com/b/5HbhL" class="payhip-buy-button btn plan-buy" data-product="5HbhL" data-theme="none">Buy Pro · $15</a>
+        <a href="https://github.com/Dril-V000/yuna-AI/releases/tag/1.3v" target="_blank" rel="noopener noreferrer" class="plan-download">Get the Pro app · GitHub release ↗</a>
+      </article>
+    </div>
+
+    <div class="pricing-footnote">
+      <p>Payhip automatically delivers your purchase files and license instructions by email. Cloud AI provider usage fees, if any, are separate from your YUNA lifetime license.</p>
+      <p>Need another payment method? <a href="#contact">PayPal is available below</a>, with manual delivery after payment verification.</p>
+    </div>
+
+    <div class="buy paypal-box" id="contact">
+      <div class="checkout-heading">
+        <div><span class="eyebrow">ALTERNATIVE PAYMENT</span><h3>Prefer PayPal?</h3></div>
+        <p>PayPal orders are verified manually. Your license key is sent by email after verification, so delivery may take some time.</p>
+      </div>
+      <details id="paypal-details" class="paypal-details">
+        <summary>Open secure PayPal checkout</summary>
+        <div class="paypal-inner">
+          <div class="pp-plans">
+            <button class="po selected" type="button" id="pp-plan-basic" onclick="selectPlan('basic')" aria-pressed="true"><b>Basic · $10</b><span>1 key · 1 device</span></button>
+            <button class="po" type="button" id="pp-plan-pro" onclick="selectPlan('pro')" aria-pressed="false"><b>Pro · $15</b><span>Up to 3 keys</span></button>
+          </div>
+          <div class="total"><span>Total due</span><strong id="pp-total-label">$10 USD · Basic</strong></div>
+          <div id="pp-basic-wrap">
+            <div class="pp-area" id="paypal-wrap-basic"><div id="paypal-container-KKXAYU67ZVMR2"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">PayPal checkout will load when opened…</span></div></div>
+          </div>
+          <div id="pp-pro-wrap" style="display:none">
+            <div class="pp-area" id="paypal-wrap-pro"><div id="paypal-container-5XJJ8XDLXC2RS"></div><div class="pp-sk"><div class="spin"></div><span class="pp-skel-text">PayPal checkout will load when opened…</span></div></div>
+          </div>
+          <p class="small">Keep your PayPal transaction ID. After paying, contact support if you need to confirm the email address for delivery.</p>
+        </div>
+      </details>
+      <div class="help">
+        <b style="color:var(--ink)">Need help with payment or activation?</b>
+        <div class="row">
+          <a href="mailto:hello@yunaai.online?subject=YUNA%20Payment%20Help" class="btn ghost sm">Email YUNA Support</a>
+          <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="w">
+    <div class="section-heading"><span class="eyebrow">GOOD TO KNOW</span><h2>Questions before you download?</h2></div>
+    <div class="note"><b>Is YUNA free?</b> No. YUNA is a paid Windows software product. Basic costs $10 and Pro costs $15, each as a one-time lifetime license purchase. There is no recurring YUNA subscription.</div>
+    <div class="faq">
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Does YUNA need an internet connection?</div><div class="fa">An already-downloaded Ollama model can power local conversations on your PC. Internet is needed to download the app or model, use web search, or connect cloud AI providers.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Are my conversations private?</div><div class="fa">When you use a local Ollama model, prompts are processed on your PC. When you choose a cloud provider, your prompts are sent to that provider and handled under its policies. YUNA does not add its own telemetry.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">What is the difference between Basic and Pro?</div><div class="fa">Basic unlocks the core companion experience: Live2D, voice, chat, memory and AI-provider options. Pro includes those features plus expanded Windows and shell tools, early access, beta releases, priority support and up to 3 separate license keys. Pro's advanced tools are intended for experienced Windows users.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Do I need a dedicated GPU?</div><div class="fa">No dedicated GPU is required. A compatible local model can run on CPU, but speed depends on your processor, memory and the model you choose. 8 GB RAM is the minimum listed; 16 GB is recommended.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">How does delivery work?</div><div class="fa">Payhip automatically emails your purchase files and license instructions. PayPal orders are fulfilled manually after payment verification and may take some time.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Which operating systems are supported?</div><div class="fa">YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not currently supported.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">What is the refund policy?</div><div class="fa">Refund requests are reviewed under the Terms of Service and applicable consumer-protection laws. Contact support within 14 days of purchase where possible.</div></div>
+      <div class="fi"><div class="fq" role="button" tabindex="0" aria-expanded="false" onclick="tf(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tf(this)}">Can I move my license to another PC?</div><div class="fa">Yes. Contact support with your license key and proof of purchase. The old device can be deactivated and the license reactivated on a new device.</div></div>
+    </div>
+
+    <details class="technical-details">
+      <summary>Technical details and supported AI providers</summary>
+      <div class="technical-grid">
+        <div><h3>System requirements</h3><p>Windows 10 or 11 · Core i5 6th gen or Ryzen 5 1600 class CPU · 8 GB RAM minimum (16 GB recommended) · 2–8 GB storage depending on model. A dedicated GPU is optional.</p></div>
+        <div><h3>AI providers</h3><p>Ollama for local models, or supported providers including OpenAI, Anthropic Claude, Google Gemini, DeepSeek and Groq. Cloud providers require your own API key and may charge separately.</p></div>
+        <div><h3>Desktop tools and permissions</h3><p>Web search, opening links and saving notes are built in. Opening apps, editing files and running shell commands use approval steps. Review proposed actions before approving them.</p></div>
+      </div>
+      <div class="setup-links"><a href="/ai-models/">AI models guide ↗</a><a href="/requirements/">Full system requirements ↗</a><a href="/faq/">Full FAQ ↗</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="creator-section">
+  <div class="w">
+    <details class="about-panel">
+      <summary>About the creator and the project</summary>
+      <div class="about-content">
+        <h3>Independently built by Code-7</h3>
+        <p>YUNA is an independently developed Windows app. I started it to build something more personal than a standard chatbot: an AI companion with a voice, a living character and practical desktop capabilities.</p>
+        <p>I work on the application, testing, updates and user support. Feedback from people who use YUNA helps guide what gets improved next.</p>
+        <div class="row">
+          <a href="https://github.com/Dril-V000/yuna-AI" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/reviews/">User reviews</a>
+          <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer">Community</a>
+          <a href="https://www.youtube.com/@code7kjt" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="w">
+    <span class="eyebrow">YOUR WINDOWS DESKTOP, YOUR AI</span>
+    <h2>Ready to meet YUNA?</h2>
+    <p>Choose the edition that fits your needs: Basic is $10 and Pro is $15, each paid once for a lifetime YUNA license.</p>
+    <div class="row">
+      <a href="https://payhip.com/b/xW9og" class="payhip-buy-button btn" data-product="xW9og" data-theme="none">Get YUNA Basic · $10</a>
+      <a href="#pricing" class="btn secondary">Compare Basic &amp; Pro</a>
+      <a href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer" class="btn ghost">Ask a question</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fl">
+      <a href="/ai-models/">AI Models</a>
+      <a href="/requirements/">System Requirements</a>
+      <a href="/faq/">Full FAQ</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://www.youtube.com/@code7kjt" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://code-7x.itch.io/yuna-ai" target="_blank" rel="noopener noreferrer">itch.io</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="https://github.com/Dril-V000/yuna-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+    </div>
+    <p>© 2026 Code-7 &amp; Merry Yuna · All rights reserved.</p>
+    <p class="small">By downloading, installing, activating or using YUNA, you acknowledge the <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, to the extent permitted by applicable law.</p>
+  </div>
+</footer>
+
+<section id="thank-you" aria-hidden="true">
+  <div class="ty">
+    <div class="ck">✓</div>
+    <h2>Thank you for supporting YUNA!</h2>
+    <p>Payhip purchases include automatic delivery of the purchase files and license instructions by email. PayPal orders are fulfilled manually after payment verification and may take some time.</p>
+    <ol>
+      <li><b>Check your email.</b> For Payhip purchases, look for the automatic delivery email, including the spam folder.</li>
+      <li><b>For PayPal purchases, contact support.</b> Include your transaction ID and tell us whether you purchased Basic or Pro.</li>
+      <li><b>Install and activate YUNA.</b> Use the official app link for the edition you purchased, then follow the license instructions.</li>
+    </ol>
+    <div class="row">
+      <a class="btn" href="https://discord.gg/ARg6yujhdc" target="_blank" rel="noopener noreferrer">Open Discord</a>
+      <a class="btn ghost" href="mailto:hello@yunaai.online?subject=YUNA%20Purchase%20%E2%80%94%20License%20Help">Email support</a>
+    </div>
+    <p class="small">Keep your receipt as proof of purchase. We never ask for card details or wallet passwords.</p>
+    <button class="back" type="button" onclick="hideThankYou()">← Back to the site</button>
+  </div>
+</section>
+
+<div class="modal" id="shotModalOverlay" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closeShotModal()">
+  <div><button type="button" onclick="closeShotModal()" aria-label="Close">✕</button><img id="shotModalImg" src="" alt="Screenshot preview"></div>
+</div>
+
+<script>
+function toggleNav(btn){
+  var l=document.getElementById('navLinks'),o=l.classList.toggle('open');
+  btn.setAttribute('aria-expanded',o?'true':'false');
+}
+document.querySelectorAll('#navLinks a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('navLinks').classList.remove('open');
+    var t=document.querySelector('.tog');if(t)t.setAttribute('aria-expanded','false');
+  });
+});
+function tf(el){
+  var it=el.parentElement,open=it.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(function(i){
+    i.classList.remove('open');var q=i.querySelector('.fq');if(q)q.setAttribute('aria-expanded','false');
+  });
+  if(!open){it.classList.add('open');el.setAttribute('aria-expanded','true');}
+}
+function switchPay(id){
+  ['payhip','pp'].forEach(function(k){
+    var on=(k===id),tab=document.getElementById('tab-'+k),panel=document.getElementById('panel-'+k);
+    if(tab){tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');}
+    if(panel)panel.classList.toggle('active',on);
+  });
+  if(id==='pp'){
+    var p=(typeof window.loadPayPal==='function')?window.loadPayPal():Promise.resolve();
+    p.then(function(){
+      var selected=document.getElementById('pp-plan-pro')&&document.getElementById('pp-plan-pro').classList.contains('selected')?'pro':'basic';
+      if(typeof window.__renderPP==='function')window.__renderPP(selected);
+    }).catch(function(){});
+  }
+}
+function selectPlan(plan){
+  var basic=plan==='basic';
+  document.getElementById('pp-plan-basic').classList.toggle('selected',basic);
+  document.getElementById('pp-plan-pro').classList.toggle('selected',!basic);
+  document.getElementById('pp-plan-basic').setAttribute('aria-pressed',basic?'true':'false');
+  document.getElementById('pp-plan-pro').setAttribute('aria-pressed',basic?'false':'true');
+  document.getElementById('pp-basic-wrap').style.display=basic?'block':'none';
+  document.getElementById('pp-pro-wrap').style.display=basic?'none':'block';
+  document.getElementById('pp-total-label').textContent=basic?'$10 USD · Basic':'$15 USD · Pro';
+  if(typeof window.__renderPP==='function')window.__renderPP(plan);
+}
+function showThankYou(){
+  document.body.classList.add('ty-mode');
+  var ty=document.getElementById('thank-you');if(ty)ty.setAttribute('aria-hidden','false');
+  document.title='Thank you! — YUNA';window.scrollTo(0,0);
+}
+function hideThankYou(){
+  document.body.classList.remove('ty-mode');
+  var ty=document.getElementById('thank-you');if(ty)ty.setAttribute('aria-hidden','true');
+  document.title='YUNA — AI Companion & Desktop Assistant for Windows';
+  if(location.hash==='#thank-you')history.replaceState(null,'',location.pathname+location.search);
+}
+function goThankYou(){if(location.hash==='#thank-you'){showThankYou();}else{location.hash='#thank-you';}}
+function checkThankYouHash(){
+  if(location.hash==='#thank-you'){showThankYou();}
+  else if(document.body.classList.contains('ty-mode')){hideThankYou();}
+}
+window.addEventListener('hashchange',checkThankYouHash);
+window.addEventListener('DOMContentLoaded',checkThankYouHash);
+checkThankYouHash();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+(function(){
+  'use strict';
+  var MODEL='./yuna.model3.json';
+  var canvas=document.getElementById('yuna-live2d'),panel=document.getElementById('live2d-panel'),loading=document.getElementById('live2d-loading');
+  if(!canvas||!panel||!loading)return;
+  function showStatus(t,d,err){
+    loading.style.display='flex';
+    loading.innerHTML='<div style="font-size:1.6rem">'+(err?'⚠️':'⏳')+'</div><div style="padding:0 24px;line-height:1.7;color:'+(err?'#ffc48a':'#cfc9ff')+'"><b>'+t+'</b><br>'+(d||'')+'</div>';
+  }
+  function size(){canvas.width=Math.max(1,panel.clientWidth);canvas.height=Math.max(1,panel.clientHeight);}
+  size();
+  if(!window.PIXI){showStatus('PIXI.js failed to load','Check your internet connection or CDN access.',true);return;}
+  if(!window.PIXI.live2d||!window.PIXI.live2d.Live2DModel){showStatus('Live2D plugin failed to load','pixi-live2d-display / Cubism 4 was not loaded.',true);return;}
+  if(!window.Live2DCubismCore){showStatus('Cubism Core failed to load','live2dcubismcore.min.js was not loaded.',true);return;}
+  var app=new PIXI.Application({view:canvas,width:canvas.width,height:canvas.height,backgroundAlpha:0,antialias:true,autoStart:true,resolution:Math.min(window.devicePixelRatio||1,2),autoDensity:true});
+  var model=null;
+  function sp(core,id,v){try{if(core&&typeof core.setParameterValueById==='function')core.setParameterValueById(id,v);}catch(_){}}
+  function place(){
+    if(!model)return;
+    var pw=Math.max(1,Math.floor(panel.clientWidth)),ph=Math.max(1,Math.floor(panel.clientHeight));
+    app.renderer.resize(pw,ph);
+    var b=typeof model.getLocalBounds==='function'?model.getLocalBounds():{width:1,height:1};
+    var mw=Math.max(1,Math.abs(b.width)),mh=Math.max(1,Math.abs(b.height));
+    model.anchor.set(.5,1);model.scale.set(Math.min((ph*.88)/mh,(pw*.62)/mw));
+    model.x=pw*.5;model.y=ph+6;model.alpha=1;model.visible=true;
+  }
+  function animate(){
+    var phase=0,bt=0,nb=3,bs=0,btm=0;
+    app.ticker.add(function(delta){
+      if(!model||!model.internalModel)return;
+      var core=model.internalModel.coreModel,dt=delta/60;
+      phase+=dt*.75;
+      sp(core,'ParamBreath',(Math.sin(phase*Math.PI*2)+1)/2);
+      var sw=Math.sin(phase*Math.PI*.55)*.35,ids=['Param3','Param5','Param7','Param9'],mul=[1,.8,.6,.5];
+      for(var i=0;i<ids.length;i++)sp(core,ids[i],sw*mul[i]);
+      bt+=dt;
+      if(!bs&&bt>=nb){bs=1;btm=0;bt=0;}
+      var eye=1;
+      if(bs){btm+=dt;
+        if(btm<.07)eye=1-btm/.07;else if(btm<.13)eye=(btm-.07)/.06;else{bs=0;nb=2.5+Math.random()*3.5;eye=1;}}
+      sp(core,'ParamEyeLOpen',eye);sp(core,'ParamEyeROpen',eye);
+    });
+  }
+  panel.addEventListener('mousemove',function(e){
+    if(!model||!model.internalModel)return;
+    var r=panel.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2,c=model.internalModel.coreModel;
+    sp(c,'ParamAngleX',nx*30);sp(c,'ParamAngleY',-ny*20);sp(c,'ParamEyeBallX',nx);sp(c,'ParamEyeBallY',-ny);sp(c,'ParamBodyAngleX',nx*10);
+  });
+  panel.addEventListener('mouseleave',function(){
+    if(!model||!model.internalModel)return;
+    var c=model.internalModel.coreModel;
+    ['ParamAngleX','ParamAngleY','ParamEyeBallX','ParamEyeBallY','ParamBodyAngleX'].forEach(function(id){sp(c,id,0);});
+  });
+  window.addEventListener('resize',place);
+  async function init(){
+    try{
+      showStatus('Loading Yuna…','Preparing the Live2D model.',false);
+      var res=await fetch(MODEL,{cache:'no-store'});
+      if(!res.ok)throw new Error('Model file not found ('+res.status+'). Put yuna.model3.json beside this HTML file.');
+      var j=await res.json();
+      if(!j||!j.FileReferences)throw new Error('yuna.model3.json is not a valid Cubism model file.');
+      model=await PIXI.live2d.Live2DModel.from(MODEL,{autoInteract:false,autoUpdate:true});
+      app.stage.addChild(model);place();animate();
+      loading.style.display='none';window.__yunaModel=model;
+    }catch(err){
+      console.error('[YUNA Live2D ERROR]',err);
+      showStatus('Yuna could not be loaded',err&&err.message?err.message:'Unknown Live2D error.',true);
+    }
+  }
+  init();
+})();
+
+});
+</script>
+
+<script>
+window.__paypalLoading=null;window.__paypalLoaded=false;
+window.loadPayPal=function(){
+  if(window.__paypalLoaded)return Promise.resolve();
+  if(window.__paypalLoading)return window.__paypalLoading;
+  window.__paypalLoading=new Promise(function(resolve,reject){
+    var s=document.createElement('script');
+    s.src='https://www.paypal.com/sdk/js?client-id=BAAzMZURqi9KGWrbHOv8rh4EJrbE7dYBtTSs7SUBLJTvfswfaS0gefw78sZ2EVsbM6W53_82w968qEQQIg&components=hosted-buttons&disable-funding=venmo&currency=USD';
+    s.async=true;
+    s.onload=function(){window.__paypalLoaded=true;resolve();};
+    s.onerror=function(){reject(new Error('PayPal SDK failed to load'));};
+    document.head.appendChild(s);
+  });
+  return window.__paypalLoading;
+};
+(function(){
+  var rendered={};
+  function markLoaded(sel){
+    var wrap=document.querySelector(sel);if(!wrap)return;
+    var obs=new MutationObserver(function(){if(wrap.querySelector('iframe')){wrap.classList.add('loaded');obs.disconnect();}});
+    obs.observe(wrap,{childList:true,subtree:true});
+    setTimeout(function(){wrap.classList.add('loaded');},9000);
+  }
+  function renderHosted(id,target,wrapSel){
+    if(rendered[id])return;
+    var el=document.querySelector(target);if(!el)return;
+    if(typeof paypal==='undefined'||!paypal.HostedButtons){
+      var sk=el.parentElement.querySelector('.pp-skel-text');
+      if(sk)sk.textContent='PayPal failed to load — check connection & refresh.';
+      return;
+    }
+    try{
+      paypal.HostedButtons({hostedButtonId:id,onApprove:function(){goThankYou();},onComplete:function(){goThankYou();}}).render(target);
+      rendered[id]=true;markLoaded(wrapSel);
+    }catch(e){console.warn('[YUNA] Hosted button render failed:',e);}
+  }
+  window.__renderPP=function(which){
+    if(which==='basic')renderHosted('KKXAYU67ZVMR2','#paypal-container-KKXAYU67ZVMR2','#paypal-wrap-basic');
+    else if(which==='pro')renderHosted('5XJJ8XDLXC2RS','#paypal-container-5XJJ8XDLXC2RS','#paypal-wrap-pro');
+  };
+  // Load PayPal only when a visitor opens the optional manual-checkout section.
+  window.addEventListener('DOMContentLoaded',function(){
+    var details=document.getElementById('paypal-details');
+    if(!details)return;
+    details.addEventListener('toggle',function(){
+      if(!details.open)return;
+      window.loadPayPal().then(function(){
+        var selected=document.getElementById('pp-plan-pro')&&document.getElementById('pp-plan-pro').classList.contains('selected')?'pro':'basic';
+        window.__renderPP(selected);
+      }).catch(function(err){
+        console.warn('[YUNA] PayPal checkout could not initialize:',err);
+        var msg=document.querySelector('#paypal-wrap-basic .pp-skel-text');
+        if(msg)msg.textContent='PayPal could not load. Please refresh or contact support.';
+      });
+    });
+  });
+})();
+(function(){
+  if(typeof window.showThankYou==='function'&&!window.showThankYou.__wrapped){
+    var o=window.showThankYou;
+    window.showThankYou=function(){
+      o.apply(this,arguments);
+    };
+    window.showThankYou.__wrapped=true;
+  }
+  if(typeof window.goThankYou==='function'&&!window.goThankYou.__wrapped){
+    var g=window.goThankYou;
+    window.goThankYou=function(){
+      window.__paid=true;
+      try{sessionStorage.setItem('yuna_paid','1');}catch(e){}
+      g.apply(this,arguments);
+    };
+    window.goThankYou.__wrapped=true;
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function guard(){
+    var paid=window.__paid||(function(){try{return sessionStorage.getItem('yuna_paid')==='1';}catch(e){return false;}})();
+    if(location.hash==='#thank-you'&&!paid){
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}
+      document.body.classList.remove('ty-mode');
+      var ty=document.getElementById('thank-you');if(ty)ty.setAttribute('aria-hidden','true');
+    }
+  }
+  window.addEventListener('DOMContentLoaded',guard);
+  window.addEventListener('hashchange',function(){if(location.hash==='#thank-you'&&!window.__paid)setTimeout(guard,0);});
+})();
+(function(){
+  var ov=document.getElementById('shotModalOverlay'),img=document.getElementById('shotModalImg');
+  if(!ov||!img)return;
+  window.openShotModal=function(src,label){
+    if(!src)return;
+    img.src=src;img.alt=label||'Screenshot';
+    ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  };
+  window.closeShotModal=function(){
+    ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';
+    setTimeout(function(){img.src='';},300);
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))window.closeShotModal();});
+})();
+</script>
+
+
+
+<script>
+(function(){
+  var grid=document.getElementById('reviews-grid');
+  if(!grid)return;
+  function el(tag,className,text){var n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
+  function fallback(){grid.replaceChildren(el('p','review-loading','Customer feedback could not be loaded right now. Visit the full reviews page for the original testimonials.'));}
+  fetch('/reviews.json',{cache:'no-store'})
+    .then(function(response){if(!response.ok)throw new Error('Reviews request failed');return response.json();})
+    .then(function(data){
+      var reviews=Array.isArray(data)?data:(data&&Array.isArray(data.reviews)?data.reviews:[]);
+      reviews=reviews.filter(function(r){return r&&typeof r.name==='string'&&typeof r.text==='string'&&r.name.trim()&&r.text.trim();});
+      if(!reviews.length)throw new Error('No reviews available');
+      var total=0;grid.replaceChildren();
+      reviews.forEach(function(review){
+        var rating=Math.max(1,Math.min(5,Math.round(Number(review.stars||review.rating)||5)));total+=rating;
+        var card=el('article','review-card'),stars=el('div','stars','★'.repeat(rating)+'☆'.repeat(5-rating));
+        stars.setAttribute('aria-label',rating+' out of 5 stars');
+        var quote=el('blockquote','',review.text),bottom=el('div','review-person'),author=el('div','');
+        author.appendChild(el('strong','',review.name));author.appendChild(el('span','',review.role||'Customer'));bottom.appendChild(author);
+        if(typeof review.screenshot==='string'&&review.screenshot){
+          var proof=el('button','review-proof','View original');proof.type='button';
+          proof.addEventListener('click',function(){if(typeof window.openShotModal==='function')window.openShotModal(new URL(review.screenshot,location.href).href,'Original review from '+review.name);});
+          bottom.appendChild(proof);
+        }
+        card.append(stars,quote,bottom);grid.appendChild(card);
+      });
+      var avg=(total/reviews.length).toFixed(1),average=document.getElementById('reviews-average'),count=document.getElementById('reviews-count'),summary=document.getElementById('reviews-summary');
+      if(average)average.textContent=avg+'/5';if(count)count.textContent=reviews.length+' customer '+(reviews.length===1?'review':'reviews');if(summary)summary.hidden=false;
+    })
+    .catch(function(error){console.warn('[YUNA] Reviews could not load:',error);fallback();});
+})();
+</script>
+</body>
+</html>
