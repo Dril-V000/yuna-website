@@ -97,8 +97,9 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 <div class="actions">
 <a class="btn" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer">Get Basic · $10</a>
 <a class="btn" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer">Get Pro · $15</a>
-<a class="btn secondary" href="/#contact">PayPal alternative</a>
-</div></div>
+</div>
+<p class="meta">Payhip checkout supports PayPal. Select it during checkout when available in your location.</p>
+</div>
 </main>
 <footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
@@ -135,7 +136,7 @@ FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Where can I get YUNA Basic and YUNA Pro?",
-     "YUNA is a paid Windows software product. Choose a lifetime Basic license for $10 or a lifetime Pro license for $15. After purchasing, install Basic from the Microsoft Store or Pro from the official GitHub release. Payhip automatically delivers the purchase files and license instructions to your checkout email. PayPal is also available, but PayPal orders are fulfilled manually after payment verification and delivery may take some time."),
+     "YUNA is a paid Windows software product. Choose a lifetime Basic license for $10 or a lifetime Pro license for $15. After purchasing, install Basic from the Microsoft Store or Pro from the official GitHub release. Payhip automatically delivers the purchase files and license instructions to your checkout email. Payhip checkout supports PayPal; customers can select it as their payment method when it is available in their location."),
     ("What is different about YUNA Pro?",
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
     ("Is YUNA free?",
