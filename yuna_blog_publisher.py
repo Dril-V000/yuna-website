@@ -89,7 +89,7 @@ PROMPT_TEMPLATE = (
     "Basic costs $10 and Pro costs $15; both are one-time purchases with no recurring YUNA subscription. "
     "Do not call YUNA free, a free app, a free download, or an optional upgrade to a free product. "
     "Explain that after purchasing the chosen edition, customers install Basic from Microsoft Store or Pro from the official GitHub release. "
-    "Payhip provides automatic delivery of purchase files and license instructions; PayPal orders are fulfilled manually after payment verification and may take some time. "
+    "Payhip provides automatic delivery of purchase files and license instructions, and its checkout supports PayPal when available in the buyer's location. "
     "Include this exact URL once: https://yunaai.online/#pricing\n"
     "- Do NOT use markdown bold for emphasis.\n"
     "- Output MUST be in Markdown format.\n"
