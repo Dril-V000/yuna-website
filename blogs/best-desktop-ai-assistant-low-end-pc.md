@@ -46,7 +46,7 @@ YUNA is not a guarantee that every old PC will run every model smoothly. Check t
 
 ## A practical option for Windows users
 
-If you want a desktop AI assistant that can combine cloud AI and local models, YUNA is worth exploring. It is a paid Windows application with two one-time lifetime license editions: Basic for $10 and Pro for $15, with no recurring YUNA subscription. Basic is installed from the Microsoft Store, while Pro is available through the official GitHub release. Payhip provides automatic delivery of purchase files and license instructions; PayPal orders are fulfilled manually after payment verification.
+If you want a desktop AI assistant that can combine cloud AI and local models, YUNA is worth exploring. It is a paid Windows application with two one-time lifetime license editions: Basic for $10 and Pro for $15, with no recurring YUNA subscription. Basic is installed from the Microsoft Store, while Pro is available through the official GitHub release. Payhip provides automatic delivery of purchase files and license instructions, and its checkout supports PayPal when available in the buyer's location.
 
 Explore the editions and current details at https://yunaai.online/#pricing.
 
