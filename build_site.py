@@ -319,9 +319,9 @@ def build_reviews():
                             "reviewCount": len(all_reviews), "bestRating": 5},
     }
     page("reviews", "YUNA Reviews from Real Users",
-         f"What people say about YUNA. {len(all_reviews)} reviews, average {avg_display}/5.",
+         f"What people say about YUNA. {len(all_reviews)} customer reviews, average {avg_display}/5.",
          f'<h1>What people say about YUNA</h1>'
-         f'<p class="lead">{len(all_reviews)} reviews · Average rating {avg_display}/5</p>'
+         f'<p class="lead">{len(all_reviews)} customer reviews · Average rating {avg_display}/5</p>'
          f'{featured_html}{cards}',
          [app_schema(extra)])
 
