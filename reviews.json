@@ -1,4 +1,12 @@
 {
+  "featured_review": {
+    "name": "Real YUNA User",
+    "role": "Microsoft Store · Voice control and accessibility",
+    "privacy": "Username hidden for privacy",
+    "stars": 5,
+    "text": "As someone who is legally blind, I appreciate being able to use it to read emails and control my laptop. The developer’s support and the program have made a real difference for me.",
+    "screenshot": "./preview/review from microsoft.PNG"
+  },
   "reviews": [
     {
       "name": "LordShadow",
@@ -20,13 +28,6 @@
       "stars": 5,
       "text": "YUNA IS a great app. I even kept YUNA in place of Desktop Companion by Dokk75, OpenLLMvtuber, Utsuwa and Nerumi, among others",
       "screenshot": "./preview/review-kruegerfan07.png"
-    },
-    {
-      "name": "Microsoft Store Reviewer",
-      "role": "Microsoft Store · Voice control and accessibility",
-      "stars": 5,
-      "text": "As someone who is legally blind, I appreciate being able to use it to read emails and control my laptop. The developer’s support and the program have made a real difference for me.",
-      "screenshot": "./preview/review from microsoft.PNG"
     }
   ]
 }
