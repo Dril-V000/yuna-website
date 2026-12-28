@@ -312,7 +312,7 @@ def build_reviews():
             "author": {"@type": "Person", "name": x["name"]},
             "reviewRating": {"@type": "Rating", "ratingValue": x["rating"], "bestRating": 5},
             "reviewBody": x["text"],
-            **({"datePublished": x["date"]} if re.match(r"^\\d{4}-\\d{2}-\\d{2}$", x["date"]) else {}),
+            **({"datePublished": x["date"]} if re.match(r"^\d{4}-\d{2}-\d{2}$", x["date"]) else {}),
         } for x in all_reviews],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": avg_exact,
                             "reviewCount": len(all_reviews), "bestRating": 5},
