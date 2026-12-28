@@ -44,7 +44,7 @@ p,li{color:#625d6d;margin:.7rem 0}ul,ol{padding-left:1.45rem}a{overflow-wrap:any
 .cta-box{margin-top:3rem;padding:clamp(1.4rem,4vw,2rem);border:1px solid #e5ddf7;border-radius:20px;background:linear-gradient(135deg,#faf9fe,#f4efff);text-align:center}.cta-box h2{margin:0 0 .45rem}.cta-box p{max-width:680px;margin:.4rem auto 1rem}.cta-box .actions{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1rem}.cta-box a{margin:.2rem}
 footer{padding:2rem 1.2rem;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.86rem;text-align:center}footer a{color:#655c78;margin:0 .4rem}footer a:hover{color:var(--purple)}
 @media(max-width:680px){nav{gap:.45rem .8rem;padding:1rem 18px}nav .logo{width:100%;margin:0}nav a:not(.logo):not(.cta){font-size:.82rem}.wrap{width:calc(100% - 36px)}.lead{font-size:1.02rem}.cta-box .actions{flex-direction:column}.cta-box .btn{width:100%}.md table{display:block;overflow-x:auto}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}"""
+.featured-review{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:1.5rem;margin:1.3rem 0 2rem;padding:clamp(1.25rem,3vw,2rem);border:1px solid #d8cfee;border-radius:20px;background:linear-gradient(135deg,#faf9fe,#fff);box-shadow:var(--shadow)}.featured-review .stars{font-size:1.15rem}.featured-review blockquote{margin:1rem 0;padding:.3rem 0 .3rem 1rem;border-left:3px solid var(--purple);color:var(--ink);font-size:1.08rem;line-height:1.75}.featured-review .meta{line-height:1.65}.featured-review .meta strong{color:var(--ink)}.featured-review-image{display:block;width:100%;max-height:360px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#f7f5fa}.featured-review-image-link{display:block}.featured-review-image-link:hover{opacity:.92}.featured-review-proof{min-width:0}.card .meta{line-height:1.6}@media(max-width:680px){.featured-review{grid-template-columns:1fr;gap:.8rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}"""
 
 NAV = [("/#features", "Features"), ("/ai-models/", "AI Models"), ("/requirements/", "Requirements"),
        ("/faq/", "FAQ"), ("/reviews/", "Reviews"), ("/blog/", "Blog")]
@@ -231,43 +231,97 @@ def build_reviews():
     if not f.exists():
         print("  (no reviews.json - skipped /reviews/)")
         return
+
     data = json.loads(f.read_text(encoding="utf-8"))
-    data = data if isinstance(data, list) else data.get("reviews", [])
-    revs = []
-    for r in data:
+    if isinstance(data, list):
+        featured_data = None
+        review_data = data
+    else:
+        featured_data = data.get("featured_review")
+        review_data = data.get("reviews", [])
+
+    def normalise(r):
+        if not isinstance(r, dict):
+            return None
         text = str(pick(r, "text", "review", "comment", "body")).strip()
         name = str(pick(r, "name", "author", "user")).strip()
         try:
             rating = max(1, min(5, int(float(pick(r, "rating", "stars", default=5)))))
-        except ValueError:
+        except (TypeError, ValueError):
             rating = 5
-        if text and name:
-            revs.append({"name": name, "rating": rating, "text": text, "date": str(pick(r, "date"))})
-    if not revs:
+        if not text or not name:
+            return None
+        return {
+            "name": name,
+            "rating": rating,
+            "text": text,
+            "date": str(pick(r, "date")),
+            "role": str(pick(r, "role")),
+            "privacy": str(pick(r, "privacy")),
+            "screenshot": str(pick(r, "screenshot")),
+        }
+
+    featured = normalise(featured_data) if featured_data else None
+    revs = [item for item in (normalise(r) for r in review_data) if item]
+    all_reviews = ([featured] if featured else []) + revs
+    if not all_reviews:
         print("  (reviews.json has no usable entries - skipped /reviews/)")
         return
+
     cards = "".join(
-        f'<div class="card"><div class="stars" aria-label="{x["rating"]} out of 5">'
+        f'<article class="card"><div class="stars" aria-label="{x["rating"]} out of 5">'
         f'{"&#9733;" * x["rating"]}{"&#9734;" * (5 - x["rating"])}</div>'
         f'<p>{E(x["text"])}</p><p class="meta">{E(x["name"])}'
-        f'{(" &middot; " + E(x["date"])) if x["date"] else ""} &middot; verified buyer</p></div>'
+        f'{(" &middot; " + E(x["date"])) if x["date"] else ""} &middot; verified user</p></article>'
         for x in revs
     )
-    avg = round(sum(x["rating"] for x in revs) / len(revs), 1)
+
+    featured_html = ""
+    if featured:
+        screenshot = featured["screenshot"].strip()
+        if screenshot.startswith("./"):
+            screenshot = "/" + screenshot[2:]
+        elif screenshot and not screenshot.startswith(("https://", "http://", "/")):
+            screenshot = "/" + screenshot
+        screenshot = screenshot.replace(" ", "%20")
+        privacy = featured["privacy"] or "Username hidden for privacy"
+        role = featured["role"] or "Microsoft Store · Voice control and accessibility"
+        image_html = (
+            f'<a class="featured-review-image-link" href="{E(screenshot)}" target="_blank" rel="noopener noreferrer">'
+            f'<img class="featured-review-image" src="{E(screenshot)}" '
+            f'alt="Microsoft Store review screenshot. Username hidden for privacy."></a>'
+            if screenshot else ""
+        )
+        featured_html = (
+            '<section class="featured-review" aria-label="Featured Microsoft Store review">'
+            '<div class="featured-review-copy">'
+            f'<div class="stars" aria-label="{featured["rating"]} out of 5">'
+            f'{"&#9733;" * featured["rating"]}{"&#9734;" * (5 - featured["rating"])}</div>'
+            '<p class="meta">5★ Microsoft Store Review</p>'
+            f'<blockquote>{E(featured["text"])}</blockquote>'
+            f'<p class="meta"><strong>{E(featured["name"])}</strong> &middot; {E(role)}'
+            f' &middot; {E(privacy)}</p></div>'
+            f'<div class="featured-review-proof">{image_html}</div></section>'
+        )
+
+    avg_display = round(sum(x["rating"] for x in all_reviews) / len(all_reviews), 1)
+    avg_exact = round(sum(x["rating"] for x in all_reviews) / len(all_reviews), 2)
     extra = {
         "review": [{
             "@type": "Review",
             "author": {"@type": "Person", "name": x["name"]},
             "reviewRating": {"@type": "Rating", "ratingValue": x["rating"], "bestRating": 5},
             "reviewBody": x["text"],
-            **({"datePublished": x["date"]} if re.match(r"^\d{4}-\d{2}-\d{2}$", x["date"]) else {}),
-        } for x in revs],
-        "aggregateRating": {"@type": "AggregateRating", "ratingValue": avg,
-                            "reviewCount": len(revs), "bestRating": 5},
+            **({"datePublished": x["date"]} if re.match(r"^\\d{4}-\\d{2}-\\d{2}$", x["date"]) else {}),
+        } for x in all_reviews],
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": avg_exact,
+                            "reviewCount": len(all_reviews), "bestRating": 5},
     }
-    page("reviews", "YUNA Reviews from Real Buyers",
-         f"What buyers say about YUNA, the local AI companion. {len(revs)} verified reviews, average {avg}/5.",
-         f'<h1>What buyers say about YUNA</h1><p class="lead">Reviews from people who bought a license.</p>{cards}',
+    page("reviews", "YUNA Reviews from Real Users",
+         f"What people say about YUNA. {len(all_reviews)} reviews, average {avg_display}/5.",
+         f'<h1>What people say about YUNA</h1>'
+         f'<p class="lead">{len(all_reviews)} reviews · Average rating {avg_display}/5</p>'
+         f'{featured_html}{cards}',
          [app_schema(extra)])
 
 
