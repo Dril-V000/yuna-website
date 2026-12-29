@@ -88,20 +88,20 @@ def page(path, title, desc, body, schema=None, og_type="website", head_extra="",
 {ld}
 </head>
 <body>
-<nav><a class="logo" href="/">YUNA</a>{nav}<a class="cta" href="/#pricing">Choose edition</a></nav>
+<nav><a class="logo" href="/">YUNA</a>{nav}<a href="https://shop.yunaai.online/">Shop</a><a class="cta" href="/#pricing">Choose edition</a></nav>
 <main class="wrap">
 {body}
 <div class="cta-box">
 <h2>Choose your YUNA edition</h2>
 <p>YUNA is a paid Windows product. Choose a lifetime license: Basic for $10 or Pro for $15. One payment, no recurring YUNA subscription.</p>
 <div class="actions">
-<a class="btn" href="https://payhip.com/b/xW9og" target="_blank" rel="noopener noreferrer">Get Basic · $10</a>
-<a class="btn" href="https://payhip.com/b/5HbhL" target="_blank" rel="noopener noreferrer">Get Pro · $15</a>
+<a class="btn" href="https://shop.yunaai.online/b/xW9og" target="_blank" rel="noopener noreferrer">Get Basic · $10</a>
+<a class="btn" href="https://shop.yunaai.online/b/5HbhL" target="_blank" rel="noopener noreferrer">Get Pro · $15</a>
 </div>
-<p class="meta">Payhip checkout supports PayPal. Select it during checkout when available in your location.</p>
+<p class="meta"><strong>Store &amp; secure checkout powered by Payhip.</strong> Visit <a href="https://shop.yunaai.online/">shop.yunaai.online</a>. Payhip automatically delivers purchase files and license instructions. PayPal is available at checkout where supported in your location.</p>
 </div>
 </main>
-<footer><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
+<footer><a href="/">Home</a> &middot; <a href="https://shop.yunaai.online/">Shop</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/faq/">FAQ</a> &middot;
 <a href="https://discord.gg/ARg6yujhdc" rel="noopener">Discord</a> &middot;
 <a href="/#pricing" rel="noopener">Choose edition</a><br>&copy; 2026 YUNA</footer>
 </body>
@@ -136,7 +136,7 @@ FAQS = [
     ("Does YUNA need an internet connection?",
      "Local chat with an already-downloaded Ollama model can work offline. Internet is needed for model downloads, web search, license validation, and cloud AI providers. When you use a cloud provider, your prompts are sent to that provider."),
     ("Where can I get YUNA Basic and YUNA Pro?",
-     "YUNA is a paid Windows software product. Choose a lifetime Basic license for $10 or a lifetime Pro license for $15. After purchasing, install Basic from the Microsoft Store or Pro from the official GitHub release. Payhip automatically delivers the purchase files and license instructions to your checkout email. Payhip checkout supports PayPal; customers can select it as their payment method when it is available in their location."),
+     "YUNA is a paid Windows software product. Choose a lifetime Basic license for $10 or a lifetime Pro license for $15. After purchasing, install Basic from the Microsoft Store or Pro from the official GitHub release. The YUNA storefront and secure checkout are powered by Payhip. Payhip automatically delivers the purchase files and license instructions to your checkout email. PayPal is available as a payment method where supported in the customer location."),
     ("What is different about YUNA Pro?",
      "Pro is intended for experienced Windows users and may include expanded CMD and PowerShell access and broader Windows tools. Supported actions that can change system state require your explicit in-app approval. Basic provides the standard companion experience."),
     ("Is YUNA free?",
