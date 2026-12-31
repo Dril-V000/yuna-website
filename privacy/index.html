@@ -1,123 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUNA Privacy Policy | Code-7</title>
-<meta name="description" content="Learn how YUNA and Code-7 handle license data, device identifiers, IP addresses, local conversations, and third-party AI services.">
-<link rel="canonical" href="https://yunaai.online/privacy/">
-<link rel="icon" href="/favicon.ico">
-<meta name="theme-color" content="#F7F4FF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root{color-scheme:dark;--bg:#05050a;--panel:#0d0c15;--ink:#f4f3ff;--muted:#aaa5c3;--line:#282438;--purple:#8b72ff;--pink:#ff7c9c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,rgba(122,92,255,.16),transparent 48%),var(--bg);color:var(--ink);font:16px/1.75 'DM Sans',Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#b4a3ff;text-decoration:none}a:hover{color:#fff;text-decoration:underline}
-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.5rem;padding:0 max(calc((100% - 920px)/2),5vw);min-height:68px;background:rgba(5,5,10,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav a{color:#c5bfdc;font-size:.92rem}nav .logo{margin-right:auto;color:#fff;font-weight:900;font-size:1.35rem;letter-spacing:.2em}nav .cta{padding:.55rem 1.1rem;border-radius:99px;background:#7658ef;color:#fff;font-weight:700}
-.wrap{width:min(880px,calc(100% - 40px));margin:4.5rem auto 5rem;padding:clamp(1.4rem,4vw,3.4rem);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 100px rgba(0,0,0,.28)}
-h1,h2,h3{font-family:'Bricolage Grotesque',Inter,system-ui,sans-serif;line-height:1.2;letter-spacing:-.025em}
-h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 .7rem;background:linear-gradient(90deg,#fff,#c2b4ff 65%,#ff9bb2);background-clip:text;-webkit-background-clip:text;color:transparent}
-h2{font-size:clamp(1.35rem,3vw,1.75rem);margin:2.7rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
-h3{font-size:1.12rem;color:#e5ddff;margin:1.6rem 0 .5rem}
-p{margin:.8rem 0;color:#d0cce0}.meta{font-size:.88rem;color:var(--muted)}.lead{font-size:1.08rem;color:#e6e1f5;margin-top:2rem}
-ul{padding-left:1.4rem;color:#d0cce0}li{padding:.25rem 0}strong{color:#fff}
-hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
-footer{text-align:center;padding:0 1rem 3rem;color:var(--muted);font-size:.88rem}footer a{margin:0 .35rem}
-:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
-@media(max-width:600px){nav{gap:.8rem;padding:0 1rem;min-height:60px}nav a{font-size:.82rem}nav .logo{font-size:1.1rem}nav .cta{padding:.45rem .7rem}.wrap{width:calc(100% - 22px);margin:1.2rem auto 2rem;padding:1.25rem;border-radius:17px}h2{margin-top:2rem}}
-
-:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#211d2b;--muted:#716c7d;--line:#ebe7f2;--purple:#7254d8;--pink:#7254d8}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:#fff;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
-a{color:#7254d8}a:hover{color:#6042c3}
-nav{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);box-shadow:0 5px 20px rgba(45,31,85,.04)}
-nav a{color:#625d6d}nav .logo{color:#211d2b}nav .cta{border:1px solid #7254d8;border-radius:11px;background:#7254d8;color:#fff}
-nav .cta:hover{background:#6042c3;color:#fff;text-decoration:none}
-.wrap{margin:3rem auto 4rem;padding:clamp(1.4rem,4vw,3.4rem);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 42px rgba(45,31,85,.07)}
-h1,h2,h3{font-family:'Manrope',system-ui,sans-serif;color:#211d2b;letter-spacing:-.03em}
-h1{background:none;color:#211d2b;-webkit-text-fill-color:initial;font-size:clamp(2.1rem,5vw,3.4rem)}
-h2{border-color:var(--line)}h3{color:#49328f}
-p{color:#625d6d}.meta{color:#817b8d}.lead{color:#625d6d}
-ul{color:#625d6d}li{color:#625d6d}strong{color:#211d2b}
-hr{border-top-color:var(--line)}footer{color:#817b8d}footer a{color:#655c78}
-:focus-visible{outline:3px solid rgba(114,84,216,.35);outline-offset:3px}
-@media(max-width:600px){nav{gap:.55rem .8rem;padding:0 .9rem;flex-wrap:wrap;min-height:62px}nav a{font-size:.82rem}nav .logo{font-size:1.1rem}.wrap{margin:1rem auto 2rem;width:calc(100% - 22px);padding:1.2rem;border-radius:16px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUNA Privacy Policy | Code-7</title>
+  <meta name="description" content="Learn how YUNA handles license, device, free-trial, purchase, support, and locally stored information.">
+  <meta name="theme-color" content="#F7F4FF">
+  <link rel="canonical" href="https://yunaai.online/privacy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#fff;--ink:#211d2b;--mute:#716c7d;--line:#ebe7f2;--v:#7254d8;--v-hover:#6042c3;--v-deep:#49328f;--lav:#f7f4ff;--heading:'Manrope',system-ui,sans-serif;--body:'DM Sans',system-ui,-apple-system,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body);-webkit-font-smoothing:antialiased}a{color:var(--v-deep);text-underline-offset:3px}a:hover{color:var(--v-hover)}:focus-visible{outline:3px solid rgba(114,84,216,.35);outline-offset:3px}.w{width:min(920px,calc(100% - 44px));margin:0 auto}header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}header .w{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.logo{color:var(--ink);font:800 1.35rem var(--heading);letter-spacing:.18em;text-decoration:none}.nav{display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap}.nav a{font-size:.9rem;font-weight:700;text-decoration:none}.hero{padding:3.1rem 0 2.3rem;background:linear-gradient(180deg,#fff 0%,#fcfbff 100%);border-bottom:1px solid #f0edf6}.eyebrow{color:var(--v-deep);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero h1{margin:.45rem 0 .55rem;font:800 clamp(2rem,5vw,3.2rem)/1.13 var(--heading);letter-spacing:-.045em}.meta{color:var(--mute);font-size:.9rem}.hero p{max-width:760px;color:#625d6d}.content{padding:2.2rem 0 4rem}.content h2{margin:2.25rem 0 .55rem;padding-top:.2rem;font:800 1.35rem/1.25 var(--heading);letter-spacing:-.025em}.content h3{margin:1.4rem 0 .35rem;font:750 1.05rem/1.35 var(--heading)}.content p{margin:.55rem 0;color:#514c5d}.content ul{padding-left:1.35rem;margin:.55rem 0 1rem;color:#514c5d}.content li{padding:.2rem 0}.notice{margin:1.35rem 0;padding:1rem 1.15rem;border:1px solid #e6def7;border-left:4px solid var(--v);border-radius:12px;background:var(--lav);color:#5e5771}.notice strong{color:var(--v-deep)}code{padding:.12rem .35rem;border-radius:5px;background:#f3f0fa;color:#4c3b80;font-size:.91em;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:2rem 0 2.4rem;color:var(--mute);font-size:.86rem;text-align:center}footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem 1.1rem;margin-bottom:.8rem}footer a{text-decoration:none;font-weight:650}@media(max-width:600px){header .w{min-height:64px}.nav{gap:.65rem}.nav a{font-size:.82rem}.w{width:calc(100% - 32px)}.hero{padding:2.4rem 0 1.8rem}.content{padding-top:1.5rem}}
+  </style>
 </head>
 <body>
-<nav><a class="logo" href="/">YUNA</a><a href="/">Home</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a class="cta" href="/#pricing">Choose edition</a></nav>
-<main class="wrap">
-<h1>YUNA Privacy Policy</h1>
-<p class="meta"><strong>Last Updated:</strong> November 30, 2026 · <strong>Effective Date:</strong> November 30, 2026</p>
-<p class="lead">This Privacy Policy explains how <strong>Code-7</strong> ("we", "us", or "our") handles information when you visit the YUNA website, download or use the YUNA desktop application ("YUNA" or the "Software"), activate a license, or contact us.</p>
-<p>YUNA is available in two free-to-download Windows editions: <strong>YUNA Basic</strong>, downloaded through the Microsoft Store, and <strong>YUNA Pro</strong>, downloaded through the official GitHub release page. Both provide the YUNA companion experience. A separate website license costs $10 for Basic or $15 for Pro. Pro is intended for experienced users and includes expanded Windows and shell tools. The information processed depends on the edition, features, and services you choose to use.</p>
-<h2>Edition Differences</h2>
-<p><strong>Basic (Microsoft Store):</strong> The standard Store-distributed edition. It provides the core YUNA companion features. Availability of Windows-management tools may be limited compared with Pro.</p>
-<p><strong>Pro (GitHub):</strong> The Pro edition for power users. It may provide expanded CMD/PowerShell, file, process, service, network, and Registry tools. These capabilities operate on your Windows device and may access or change local system resources when you explicitly use them. Supported actions that can change system state require in-app approval as described below.</p>
-<p>Features may change between releases. The features actually available in your installed build are the features that apply to your use.</p>
-<h2>1. Information We Process</h2>
-<h3>1.1 License and Device Information</h3>
-<p>When you activate or verify a YUNA license, the Software communicates with our licensing service. This process may involve your license key, a short derived Device ID, the IP address associated with the request, and activation or verification records.</p>
-<p>YUNA sends the derived Device ID for license validation and device binding. Raw hardware identifiers are not transmitted to the licensing service. The Device ID is derived on your device and is intended to identify the installation/device for license validation without sending the underlying hardware identifiers.</p>
-<p>For support purposes, YUNA may provide a way to copy the Device ID to your clipboard. This is a local clipboard action; the Device ID is shared with Code-7 only if you choose to send it to us, for example in a support request.</p>
-<p>License state is stored locally using Windows DPAPI protection. The licensing service processes the Device ID and other request information needed to validate activations; this Policy does not claim that the server stores an encrypted HWID or an encrypted HWID hash.</p>
-<h3>1.2 Support and Communications</h3>
-<p>If you contact us, we may process the information you choose to provide, such as your email address, Discord username, license key, purchase reference, device or error details, screenshots, and the contents of your message. We use this information to respond to you, provide support, investigate issues, and protect our services.</p>
-<p>Please do not send passwords, payment-card security codes, wallet recovery phrases, or private keys. We do not need them to provide support or verify a purchase.</p>
-<h3>1.3 Website and Technical Logs</h3>
-<p>When you visit our website or use online licensing features, the relevant hosting or service infrastructure may process technical information such as IP addresses, request timestamps, browser or device information, and error or security logs. These records help operate, maintain, and secure the website and licensing service.</p>
-<h2>2. Information Stored Locally by YUNA</h2>
-<p>When you use local features, your conversations, memory, settings, prompts, and files may be stored on your own device.</p>
-<ul>
-<li>These local files are not automatically uploaded to Code-7's licensing service.</li>
-<li>Code-7 does not have direct access to your locally stored conversations or files through normal local operation of YUNA.</li>
-<li>License state is stored locally with Windows DPAPI protection.</li>
-<li>Provider credentials and configuration stored in <code>provider.env</code> are plain text in YUNA's local application data folder. Anyone or any software with access to your Windows account and those files may be able to read them. Protect your Windows account and device, and do not share this file.</li>
-<li>Approval decisions are recorded in local logs on your device.</li>
-<li>Local data may be accessible to people or software that have access to your Windows account or device. Unless a specific feature says otherwise, do not assume that all local application files are separately encrypted.</li>
-<li>You can manage or delete local data using the controls provided by YUNA, where available, or by managing the relevant files on your device.</li>
-</ul>
-<p>Your operating system, backups, antivirus software, or other applications may process local files independently of YUNA.</p>
-<h2>Windows Tools and Manual Approval</h2>
-<p>YUNA Pro includes optional expanded Windows-management tools. Depending on the installed edition and feature used, these tools may read, create, modify, move, or delete local files and folders; inspect or manage processes and services; access network configuration information; interact with the Windows Registry; or run supported CMD and PowerShell commands. The availability of these advanced tools is edition-dependent and they should not be assumed to be present in Basic.</p>
-<p>Supported commands and operations that can change system state are presented through YUNA's in-app approval flow. The user can review the proposed action and explicitly approve or reject it before execution. Approval requests delivered through WebSocket messages are not accepted as authorization. Some read-only operations may not require approval. Certain dangerous operations are blocked by YUNA and cannot be authorized through the approval flow. Windows permissions and User Account Control (UAC) continue to apply; approval in YUNA does not itself grant administrator privileges. These tools operate on the user's Windows device. Ordinary license validation does not upload local files or command output to Code-7's licensing service.</p>
-<p>If a user chooses a cloud AI provider, prompts and other information included in the request or conversation context—including information the user chooses to provide from tool results—may be sent to that provider as described below. Users should avoid sending confidential information to cloud services unless they have reviewed the provider's terms and privacy practices.</p>
-<h2>3. Third-Party and Cloud Services</h2>
-<p>YUNA can be used with local AI models. If you choose to connect an external AI provider or cloud API (which may include OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, or another provider supported by your configuration), the prompts and other information needed to fulfil your request may be sent to that provider. Depending on the features you enable, YUNA may also communicate with third-party services for cloud speech recognition or synthesis, translation, news, and web search. Information needed to provide those features—such as text, audio, search terms, or request metadata—may be sent to the relevant service.</p>
-<p>Those requests are handled under the selected provider's own terms, privacy policy, and data practices. The provider may process or retain submitted information according to your account, settings, and its policies. Any provider usage fees are separate from the YUNA license.</p>
-<p>Review the provider's privacy policy before sending personal, confidential, or sensitive information. Choosing a cloud provider is optional; local AI features can keep their AI processing on your device, subject to the behavior of the model and other services you independently configure.</p>
-<h2>4. How We Use Information</h2>
-<p>We use information described in this Policy to activate, validate, and manage YUNA licenses; bind a license to its authorized device; detect and prevent license sharing, key theft, fraud, unauthorized access, and attempts to bypass licensing protections; maintain the reliability, security, and performance of our website and services; respond to support requests and resolve technical problems; and meet applicable legal obligations and protect our legal rights.</p>
-<p>We do not use local conversations or files stored on your device for advertising or licensing analytics.</p>
-<h2>5. How We Share Information</h2>
-<p>We do not sell or rent personal information. We may share limited information only when reasonably necessary with hosting, infrastructure, or service providers that operate the website or licensing service on our behalf; with professional advisers or authorities where required by law or necessary to protect rights, safety, and security; or in connection with investigating suspected fraud, unauthorized license use, or security incidents.</p>
-<p>Service providers are permitted to process information only as needed to provide their services or meet applicable obligations. Information submitted to third-party AI, speech, translation, news, or web-search services is governed by the relevant provider's terms and privacy practices, as explained in Section 3.</p>
-<h2>6. Data Retention and Deletion Requests</h2>
-<p>We retain license and security records for as long as reasonably necessary to operate license validation, maintain device binding, prevent abuse, resolve disputes, and meet legal obligations. Support communications and technical logs are retained for the period reasonably needed for their purposes.</p>
-<p>You may request access to, correction of, or deletion of personal information that we control by emailing <a href="mailto:hello@yunaai.online">hello@yunaai.online</a> with the subject "YUNA Privacy Request". We may ask for reasonable information to verify that the request relates to you.</p>
-<p>Some records may need to be retained where required by law or where reasonably necessary to establish, exercise, or defend legal claims or protect the licensing service. Deleting license/device records may prevent us from validating or restoring the associated activation.</p>
-<h2>7. Security</h2>
-<p>We use reasonable technical and organizational measures designed to protect information processed by our website and licensing service. For example, locally stored license state is protected using Windows DPAPI. We do not claim that the licensing server stores an encrypted HWID or encrypted HWID hash. We use reasonable safeguards for information handled by our website and licensing service.</p>
-<p>No online service, storage system, or transmission method can be guaranteed to be completely secure. We therefore cannot promise absolute security, but we take reasonable steps to reduce the risk of unauthorized access, alteration, or disclosure.</p>
-<h2>8. Children's Privacy</h2>
-<p>YUNA is not intended for children under 13. If you believe a child under 13 has provided personal information to us, contact <a href="mailto:hello@yunaai.online">hello@yunaai.online</a> so we can review the request and take appropriate action.</p>
-<h2>9. International Processing</h2>
-<p>Our website, hosting, licensing infrastructure, and third-party providers may process information in countries other than the country where you live. Where applicable, we take reasonable steps to ensure that such processing is handled with appropriate safeguards.</p>
-<h2>10. Changes to This Policy</h2>
-<p>We may update this Privacy Policy as YUNA and its services evolve. The "Last Updated" date at the top indicates when the latest version was published. Where reasonably practicable, we will communicate material changes through an appropriate YUNA or website channel.</p>
-<h2>11. Contact</h2>
-<ul><li><strong>Email:</strong> <a href="mailto:hello@yunaai.online">hello@yunaai.online</a></li><li><strong>Website:</strong> <a href="https://yunaai.online/">https://yunaai.online/</a></li><li><strong>Discord:</strong> <a href="https://discord.gg/ARg6yujhdc">YUNA Discord</a></li></ul>
-<hr>
-<p class="meta">© 2026 Code-7. All rights reserved.</p>
-<p>By downloading, installing, activating, or using YUNA, you acknowledge that you have read and agree to the <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a> and this Privacy Policy, to the extent permitted by applicable law.</p>
+<header>
+  <div class="w">
+    <a class="logo" href="https://yunaai.online/" aria-label="YUNA home">YUNA</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="https://yunaai.online/">Home</a>
+      <a href="https://yunaai.online/faq/">FAQ</a>
+      <a href="https://shop.yunaai.online/">Shop</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="w">
+    <span class="eyebrow">Privacy &amp; data</span>
+    <h1>YUNA Privacy Policy</h1>
+    <div class="meta"><strong>Last Updated:</strong> December 31, 2026 · <strong>Effective Date:</strong> December 31, 2026</div>
+    <p>This Privacy Policy explains how Code-7 ("we", "us", or "our") handles information when you visit the YUNA website, download or use the YUNA desktop application ("YUNA" or the "Software"), use the free trial, purchase or activate a license, or contact us.</p>
+  </div>
+</section>
+<main class="content w">
+  <h2>YUNA editions and trial</h2>
+  <p>YUNA is offered as a time-limited trial and two separately licensed Windows editions. <strong>YUNA Trial</strong> is a free two-hour trial distributed through the official GitHub release page. It includes chat, voice, and Live2D. The trial requires an internet connection for periodic verification and does not include the advanced Windows system or MCP tools reserved for Pro.</p>
+  <p><strong>YUNA Basic</strong> is distributed through the Microsoft Store and provides the core companion experience. A separate Basic lifetime license costs $10 USD. <strong>YUNA Pro</strong> is distributed through the official GitHub release page, is intended for experienced users, and may include expanded Windows and shell tools. A separate Pro lifetime license costs $15 USD. The information processed depends on the edition, features, and services you choose to use.</p>
+
+  <h3>Edition differences</h3>
+  <ul>
+    <li><strong>Trial (GitHub):</strong> a single two-hour, wall-clock trial per device, beginning on first launch of <code>YUNA-Trial.exe</code>. It includes chat, voice, and Live2D only. It does not include Pro system tools or MCP capabilities.</li>
+    <li><strong>Basic (Microsoft Store):</strong> the standard Store-distributed edition with the core YUNA companion features.</li>
+    <li><strong>Pro (GitHub):</strong> the advanced edition for power users. Depending on the build, it may provide expanded CMD/PowerShell, file, process, service, network, and Registry tools. Supported actions that can change system state require in-app approval.</li>
+  </ul>
+  <p>Basic and Pro license keys are edition-specific. A Basic key activates YUNA Basic only; a Pro key activates YUNA Pro only. The activation and verification service checks the edition associated with the request. Features may change between releases; the features actually available in your installed build apply to your use.</p>
+
+  <h2>1. Information We Process</h2>
+  <h3>1.1 License, trial, and device information</h3>
+  <p>When you activate or verify a paid YUNA license, the Software communicates with our licensing service. This process may involve your license key or license reference, the short derived Device ID, the requested edition, the IP address associated with the request, and activation or verification records. The <code>edition</code> value is used to keep Basic and Pro license activation separate.</p>
+  <p>YUNA derives its short Device ID on your device. Raw hardware identifiers are not intentionally transmitted as plain text to the licensing service. For support, YUNA may let you copy the derived Device ID to your clipboard; this is a local action, and the ID is shared with Code-7 only if you choose to send it, for example in a support request.</p>
+  <p><strong>Trial verification:</strong> while YUNA Trial is running, it normally sends a trial-verification heartbeat every 60 seconds. If the service cannot be reached, the trial allows an offline grace period of up to 5 minutes (300 seconds); after that period, trial access is paused until verification can resume. Trial requests may include the derived Device ID, a request nonce (<code>request_nonce</code>), the application version (<code>app_version</code>), the edition (<code>edition</code>), and an optional download identifier (<code>download_id</code>) associated with a <code>trial_pass.bin</code> receipt. The service and hosting infrastructure may also process the IP address associated with the request.</p>
+  <p><strong>Trial-abuse prevention:</strong> to prevent repeated trial use, fraud, and attempts to bypass the trial limit, the service may store HMAC-derived values such as <code>hwid_hmac</code> and <code>ip_hmac</code>, and <code>email_hmac</code> when an email-derived value is available. The <code>trial_sessions</code> table also stores the short derived device value in the format <code>M-XXXX-XXXX</code> alongside <code>hwid_hmac</code>. This short value is a derived identifier, not the raw hardware identifier. These records are used for trial-session validation and abuse prevention.</p>
+  <p>When a previously unused, valid paid license key is successfully activated for the first time on a device, the licensing system automatically clears the trial session and trial-block records associated with that device. This does not mean that unrelated purchase, payment, support, or legal records are deleted.</p>
+  <p>Paid license state is stored locally using Windows DPAPI protection. The licensing service processes the identifiers and request information needed to validate licenses and trial sessions. We do not claim that the server stores an encrypted raw HWID.</p>
+
+  <h3>1.2 Support and communications</h3>
+  <p>If you contact us, we may process the information you choose to provide, such as your email address, Discord username, license key, purchase reference, device or error details, screenshots, and the contents of your message. We use this information to respond to you, provide support, investigate issues, and protect our services.</p>
+  <p>Please do not send passwords, payment-card security codes, wallet recovery phrases, or private keys. We do not need them to provide support or verify a purchase.</p>
+
+  <h3>1.3 Website and technical logs</h3>
+  <p>When you visit our website or use online licensing features, the relevant hosting or service infrastructure may process technical information such as IP addresses, request timestamps, browser or device information, and error or security logs. These records help operate, maintain, and secure the website and licensing service.</p>
+
+  <h2>2. Information Stored Locally by YUNA</h2>
+  <p>When you use local features, your conversations, memory, settings, prompts, and files may be stored on your own device.</p>
+  <ul>
+    <li>These local files are not automatically uploaded to Code-7's licensing service.</li>
+    <li>Code-7 does not have direct access to your locally stored conversations or files through normal local operation of YUNA.</li>
+    <li>Paid license state is stored locally with Windows DPAPI protection.</li>
+    <li>YUNA Trial stores its local trial state in <code>%LOCALAPPDATA%\YUNA\yuna_trial_state.bin</code>. This file is protected using Windows DPAPI.</li>
+    <li>YUNA Trial also uses the Windows registry value <code>HKCU\Software\YUNA\YunaTrialSeq</code> as part of its local trial-state sequence protection.</li>
+    <li>YUNA Trial uses the application data folder <code>%LOCALAPPDATA%\YUNA</code>.</li>
+    <li>Provider credentials and configuration stored in <code>provider.env</code> are plain text in YUNA's local application data folder. Anyone or any software with access to your Windows account and those files may be able to read them. Protect your Windows account and device, and do not share this file.</li>
+    <li>Approval decisions are recorded in local logs on your device.</li>
+    <li>Local data may be accessible to people or software that have access to your Windows account or device. Unless a specific feature says otherwise, do not assume that all local application files are separately encrypted.</li>
+    <li>You can manage or delete local data using the controls provided by YUNA, where available, or by managing the relevant files on your device.</li>
+  </ul>
+  <p>Your operating system, backups, antivirus software, or other applications may process local files independently of YUNA.</p>
+
+  <h2>3. Windows Tools and Manual Approval</h2>
+  <p>YUNA Pro includes optional expanded Windows-management tools. Depending on the installed edition and feature used, these tools may read, create, modify, move, or delete local files and folders; inspect or manage processes and services; access network configuration information; interact with the Windows Registry; or run supported CMD and PowerShell commands. These advanced tools should not be assumed to be present in Basic or Trial.</p>
+  <p>Supported commands and operations that can change system state are presented through YUNA's in-app approval flow. The user can review the proposed action and explicitly approve or reject it before execution. Approval requests delivered through WebSocket messages are not accepted as authorization. Some read-only operations may not require approval. Certain dangerous operations are blocked by YUNA and cannot be authorized through the approval flow.</p>
+  <p>Windows permissions and User Account Control (UAC) continue to apply; approval in YUNA does not itself grant administrator privileges. These tools operate on the user's Windows device. Ordinary license validation does not upload local files or command output to Code-7's licensing service.</p>
+  <p>If a user chooses a cloud AI provider, prompts and other information included in the request or conversation context—including information the user chooses to provide from tool results—may be sent to that provider as described below. Users should avoid sending confidential information to cloud services unless they have reviewed the provider's terms and privacy practices.</p>
+
+  <h2>4. Third-Party and Cloud Services</h2>
+  <h3>4.1 AI, speech, and online features</h3>
+  <p>YUNA can be used with local AI models. If you choose to connect an external AI provider or cloud API (which may include OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, or another provider supported by your configuration), the prompts and other information needed to fulfil your request may be sent to that provider. Depending on the features you enable, YUNA may also communicate with third-party services for cloud speech recognition or synthesis, translation, news, and web search.</p>
+  <p>Information needed to provide those features—such as text, audio, search terms, or request metadata—may be sent to the relevant service. Those requests are handled under the selected provider's own terms, privacy policy, and data practices. Provider usage fees, if any, are separate from the YUNA license. Review the provider's privacy policy before sending personal, confidential, or sensitive information.</p>
+  <h3>4.2 Store, checkout, and license-delivery services</h3>
+  <p>The YUNA storefront at <a href="https://shop.yunaai.online/">shop.yunaai.online</a> is powered by Payhip. Payhip and the payment providers available through its checkout process purchase and payment information under their own terms and privacy policies. Code-7 may receive purchaser contact details, order or product information, payment status, and transaction references needed to confirm an order, issue the correct license, provide support, and maintain purchase records. Payment-card details are handled through the checkout/payment providers; do not send payment credentials to Code-7 by email or Discord.</p>
+  <p>Automated license-delivery emails are sent using Resend. Resend processes the recipient email address and the message and delivery metadata needed to send the license instructions or key. Email delivery does not mean that Resend determines or authorizes the license itself; license validity is controlled by the YUNA licensing service.</p>
+
+  <h2>5. How We Use Information</h2>
+  <p>We use information described in this Policy to activate, validate, and manage YUNA licenses and trial sessions; bind a paid license to its authorized device; enforce the one-trial-per-device limit; detect and prevent license sharing, key theft, fraud, unauthorized access, and attempts to bypass licensing or trial protections; process and fulfill purchases; deliver license instructions; maintain the reliability, security, and performance of our website and services; respond to support requests and resolve technical problems; and meet applicable legal obligations and protect our legal rights.</p>
+  <p>We do not use local conversations or files stored on your device for advertising or licensing analytics.</p>
+
+  <h2>6. How We Share Information</h2>
+  <p>We do not sell or rent personal information. We may share limited information only when reasonably necessary with hosting and infrastructure providers that operate the website or licensing service; Payhip and its checkout/payment providers for storefront and order processing; Resend for transactional license-delivery email; professional advisers or authorities where required by law or necessary to protect rights, safety, and security; or parties involved in investigating suspected fraud, unauthorized license use, or security incidents.</p>
+  <p>Service providers are permitted to process information as needed to provide their services or meet applicable obligations. Information submitted to third-party AI, speech, translation, news, or web-search services is governed by the relevant provider's terms and privacy practices, as explained in Section 4.1.</p>
+
+  <h2>7. Data Retention and Deletion Requests</h2>
+  <p>We retain license, trial, purchase, and security records for as long as reasonably necessary to operate license validation, enforce trial limits, maintain device binding, prevent abuse, fulfill orders, resolve disputes, and meet legal obligations. Trial session and trial-block records associated with a device are automatically cleared when a previously unused paid license key is successfully activated for the first time on that device. Other purchase, support, transaction, or legal records may be retained separately where reasonably necessary.</p>
+  <p>You may request access to, correction of, or deletion of personal information that we control by emailing <a href="mailto:hello@yunaai.online">hello@yunaai.online</a> with the subject <strong>YUNA Privacy Request</strong>. We may ask for reasonable information to verify that the request relates to you.</p>
+  <p>Some records may need to be retained where required by law or where reasonably necessary to establish, exercise, or defend legal claims or protect the licensing service. Deleting license or device records may prevent us from validating or restoring the associated activation.</p>
+
+  <h2>8. Security</h2>
+  <p>We use reasonable technical and organizational measures designed to protect information processed by our website and licensing service. For example, locally stored license state and the local trial-state file are protected using Windows DPAPI. Trial-abuse prevention records may contain HMAC-derived identifiers and the short derived device value described in Section 1.1. We do not claim that the licensing server stores an encrypted raw HWID.</p>
+  <p>No online service, storage system, or transmission method can be guaranteed to be completely secure. We therefore cannot promise absolute security, but we take reasonable steps to reduce the risk of unauthorized access, alteration, or disclosure.</p>
+
+  <h2>9. Children's Privacy</h2>
+  <p>YUNA is not intended for children under 13. If you believe a child under 13 has provided personal information to us, contact <a href="mailto:hello@yunaai.online">hello@yunaai.online</a> so we can review the request and take appropriate action.</p>
+
+  <h2>10. International Processing</h2>
+  <p>Our website, hosting, licensing infrastructure, Payhip, Resend, and third-party providers may process information in countries other than the country where you live. Where applicable, we take reasonable steps to ensure that such processing is handled with appropriate safeguards.</p>
+
+  <h2>11. Changes to This Policy</h2>
+  <p>We may update this Privacy Policy as YUNA and its services evolve. The "Last Updated" date at the top indicates when the latest version was published. Where reasonably practicable, we will communicate material changes through an appropriate YUNA or website channel.</p>
+
+  <h2>12. Contact</h2>
+  <ul>
+    <li><strong>Email:</strong> <a href="mailto:hello@yunaai.online">hello@yunaai.online</a></li>
+    <li><strong>Website:</strong> <a href="https://yunaai.online/">https://yunaai.online/</a></li>
+    <li><strong>Store:</strong> <a href="https://shop.yunaai.online/">https://shop.yunaai.online/</a></li>
+    <li><strong>Discord:</strong> <a href="https://discord.gg/ARg6yujhdc">YUNA Discord</a></li>
+  </ul>
+  <div class="notice"><strong>Important:</strong> this policy describes the trial, licensing, checkout, and delivery flows as provided for this update. Before publishing, verify that the implementation still matches the heartbeat interval, grace period, data fields, storage paths, and deletion behavior described above.</div>
+  <p><em>By downloading, installing, activating, purchasing, or using YUNA, you acknowledge that you have read and agree to the <a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a> and this Privacy Policy, to the extent permitted by applicable law.</em></p>
 </main>
-<footer><a href="/">Home</a> · <a href="/faq/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="https://discord.gg/ARg6yujhdc">Discord</a><br>© 2026 YUNA · Code-7</footer>
-</body></html>
+<footer>
+  <div class="w">
+    <div class="links"><a href="https://yunaai.online/">Home</a><a href="https://yunaai.online/faq/">FAQ</a><a href="https://yunaai.online/reviews/">Reviews</a><a href="https://shop.yunaai.online/">Shop</a><a href="https://github.com/Dril-V000/yuna-AI/blob/main/TOS.md">Terms of Service</a><a href="mailto:hello@yunaai.online">Contact</a></div>
+    <p>© 2026 YUNA · Code-7. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
