@@ -763,6 +763,7 @@ document.addEventListener('DOMContentLoaded',function(){
   };
   var toggle=document.getElementById('yuna-language-toggle');
   if(!toggle)return;
+  var originalText = new WeakMap();
   function translate(lang){
     document.documentElement.lang=lang==='ru'?'ru':'en';
     document.documentElement.dir='ltr';
@@ -771,8 +772,8 @@ document.addEventListener('DOMContentLoaded',function(){
     while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(node){
       if(!node.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName))return;
-      if(!node.hasAttribute('data-yuna-original'))node.setAttribute('data-yuna-original',node.nodeValue);
-      var original=node.getAttribute('data-yuna-original');
+      if(!originalText.has(node))originalText.set(node,node.nodeValue);
+      var original=originalText.get(node);
       var trimmed=original.trim();
       var translated=lang==='ru'?(translations[trimmed]||trimmed):trimmed;
       var leading=(original.match(/^\s*/)||[''])[0],trailing=(original.match(/\s*$/)||[''])[0];
