@@ -51,6 +51,15 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bot
 @media(max-width:390px){.w{width:calc(100% - 28px)}.hero-actions{align-items:stretch}.hero-actions .btn{width:100%}.cap{font-size:.74rem}.review-person{align-items:flex-start;flex-direction:column}.review-proof{align-self:flex-start}.pp-plans{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
+
+/* Always-visible language switcher */
+#yuna-language-switcher{position:fixed;right:20px;bottom:20px;z-index:1001;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border:1px solid #d9cef1;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(45,31,85,.16);backdrop-filter:blur(12px)}
+#yuna-language-switcher .yls-globe{font-size:1rem}
+#yuna-language-switcher button{min-height:36px;padding:7px 12px;border:0;border-radius:999px;background:var(--v);color:#fff;font:750 .82rem var(--body);cursor:pointer}
+#yuna-language-switcher button:hover{background:var(--v-hover)}
+#yuna-language-switcher button:focus-visible{outline:3px solid rgba(114,84,216,.4);outline-offset:3px}
+@media(max-width:640px){#yuna-language-switcher{right:12px;bottom:12px;padding:5px 6px 5px 10px}#yuna-language-switcher button{min-height:34px;padding:6px 10px}}
+
 </style>
 <script defer src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
@@ -610,5 +619,189 @@ document.addEventListener('DOMContentLoaded',function(){
     });
 })();
 </script>
+
+<div id="yuna-language-switcher" aria-label="Website language">
+  <span class="yls-globe" aria-hidden="true">🌐</span>
+  <button id="yuna-language-toggle" type="button" aria-label="Switch website language">English</button>
+</div>
+
+
+<script>
+(function(){
+  'use strict';
+  var translations = {
+    'Why YUNA':'Почему YUNA','Demo':'Демо','Reviews':'Отзывы','Shop':'Магазин','Pricing':'Цены','FAQ':'Вопросы',
+    'Free Trial':'Бесплатная пробная версия','Free 2-hour trial now available':'Доступна бесплатная пробная версия на 2 часа',
+    'Try chat, voice & Live2D · Basic $10 · Pro $15 lifetime · Windows 10 / 11':'Попробуйте чат, голос и Live2D · Basic $10 · Pro $15 навсегда · Windows 10 / 11',
+    'Download Free Trial →':'Скачать бесплатную пробную версию →',
+    'A Windows AI companion · Free 2-hour trial':'ИИ-компаньон для Windows · Бесплатная пробная версия на 2 часа',
+    'Your AI companion.':'Ваш ИИ-компаньон.','A little more personal.':'Ближе и индивидуальнее.',
+    'Meet YUNA, a Windows AI companion with a living Live2D character, natural voice conversations, local or cloud AI, and practical desktop capabilities.':'Познакомьтесь с YUNA — ИИ-компаньоном для Windows с живым персонажем Live2D, естественным голосовым общением, локальным или облачным ИИ и полезными возможностями для компьютера.',
+    'Run AI locally with Ollama, or connect cloud services such as Gemini and Groq Whisper. Cloud processing can reduce local model workload on lower-end PCs; provider free tiers are subject to usage limits.':'Запускайте ИИ локально через Ollama или подключайте облачные сервисы, например Gemini и Groq Whisper. Облачная обработка снижает нагрузку на слабые компьютеры; бесплатные тарифы провайдеров имеют ограничения.',
+    'Download 2-Hour Trial ↗':'Скачать пробную версию на 2 часа ↗','Compare Basic & Pro':'Сравнить Basic и Pro',
+    'Watch the real app in action ↓':'Посмотрите YUNA в работе ↓',
+    '2-hour free trial':'Пробная версия на 2 часа','Try before you buy':'Попробуйте перед покупкой',
+    'Live2D + voice':'Live2D + голос','See and hear YUNA':'Увидьте и услышьте YUNA',
+    'One-time':'Разовый платёж','Basic $10 · Pro $15':'Basic $10 · Pro $15',
+    'Start with a free 2-hour trial (chat, voice & Live2D; internet required). Full Basic and Pro editions are one-time lifetime licenses — no subscription.':'Начните с бесплатной пробной версии на 2 часа (чат, голос и Live2D; требуется интернет). Полные версии Basic и Pro приобретаются один раз и действуют бессрочно — без подписки.',
+    'YUNA · your desktop companion':'YUNA · ваш компаньон на компьютере','Loading Yuna…':'Загрузка Yuna…',
+    'REAL APP DEMO':'ДЕМОНСТРАЦИЯ ПРИЛОЖЕНИЯ','See YUNA in a real session.':'Посмотрите YUNA в настоящей работе.',
+    'Watch the actual Windows app: voice conversation, Live2D animation and local AI working together.':'Посмотрите на настоящее приложение Windows: голосовое общение, анимация Live2D и локальный ИИ работают вместе.',
+    'WHAT MAKES YUNA DIFFERENT':'ЧЕМ YUNA ОТЛИЧАЕТСЯ','More personal than a chat window.':'Больше, чем обычное окно чата.',
+    'YUNA brings conversation, a visible character and useful desktop help into one Windows app.':'YUNA объединяет общение, видимого персонажа и полезные инструменты для компьютера в одном приложении Windows.',
+    'A character you can see and hear':'Персонаж, которого можно видеть и слышать',
+    'Talk or type, hear replies aloud and watch YUNA blink, speak and react through Live2D expressions.':'Общайтесь голосом или текстом, слушайте ответы и наблюдайте, как YUNA моргает, говорит и реагирует с помощью Live2D.',
+    'Choose where your AI runs':'Выбирайте, где работает ваш ИИ',
+    'Use Ollama for on-device conversations, or bring your own API key for supported cloud providers. Cloud usage fees are separate.':'Используйте Ollama для локальных разговоров или подключите собственный API-ключ поддерживаемого облачного сервиса. Оплата облачных сервисов не входит в стоимость YUNA.',
+    'Useful help on Windows':'Полезные инструменты для Windows',
+    'Search the web, open links, save notes and work with project files. Pro adds broader Windows tools for experienced users.':'Ищите информацию в интернете, открывайте ссылки, сохраняйте заметки и работайте с файлами проектов. Pro добавляет расширенные инструменты Windows для опытных пользователей.',
+    'REAL SCREENSHOTS':'РЕАЛЬНЫЕ СКРИНШОТЫ','YUNA doing the work.':'YUNA за работой.',
+    'These are screenshots from the application.':'Это скриншоты самого приложения.',
+    'Web search':'Поиск в интернете','View':'Смотреть','System information and notes':'Сведения о системе и заметки',
+    'You stay in control.':'Вы всё контролируете.',
+    'Actions that open apps, edit files or run system commands show an approval step first. Pro\'s advanced shell tools are intended for experienced Windows users; review every command carefully and keep backups. When you use a cloud AI provider, web search or the free trial, an internet connection is required.':'Вы сами управляете действиями. Перед открытием приложений, изменением файлов или выполнением системных команд YUNA запрашивает подтверждение. Расширенные инструменты Pro предназначены для опытных пользователей Windows: внимательно проверяйте команды и создавайте резервные копии. Для облачного ИИ, поиска в интернете и пробной версии требуется подключение к сети.',
+    'GETTING STARTED':'НАЧАЛО РАБОТЫ','Get your YUNA edition set up.':'Настройте свою версию YUNA.',
+    'Choose the limited 2-hour Trial, the Microsoft Store Basic edition, or the full GitHub Pro edition. Each download is clearly separated below.':'Выберите ограниченную пробную версию на 2 часа, Basic из Microsoft Store или полную версию Pro с GitHub. Ссылки на каждую версию указаны отдельно.',
+    'Free 2-hour trial':'Бесплатная пробная версия на 2 часа','Download the Trial edition.':'Скачайте пробную версию.',
+    'YUNA-Trial-Portable.rar (261 MB)':'YUNA-Trial-Portable.rar (261 МБ)',
+    'This is the limited 2-hour trial, not YUNA Pro.':'Это ограниченная пробная версия на 2 часа, а не YUNA Pro.',
+    'Run YUNA-Trial.exe.':'Запустите YUNA-Trial.exe.',
+    'Your 2-hour wall-clock timer starts on first launch (chat, voice & Live2D; internet required).':'Отсчёт двух часов начинается при первом запуске (чат, голос и Live2D; требуется интернет).',
+    'Upgrade anytime.':'Перейдите на полную версию в любое время.',
+    'Purchase Basic or Pro when you are ready — activating a new license key clears the trial limit.':'Когда будете готовы, купите Basic или Pro — активация нового лицензионного ключа снимает ограничение пробной версии.',
+    'Microsoft Store edition':'Версия из Microsoft Store','Install YUNA Basic.':'Установите YUNA Basic.',
+    'Purchase your Basic license key.':'Купите лицензионный ключ Basic.',
+    'Visit the ':'Откройте ','YUNA store':'магазин YUNA',' and complete checkout.':' и завершите оплату.',
+    'Activate YUNA.':'Активируйте YUNA.',
+    'Open the Store app and enter the Basic license key you received after purchase.':'Откройте приложение из Store и введите ключ Basic, полученный после покупки.',
+    'GitHub edition':'Версия с GitHub','Download the full Pro edition.':'Скачайте полную версию Pro.',
+    'YUNA_GitHub-Release.rar (275 MB)':'YUNA_GitHub-Release.rar (275 МБ)',
+    'This is the complete GitHub edition and requires a Pro license key.':'Это полная версия с GitHub; для неё нужен лицензионный ключ Pro.',
+    'Purchase your Pro license key.':'Купите лицензионный ключ Pro.',
+    'Open the Pro app and enter your Pro license key (Basic keys only activate the Microsoft Store edition).':'Откройте приложение Pro и введите ключ Pro (ключи Basic активируют только версию из Microsoft Store).',
+    'Check system requirements ↗':'Проверить системные требования ↗','Visit the YUNA store ↗':'Перейти в магазин YUNA ↗',
+    'REAL CUSTOMER FEEDBACK':'ОТЗЫВЫ ПОКУПАТЕЛЕЙ','What YUNA users say.':'Что говорят пользователи YUNA.',
+    'Feedback from customers who have tried YUNA. Read their words and view the original screenshots.':'Отзывы людей, которые попробовали YUNA. Прочитайте их впечатления и посмотрите оригинальные скриншоты.',
+    '4 customer reviews':'4 отзыва покупателей','5★ MICROSOFT STORE REVIEW':'ОТЗЫВ 5★ В MICROSOFT STORE',
+    'Username hidden for privacy':'Имя скрыто в целях конфиденциальности',
+    'Loading customer feedback…':'Загрузка отзывов…',
+    'Every review is presented with its original wording.':'Каждый отзыв приводится в оригинальной формулировке.',
+    'View the full review page →':'Все отзывы →',
+    'TRY FREE, THEN PAY ONCE':'СНАЧАЛА БЕСПЛАТНО, ЗАТЕМ ОДИН РАЗ',
+    'Choose the YUNA license that fits.':'Выберите подходящую лицензию YUNA.',
+    'Try YUNA free for 2 hours first, or choose a lifetime Basic or Pro license with no recurring YUNA subscription fees.':'Сначала попробуйте YUNA бесплатно в течение 2 часов или выберите бессрочную лицензию Basic или Pro без регулярной подписки.',
+    'FREE 2-HOUR TRIAL':'БЕСПЛАТНО 2 ЧАСА','Try YUNA before you buy.':'Попробуйте YUNA перед покупкой.',
+    'Includes chat, voice and Live2D for 2 hours from first launch (real wall-clock time; internet connection required). Pro system & automation tools are not included in the trial.':'Включает чат, голос и Live2D в течение двух часов с первого запуска (реальное время; требуется интернет). Системные инструменты и автоматизация Pro в пробную версию не входят.',
+    'One free trial per device · Activating a new paid license key automatically clears the trial limit.':'Одна пробная версия на устройство · Активация нового платного ключа автоматически снимает ограничение.',
+    'Download Trial · 261 MB ↗':'Скачать пробную версию · 261 МБ ↗',
+    'The companion experience':'Возможности ИИ-компаньона','One-time payment · Lifetime license':'Разовый платёж · Бессрочная лицензия',
+    'The core companion experience for everyday use.':'Основные возможности компаньона на каждый день.',
+    'Live2D character, voice and text chat':'Персонаж Live2D, голосовой и текстовый чат',
+    'Local Ollama or supported cloud AI':'Локальный Ollama или поддерживаемый облачный ИИ',
+    'Conversation history and memory context':'История разговоров и контекст памяти',
+    'Custom characters and personalization':'Собственные персонажи и персонализация',
+    '1 license key for 1 device':'1 лицензионный ключ для 1 устройства',
+    'Buy Basic':'Купить Basic','Instant automatic email delivery.':'Мгновенная автоматическая доставка по электронной почте.',
+    'Install the Basic app · Microsoft Store ↗':'Установить Basic · Microsoft Store ↗',
+    'Full desktop tools':'Полный набор инструментов компьютера',
+    'Everything in Basic, plus advanced Windows automation for experienced users.':'Всё из Basic, а также расширенная автоматизация Windows для опытных пользователей.',
+    'Everything in the Basic companion experience':'Все возможности Basic',
+    'CMD and PowerShell automation tools':'Инструменты автоматизации CMD и PowerShell',
+    ', with approval safeguards before actions run':'; перед выполнением действий требуется подтверждение',
+    'Broader Windows actions':'Расширенные действия Windows',
+    ' for files, processes, services, network and Registry tasks, subject to safeguards':' для работы с файлами, процессами, службами, сетью и реестром с защитными подтверждениями',
+    'Early access to new features and beta releases':'Ранний доступ к новым функциям и бета-версиям',
+    'Priority technical support':'Приоритетная техническая поддержка',
+    'Up to 3 separate license keys':'До 3 отдельных лицензионных ключей',
+    ' for your devices or to gift':' для ваших устройств или в подарок',
+    'Buy Pro':'Купить Pro','Download full Pro app · 275 MB ↗':'Скачать полную версию Pro · 275 МБ ↗',
+    'Store & secure checkout powered by Payhip.':'Магазин и безопасная оплата через Payhip.',
+    'Visit ':'Перейдите на ','Payhip automatically delivers purchase files and license instructions. PayPal is available at checkout where supported in your location.':'Payhip автоматически отправляет файлы покупки и инструкции по лицензии. PayPal доступен при оплате в поддерживаемых регионах.',
+    'Edition matching:':'Соответствие редакций:',
+    'Basic license keys activate YUNA Basic (Microsoft Store edition). Pro license keys activate YUNA Pro (GitHub edition). Cloud AI provider usage fees, if any, are separate from your YUNA lifetime license.':'Ключи Basic активируют YUNA Basic (версия Microsoft Store). Ключи Pro активируют YUNA Pro (версия GitHub). Возможная оплата облачных ИИ-сервисов не входит в стоимость бессрочной лицензии YUNA.',
+    'GOOD TO KNOW':'ПОЛЕЗНО ЗНАТЬ','Questions before you download?':'Остались вопросы перед загрузкой?',
+    'Is YUNA free?':'YUNA бесплатная?',
+    'You can try YUNA free for 2 hours (chat, voice and Live2D, one trial per device, internet required). To keep using YUNA and unlock full features, choose a one-time lifetime license for Basic ($10) or Pro ($15) with no recurring subscription.':'Вы можете бесплатно попробовать YUNA в течение 2 часов (чат, голос и Live2D; одна пробная версия на устройство; требуется интернет). Чтобы продолжить пользоваться YUNA и открыть все функции, выберите бессрочную лицензию Basic ($10) или Pro ($15) без подписки.',
+    'How does the 2-hour free trial work?':'Как работает бесплатная пробная версия на 2 часа?',
+    'Download YUNA Trial from the GitHub release and run YUNA-Trial.exe. The 2-hour timer begins on first launch and counts real wall-clock time (an internet connection is required). The trial includes chat, voice and Live2D so you can test the experience first. After 2 hours, the trial ends on that device — purchasing and activating a new Basic or Pro key automatically clears the trial limit.':'Скачайте YUNA Trial из релиза GitHub и запустите YUNA-Trial.exe. Отсчёт двух часов начинается при первом запуске и идёт по реальному времени (требуется интернет). Пробная версия включает чат, голос и Live2D. Через два часа она завершится на этом устройстве. Покупка и активация нового ключа Basic или Pro снимает ограничение.',
+    'Can I use a Basic license key on YUNA Pro (GitHub edition)?':'Можно ли использовать ключ Basic в YUNA Pro (версия GitHub)?',
+    'No. Each edition matches its license tier: Basic keys activate YUNA Basic from the Microsoft Store, and Pro keys activate YUNA Pro from GitHub. After purchasing, make sure to install the edition that matches your key.':'Нет. Каждая редакция использует свой тип лицензии: ключи Basic активируют YUNA Basic из Microsoft Store, а ключи Pro — YUNA Pro с GitHub. После покупки установите редакцию, соответствующую вашему ключу.',
+    'Does YUNA need an internet connection?':'Нужно ли YUNA подключение к интернету?',
+    'For the full Basic and Pro editions, an already-downloaded Ollama model can power local conversations on your PC. Internet is required for the free 2-hour trial, downloading the app or model, web search, and cloud AI providers.':'В полных версиях Basic и Pro уже загруженная модель Ollama может вести разговоры локально на вашем ПК. Интернет нужен для бесплатной пробной версии, загрузки приложения или модели, поиска в интернете и облачных ИИ-сервисов.',
+    'Are my conversations private?':'Мои разговоры остаются конфиденциальными?',
+    'When you use a local Ollama model, prompts are processed on your PC. When you choose a cloud provider, your prompts are sent to that provider and handled under its policies. YUNA does not add its own telemetry.':'При использовании локальной модели Ollama запросы обрабатываются на вашем ПК. При выборе облачного провайдера запросы отправляются ему и обрабатываются согласно его правилам. YUNA не добавляет собственную телеметрию.',
+    'What is the difference between Basic and Pro?':'Чем отличаются Basic и Pro?',
+    'Basic unlocks the core companion experience: Live2D, voice, chat, memory and AI-provider options. Pro includes those features plus expanded Windows and shell tools, early access, beta releases, priority support and up to 3 separate license keys. Pro\'s advanced tools are intended for experienced Windows users.':'Basic открывает основные функции компаньона: Live2D, голос, чат, память и выбор ИИ-провайдера. Pro включает всё это, а также расширенные инструменты Windows и командной оболочки, ранний доступ, бета-версии, приоритетную поддержку и до 3 отдельных ключей. Расширенные инструменты Pro предназначены для опытных пользователей Windows.',
+    'Do I need a dedicated GPU?':'Нужна ли отдельная видеокарта?',
+    'No dedicated GPU is required. A compatible local model can run on CPU, but speed depends on your processor, memory and the model you choose. 8 GB RAM is the minimum listed; 16 GB is recommended.':'Отдельная видеокарта не обязательна. Совместимая локальная модель может работать на процессоре, но скорость зависит от процессора, памяти и выбранной модели. Минимум — 8 ГБ ОЗУ, рекомендуется 16 ГБ.',
+    'How does delivery work?':'Как происходит доставка?',
+    'The YUNA storefront and secure checkout are powered by Payhip. After checkout, Payhip automatically emails your purchase files and license instructions. PayPal is available as a payment method where supported in your location.':'Магазин YUNA и безопасная оплата работают через Payhip. После оплаты Payhip автоматически отправляет файлы покупки и инструкции по лицензии на электронную почту. PayPal доступен там, где поддерживается.',
+    'Which operating systems are supported?':'Какие операционные системы поддерживаются?',
+    'YUNA currently supports Windows 10 and Windows 11. Mac and Linux are not currently supported.':'Сейчас YUNA поддерживает Windows 10 и Windows 11. Mac и Linux пока не поддерживаются.',
+    'What is the refund policy?':'Каковы условия возврата?',
+    'Refund requests are reviewed under the Terms of Service and applicable consumer-protection laws. Contact support within 14 days of purchase where possible.':'Запросы на возврат рассматриваются в соответствии с Условиями использования и применимыми законами о защите потребителей. По возможности обратитесь в поддержку в течение 14 дней после покупки.',
+    'Can I move my license to another PC?':'Можно ли перенести лицензию на другой компьютер?',
+    'Yes. Contact support with your license key and proof of purchase. The old device can be deactivated and the license reactivated on a new device.':'Да. Обратитесь в поддержку, указав лицензионный ключ и подтверждение покупки. Старое устройство можно деактивировать, а лицензию активировать на новом.',
+    'Technical details and supported AI providers':'Технические характеристики и поддерживаемые ИИ-провайдеры',
+    'System requirements':'Системные требования','Windows 10 or 11 · Core i5 6th gen or Ryzen 5 1600 class CPU · 8 GB RAM minimum (16 GB recommended) · 2–8 GB storage depending on model. A dedicated GPU is optional.':'Windows 10 или 11 · Процессор уровня Core i5 6-го поколения или Ryzen 5 1600 · минимум 8 ГБ ОЗУ (рекомендуется 16 ГБ) · 2–8 ГБ места в зависимости от модели. Отдельная видеокарта необязательна.',
+    'AI providers':'ИИ-провайдеры','Ollama for local models, or supported providers including OpenAI, Anthropic Claude, Google Gemini, DeepSeek and Groq. Cloud providers require your own API key and may charge separately.':'Ollama для локальных моделей или поддерживаемые сервисы: OpenAI, Anthropic Claude, Google Gemini, DeepSeek и Groq. Для облачных провайдеров нужен собственный API-ключ; возможна отдельная оплата.',
+    'Desktop tools and permissions':'Инструменты компьютера и разрешения',
+    'Web search, opening links and saving notes are built in. Opening apps, editing files and running shell commands use approval steps. Review proposed actions before approving them.':'Встроены поиск в интернете, открытие ссылок и сохранение заметок. Для открытия приложений, изменения файлов и выполнения команд требуется подтверждение. Проверяйте действия перед разрешением.',
+    'AI models guide ↗':'Руководство по ИИ-моделям ↗','Full system requirements ↗':'Полные системные требования ↗','Full FAQ ↗':'Все вопросы и ответы ↗',
+    'About the creator and the project':'О разработчике и проекте','Independently built by Code-7':'Независимая разработка Code-7',
+    'YUNA is an independently developed Windows app. I started it to build something more personal than a standard chatbot: an AI companion with a voice, a living character and practical desktop capabilities.':'YUNA — независимое приложение для Windows. Я начал этот проект, чтобы создать нечто более личное, чем обычный чат-бот: ИИ-компаньона с голосом, живым персонажем и полезными возможностями для компьютера.',
+    'I work on the application, testing, updates and user support. Feedback from people who use YUNA helps guide what gets improved next.':'Я самостоятельно занимаюсь приложением, тестированием, обновлениями и поддержкой пользователей. Отзывы пользователей помогают определить, что улучшать дальше.',
+    'User reviews':'Отзывы пользователей','Community':'Сообщество',
+    'YOUR WINDOWS DESKTOP, YOUR AI':'ВАШ КОМПЬЮТЕР WINDOWS, ВАШ ИИ','Ready to meet YUNA?':'Готовы познакомиться с YUNA?',
+    'Try the separate 2-hour Trial, or purchase the full Basic or Pro edition with a one-time lifetime license.':'Попробуйте отдельную пробную версию на 2 часа или приобретите полную редакцию Basic или Pro с бессрочной лицензией за один платёж.',
+    'Ask a question':'Задать вопрос','AI Models':'ИИ-модели','System Requirements':'Системные требования',
+    'Full FAQ':'Все вопросы','Terms of Service':'Условия использования','Privacy Policy':'Политика конфиденциальности','License':'Лицензия',
+    '© 2026 Code-7 & Merry Yuna · All rights reserved.':'© 2026 Code-7 & Merry Yuna · Все права защищены.',
+    'By downloading, installing, activating or using YUNA, you acknowledge the ':'Загружая, устанавливая, активируя или используя YUNA, вы подтверждаете согласие с документами ',
+    ' and ':' и ','Privacy Policy':'Политикой конфиденциальности',
+    'Close':'Закрыть'
+  };
+  var toggle=document.getElementById('yuna-language-toggle');
+  if(!toggle)return;
+  function translate(lang){
+    document.documentElement.lang=lang==='ru'?'ru':'en';
+    document.documentElement.dir='ltr';
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    var nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      if(!node.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName))return;
+      if(!node.hasAttribute('data-yuna-original'))node.setAttribute('data-yuna-original',node.nodeValue);
+      var original=node.getAttribute('data-yuna-original');
+      var trimmed=original.trim();
+      var translated=lang==='ru'?(translations[trimmed]||trimmed):trimmed;
+      var leading=(original.match(/^\s*/)||[''])[0],trailing=(original.match(/\s*$/)||[''])[0];
+      node.nodeValue=leading+translated+trailing;
+    });
+    document.title=lang==='ru'?'YUNA AI — ИИ-компаньон для Windows':'YUNA AI — Your Local AI Companion for Windows';
+    var desc=document.querySelector('meta[name="description"]');
+    if(desc)desc.content=lang==='ru'?'Познакомьтесь с YUNA — ИИ-компаньоном для Windows с персонажем Live2D, голосовым общением и локальным или облачным ИИ. Бесплатная пробная версия на 2 часа.':'Meet YUNA, a Windows AI companion with a living Live2D character, voice conversations, local and cloud AI, and practical desktop tools. Try free for 2 hours.';
+    toggle.textContent=lang==='ru'?'Русский':'English';
+    toggle.setAttribute('aria-label',lang==='ru'?'Переключить язык сайта на английский':'Switch website language to Russian');
+    toggle.setAttribute('aria-pressed',lang==='ru'?'true':'false');
+  }
+  function setLanguage(lang,remember){
+    translate(lang);
+    if(remember){try{localStorage.setItem('yuna_site_language',lang);}catch(_){}}
+  }
+  toggle.addEventListener('click',function(){
+    var current=document.documentElement.lang==='ru'?'ru':'en';
+    setLanguage(current==='ru'?'en':'ru',true);
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('yuna_site_language');}catch(_){}
+  if(saved==='ru'||saved==='en'){setLanguage(saved,false);return;}
+  fetch('/api/geo',{headers:{'Accept':'application/json'},cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('Geo lookup failed');return r.json();})
+    .then(function(data){setLanguage(data&&['RU','UA'].indexOf(String(data.country||'').toUpperCase())>=0?'ru':'en',false);})
+    .catch(function(){setLanguage('en',false);});
+})();
+</script>
+
 </body>
 </html>
