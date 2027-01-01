@@ -622,7 +622,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <div id="yuna-language-switcher" aria-label="Website language">
   <span class="yls-globe" aria-hidden="true">🌐</span>
-  <button id="yuna-language-toggle" type="button" aria-label="Switch website language">English</button>
+  <button id="yuna-language-toggle" type="button" aria-label="Switch website language to Russian">Русский</button>
 </div>
 
 
@@ -781,7 +781,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.title=lang==='ru'?'YUNA AI — ИИ-компаньон для Windows':'YUNA AI — Your Local AI Companion for Windows';
     var desc=document.querySelector('meta[name="description"]');
     if(desc)desc.content=lang==='ru'?'Познакомьтесь с YUNA — ИИ-компаньоном для Windows с персонажем Live2D, голосовым общением и локальным или облачным ИИ. Бесплатная пробная версия на 2 часа.':'Meet YUNA, a Windows AI companion with a living Live2D character, voice conversations, local and cloud AI, and practical desktop tools. Try free for 2 hours.';
-    toggle.textContent=lang==='ru'?'Русский':'English';
+    toggle.textContent=lang==='ru'?'English':'Русский';
     toggle.setAttribute('aria-label',lang==='ru'?'Переключить язык сайта на английский':'Switch website language to Russian');
     toggle.setAttribute('aria-pressed',lang==='ru'?'true':'false');
   }
